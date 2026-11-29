@@ -305,6 +305,53 @@ export const analyticsRouter = router({
 
       return { expenseCategorySummary: expensesSummary };
     }),
+  getIncomeCategorySummary: authenticatedProcedure
+    .input(
+      z.object({
+        month: z
+          .number()
+          .min(1)
+          .max(12)
+          .default(new Date().getMonth() + 1),
+        year: z.number().default(new Date().getFullYear()),
+        timeZone: timeZoneInput,
+      }),
+    )
+    .query(async ({ ctx, input }) => {
+      const { month, year, timeZone } = input;
+      const { start: startOfMonth, end: startOfNextMonth } = getMonthRange(year, month, timeZone);
+
+      const incomeTransactions = await prisma.transaction.findMany({
+        where: {
+          userId: ctx.userId,
+          createdAt: {
+            gte: startOfMonth,
+            lt: startOfNextMonth,
+          },
+          category: {
+            type: "INCOME",
+          },
+        },
+        select: {
+          amount: true,
+          categoryId: true,
+        },
+      });
+
+      const categoryTotals = new Map<number, number>();
+      for (const tx of incomeTransactions) {
+        if (tx.categoryId === null) continue;
+        const current = categoryTotals.get(tx.categoryId) ?? 0;
+        categoryTotals.set(tx.categoryId, current + (await readAmount(tx.amount)));
+      }
+
+      return {
+        incomeCategorySummary: Array.from(categoryTotals.entries()).map(([categoryId, total]) => ({
+          categoryId,
+          _sum: { amount: total },
+        })),
+      };
+    }),
   getLast7DaysExpense: authenticatedProcedure
     .input(z.object({ timeZone: timeZoneInput }).optional())
     .query(async ({ ctx, input }) => {
