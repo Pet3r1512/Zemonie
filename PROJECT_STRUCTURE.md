@@ -72,6 +72,7 @@ src/
 | -------------------------------------------- | --------------------------------------------------------- |
 | `categories/getGlobalCategories.ts`          | Fetch default categories                                  |
 | `dashboard/charts/SpendingByCategory.ts`     | Spending-by-category chart data                           |
+| `dashboard/charts/IncomeBreakdown.ts`        | Income category breakdown chart data                      |
 | `users/accountSetup.ts`                      | Initial account setup                                     |
 | `users/checkUserSetup.ts`                    | Check if setup is complete                                |
 | `users/createBalance.ts`                     | Create initial balance                                    |
@@ -100,7 +101,7 @@ src/
 | `Dashboard/Budgets/`                 | Recurring budget form, list, and overview                                                                                   |
 | `Dashboard/Settings/`                | Profile settings page with Security section                                                                                 |
 | `Dashboard/Category/CategoryTag.tsx` | Category badge/tag display                                                                                                  |
-| `Dashboard/Charts/`                  | Donut chart, spending-by-category                                                                                           |
+| `Dashboard/Charts/`                  | Donut charts for income and spending breakdowns                                                                             |
 | `Dashboard/Details/`                 | Expense/income detail views with tables                                                                                     |
 | `Dashboard/InitAccountLayout.tsx`    | First-time setup flow layout                                                                                                |
 | `Dashboard/Overall/`                 | Dashboard summary cards, income/expense forms, category selectors                                                           |
