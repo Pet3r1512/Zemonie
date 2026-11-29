@@ -51,6 +51,8 @@ export default function Charts() {
 
   return (
     <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <SpendingByCategory data={spendingByCategoryQuery.data?.spendingByCategory} />
+      <IncomeBreakdown data={incomeBreakdownQuery.data?.incomeBreakdown} />
       <CurrentMonthIncomeExpenseChart
         chartData={[
           {
@@ -60,7 +62,6 @@ export default function Charts() {
           },
         ]}
       />
-      <SpendingByCategory data={spendingByCategoryQuery.data?.spendingByCategory} />
       <Last7DaysSpendings chartData={spendingByLast7Days.data ?? []} />
     </section>
   );
