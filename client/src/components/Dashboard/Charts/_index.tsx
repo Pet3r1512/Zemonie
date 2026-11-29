@@ -1,9 +1,11 @@
+import getIncomeBreakdown from "@/api/dashboard/charts/IncomeBreakdown";
 import getSpendingByCategory from "@/api/dashboard/charts/SpendingByCategory";
 import getLast7DaysExpenses from "@/api/users/analytics/expenses/getLast7DayExpenses";
 import useFetchCurrentMonthExpenses from "@/hooks/data/useFetchCurrentMonthExpense";
 import useFetchCurrentMonthIncome from "@/hooks/data/useFetchCurrentMonthIncome";
 import { useQuery } from "@tanstack/react-query";
 import { CurrentMonthIncomeExpenseChart } from "./CurrentMonthIncomeExpenseChart";
+import { IncomeBreakdown } from "./IncomeBreakdown";
 import Last7DaysSpendings from "./Last7DaysSpendings";
 import { SpendingByCategory } from "./SpendingByCategory";
 
@@ -26,6 +28,14 @@ export default function Charts() {
   const spendingByCategoryQuery = useQuery({
     queryKey: ["spendingByCategory", currentMonth, currentYear],
     queryFn: () => getSpendingByCategory({ month: currentMonth, year: currentYear }),
+    refetchOnWindowFocus: false,
+    staleTime: 3 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+  });
+
+  const incomeBreakdownQuery = useQuery({
+    queryKey: ["incomeBreakdown", currentMonth, currentYear],
+    queryFn: () => getIncomeBreakdown({ month: currentMonth, year: currentYear }),
     refetchOnWindowFocus: false,
     staleTime: 3 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
