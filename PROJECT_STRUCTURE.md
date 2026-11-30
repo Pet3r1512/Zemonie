@@ -249,6 +249,7 @@ src/
 | `login-lockout.ts`                    | Per-email sign-in lockout (3 fails: 3 min, 5: 10 min, 10: 24 h) stored in KV `LOGIN_LIMITS` |
 | `crypto.ts`                           | AES-GCM encryption for balances                                                             |
 | `prisma.ts`                           | Prisma client with Neon adapter                                                             |
+| `lockUserBalanceUpdates.ts`           | Serialize per-user balance read-modify-write transactions                                   |
 | `processRecurringBudgets.ts`          | Cron-processed recurring budget creation                                                    |
 | `processRecurringTransactions.ts`     | Cron-processed recurring transactions                                                       |
 | `analytics/CalculateHighestIncome.ts` | Highest income calculation utility                                                          |

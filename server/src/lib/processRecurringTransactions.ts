@@ -1,5 +1,6 @@
 import getNextRecurrenceDate from "@/helpers/getNextRecurrenceDate";
 import { readAmount, writeAmount } from "@/lib/crypto";
+import lockUserBalanceUpdates from "@/lib/lockUserBalanceUpdates";
 import prisma from "@/lib/prisma";
 
 const PROCESSING_TIMEOUT_MS = 15 * 60 * 1000;
@@ -40,7 +41,7 @@ export async function processRecurringTransactions() {
 
     try {
       await prisma.$transaction(async (tx) => {
-        await tx.$queryRaw`SELECT "id" FROM "user" WHERE "id" = ${job.userId} FOR UPDATE`;
+        await lockUserBalanceUpdates(tx, job.userId);
 
         const anchorDay = job.transaction.recurringDay ?? job.transaction.createdAt.getDate();
         const baseDate = new Date(
