@@ -133,15 +133,16 @@ src/
 
 #### `lib/` — Core Modules
 
-| File                   | Purpose                                         |
-| ---------------------- | ----------------------------------------------- |
-| `auth-client.ts`       | Better-Auth client config                       |
-| `groupTransactions.ts` | Group transactions by local date                |
-| `navigations.ts`       | Navigation menu definitions                     |
-| `ping.ts`              | Keep-alive ping to prevent cold starts          |
-| `trpc.ts`              | tRPC Client context provider                    |
-| `utils.ts`             | `cn()` utility (Tailwind class merging)         |
-| `types/`               | Shared TypeScript types (sign-in/sign-up forms) |
+| File                         | Purpose                                         |
+| ---------------------------- | ----------------------------------------------- |
+| `auth-client.ts`             | Better-Auth client config                       |
+| `requireDashboardSession.ts` | Dashboard route authentication guard            |
+| `groupTransactions.ts`       | Group transactions by local date                |
+| `navigations.ts`             | Navigation menu definitions                     |
+| `ping.ts`                    | Keep-alive ping to prevent cold starts          |
+| `trpc.ts`                    | tRPC Client context provider                    |
+| `utils.ts`                   | `cn()` utility (Tailwind class merging)         |
+| `types/`                     | Shared TypeScript types (sign-in/sign-up forms) |
 
 #### `hooks/` — Custom Hooks
 
@@ -150,8 +151,7 @@ src/
 | `useScreenSize.ts`                 | Responsive breakpoints (xs → 2xl)  |
 | `useMobile.ts`                     | Mobile detection                   |
 | `useTheme.ts`                      | Dark/light theme                   |
-| `useFetchSession.ts`               | Auth session fetching              |
-| `useFetchUser.ts`                  | User data fetching                 |
+| `useFetchUser.ts`                  | Current authenticated user's ID    |
 | `useFetchTransactions.ts`          | Paginated transaction fetching     |
 | `useFetchCurrentMonthIncome.ts`    | Current month's income             |
 | `useFetchCurrentMonthExpense.ts`   | Current month's expense            |

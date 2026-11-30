@@ -34,7 +34,7 @@ export default function UpdatePassword() {
   const updatePasswordMutation = useMutation({
     mutationKey: ["updatePassword"],
     mutationFn: ChangePassword,
-    onError: (error: any) => {
+    onError: (error) => {
       return toast.error(error.message || "Something went wrong. Please try again.");
     },
     onSuccess: async () => {

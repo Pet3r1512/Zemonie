@@ -1,5 +1,5 @@
 // oxlint-disable oxc/no-async-endpoint-handlers
-import { Hono } from "hono";
+import { Hono, type MiddlewareHandler } from "hono";
 import { cors } from "hono/cors";
 import { trpcServer } from "@hono/trpc-server";
 import { appRouter } from "./server/_index";
@@ -12,12 +12,14 @@ import { processRecurringBudgets } from "./lib/processRecurringBudgets";
 import { createContext } from "./server/context";
 import { processRecurringTransactions } from "./lib/processRecurringTransactions";
 
-const app = new Hono<{
+type AppEnv = {
   Variables: {
     user: typeof auth.$Infer.Session.user | null;
     session: typeof auth.$Infer.Session.session | null;
   };
-}>();
+};
+
+const app = new Hono<AppEnv>();
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -44,7 +46,7 @@ app.use(
   }),
 );
 
-async function authMiddleware(c: any, next: any) {
+const authMiddleware: MiddlewareHandler<AppEnv> = async (c, next) => {
   try {
     const session = await auth.api.getSession({ headers: c.req.raw.headers });
     if (!session) {
@@ -62,7 +64,7 @@ async function authMiddleware(c: any, next: any) {
     c.set("session", null);
     await next();
   }
-}
+};
 
 app.get("/", (c) => {
   return c.json({

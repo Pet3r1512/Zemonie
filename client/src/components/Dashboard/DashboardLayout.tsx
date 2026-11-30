@@ -5,7 +5,6 @@ import { useCurrentUrl } from "@/hooks/useCurrentUrl";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
 import { authClient } from "@/lib/auth-client";
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
 import { ReactNode, useEffect } from "react";
 import LoadingScreen from "../Layout/LoadingScreen";
 import { AppSidebar } from "../ui/app-sidebar";
@@ -36,7 +35,6 @@ export default function DashboardLayout({
   section?: string;
   sectionDesc?: string;
 }) {
-  const navigate = useNavigate();
   const currentUrl = useCurrentUrl().currUrl;
   const sessionQuery = authClient.useSession();
   const userPreferences = useUserPreferences();
@@ -62,12 +60,6 @@ export default function DashboardLayout({
   });
 
   const isCachedSetupDone = getCachedSetupStatus();
-
-  useEffect(() => {
-    if (!sessionQuery.isPending && !sessionQuery.data?.session) {
-      navigate({ to: "/auth/signin", replace: true });
-    }
-  }, [navigate, sessionQuery.data, sessionQuery.isPending]);
 
   useEffect(() => {
     if (setupQuery.isError) {
