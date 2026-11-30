@@ -7,7 +7,7 @@ const { prismaMock, transactionMock } = vi.hoisted(() => ({
   },
   transactionMock: {
     budget: { create: vi.fn() },
-    pendingBudget: { create: vi.fn(), update: vi.fn() },
+    pendingBudget: { create: vi.fn(), updateMany: vi.fn() },
   },
 }));
 
@@ -38,13 +38,14 @@ describe("processRecurringBudgets", () => {
     prismaMock.$transaction.mockImplementation(async (callback) => callback(transactionMock));
     transactionMock.budget.create.mockResolvedValue({ id: "budget-2" });
     transactionMock.pendingBudget.create.mockResolvedValue({});
-    transactionMock.pendingBudget.update.mockResolvedValue({});
+    transactionMock.pendingBudget.updateMany.mockResolvedValue({ count: 1 });
   });
 
   it("recovers stale processing jobs and atomically schedules the next budget", async () => {
     await expect(processRecurringBudgets()).resolves.toEqual({ processed: 1 });
 
     const { where } = prismaMock.pendingBudget.findMany.mock.calls[0][0];
+    const leaseToken = prismaMock.pendingBudget.updateMany.mock.calls[0][0].data.leaseToken;
     expect(where.OR).toContainEqual({ status: "PROCESSING", processingAt: null });
     expect(where.OR).toContainEqual(
       expect.objectContaining({
@@ -59,10 +60,38 @@ describe("processRecurringBudgets", () => {
         scheduledAt: new Date(2026, 11, 1),
       }),
     });
-    expect(transactionMock.pendingBudget.update).toHaveBeenCalledWith({
-      where: { id: "pending-budget-1" },
-      data: expect.objectContaining({ status: "COMPLETED", processingAt: null }),
+    expect(transactionMock.pendingBudget.updateMany).toHaveBeenCalledWith({
+      where: { id: "pending-budget-1", status: "PROCESSING", leaseToken },
+      data: expect.objectContaining({
+        status: "COMPLETED",
+        processingAt: null,
+        leaseToken: null,
+      }),
     });
+    expect(leaseToken).toEqual(expect.any(String));
+  });
+
+  it("does not complete a job after another worker replaces its lease", async () => {
+    transactionMock.pendingBudget.updateMany.mockResolvedValue({ count: 0 });
+    prismaMock.pendingBudget.updateMany
+      .mockResolvedValueOnce({ count: 1 })
+      .mockResolvedValueOnce({ count: 0 });
+
+    await expect(processRecurringBudgets()).resolves.toEqual({ processed: 0 });
+
+    const leaseToken = prismaMock.pendingBudget.updateMany.mock.calls[0][0].data.leaseToken;
+    expect(transactionMock.pendingBudget.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: "pending-budget-1", status: "PROCESSING", leaseToken },
+      }),
+    );
+    expect(prismaMock.pendingBudget.updateMany).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        where: { id: "pending-budget-1", status: "PROCESSING", leaseToken },
+        data: expect.objectContaining({ status: "FAILED", leaseToken: null }),
+      }),
+    );
   });
 
   it("does not process a job claimed by an overlapping cron invocation", async () => {

@@ -8,7 +8,8 @@ const { prismaMock, transactionMock } = vi.hoisted(() => ({
   transactionMock: {
     transaction: { create: vi.fn() },
     balance: { findUnique: vi.fn(), upsert: vi.fn() },
-    pendingTransaction: { create: vi.fn(), update: vi.fn() },
+    pendingTransaction: { create: vi.fn(), updateMany: vi.fn() },
+    $queryRaw: vi.fn(),
   },
 }));
 
@@ -47,13 +48,15 @@ describe("processRecurringTransactions", () => {
     transactionMock.balance.findUnique.mockResolvedValue({ amount: "balance" });
     transactionMock.balance.upsert.mockResolvedValue({});
     transactionMock.pendingTransaction.create.mockResolvedValue({});
-    transactionMock.pendingTransaction.update.mockResolvedValue({});
+    transactionMock.pendingTransaction.updateMany.mockResolvedValue({ count: 1 });
+    transactionMock.$queryRaw.mockResolvedValue([]);
   });
 
   it("updates the balance atomically with a recurring expense", async () => {
     await expect(processRecurringTransactions()).resolves.toEqual({ processed: 1 });
 
     const { where } = prismaMock.pendingTransaction.findMany.mock.calls[0][0];
+    const leaseToken = prismaMock.pendingTransaction.updateMany.mock.calls[0][0].data.leaseToken;
     expect(where.OR).toContainEqual({ status: "PROCESSING", processingAt: null });
     expect(where.OR).toContainEqual(
       expect.objectContaining({
@@ -67,10 +70,42 @@ describe("processRecurringTransactions", () => {
       update: { amount: "75" },
       create: { userId: "user-1", amount: "-25", currency: "AUD" },
     });
-    expect(transactionMock.pendingTransaction.update).toHaveBeenCalledWith(
+    expect(transactionMock.$queryRaw).toHaveBeenCalledOnce();
+    const lockQuery = transactionMock.$queryRaw.mock.calls[0][0].join("");
+    expect(lockQuery).toContain('FROM "user"');
+    expect(lockQuery).toContain("FOR UPDATE");
+    expect(transactionMock.pendingTransaction.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { id: "pending-1" },
-        data: expect.objectContaining({ status: "COMPLETED", processingAt: null }),
+        where: { id: "pending-1", status: "PROCESSING", leaseToken },
+        data: expect.objectContaining({
+          status: "COMPLETED",
+          processingAt: null,
+          leaseToken: null,
+        }),
+      }),
+    );
+    expect(leaseToken).toEqual(expect.any(String));
+  });
+
+  it("rolls back processing when another worker replaces the lease", async () => {
+    transactionMock.pendingTransaction.updateMany.mockResolvedValue({ count: 0 });
+    prismaMock.pendingTransaction.updateMany
+      .mockResolvedValueOnce({ count: 1 })
+      .mockResolvedValueOnce({ count: 0 });
+
+    await expect(processRecurringTransactions()).resolves.toEqual({ processed: 0 });
+
+    const leaseToken = prismaMock.pendingTransaction.updateMany.mock.calls[0][0].data.leaseToken;
+    expect(transactionMock.pendingTransaction.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: "pending-1", status: "PROCESSING", leaseToken },
+      }),
+    );
+    expect(prismaMock.pendingTransaction.updateMany).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        where: { id: "pending-1", status: "PROCESSING", leaseToken },
+        data: expect.objectContaining({ status: "FAILED", leaseToken: null }),
       }),
     );
   });
