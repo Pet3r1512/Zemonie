@@ -26,7 +26,6 @@ export function ExpenseForm({ onClose }: { onClose: () => void }) {
   const {
     register,
     handleSubmit,
-    reset,
     watch,
     formState: { errors },
   } = methods;
@@ -80,9 +79,6 @@ export function ExpenseForm({ onClose }: { onClose: () => void }) {
       currency: data?.preferences?.currency,
       createdAt: credentials.createdAt ?? localISOString(),
     });
-    reset();
-
-    onClose();
   };
 
   return (
