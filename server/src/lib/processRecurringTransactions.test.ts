@@ -53,6 +53,15 @@ describe("processRecurringTransactions", () => {
   it("updates the balance atomically with a recurring expense", async () => {
     await expect(processRecurringTransactions()).resolves.toEqual({ processed: 1 });
 
+    const { where } = prismaMock.pendingTransaction.findMany.mock.calls[0][0];
+    expect(where.OR).toContainEqual({ status: "PROCESSING", processingAt: null });
+    expect(where.OR).toContainEqual(
+      expect.objectContaining({
+        status: "PROCESSING",
+        processingAt: { lte: expect.any(Date) },
+      }),
+    );
+
     expect(transactionMock.balance.upsert).toHaveBeenCalledWith({
       where: { userId: "user-1" },
       update: { amount: "75" },
