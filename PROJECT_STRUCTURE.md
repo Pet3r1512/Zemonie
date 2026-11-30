@@ -235,7 +235,7 @@ src/
 | `_index.ts`       | Root router (merges all sub-routers)                  |
 | `transactions.ts` | getTransactions, addTransaction, summaries            |
 | `balance.ts`      | createDefaultBalance, getCurrentBalance               |
-| `categories.ts`   | seedDefaultCategories, getGlobalCategories            |
+| `categories.ts`   | seedDefaultCategories (auth), getGlobalCategories     |
 | `analytics.ts`    | highestIncomeOfMonth, incomeGrowth, expense analytics |
 | `budget.ts`       | Recurring budget create/get/delete                    |
 | `user.ts`         | setup (avatar, currency, balance)                     |
@@ -249,6 +249,7 @@ src/
 | `login-lockout.ts`                    | Per-email sign-in lockout (3 fails: 3 min, 5: 10 min, 10: 24 h) stored in KV `LOGIN_LIMITS` |
 | `crypto.ts`                           | AES-GCM encryption for balances                                                             |
 | `prisma.ts`                           | Prisma client with Neon adapter                                                             |
+| `lockUserBalanceUpdates.ts`           | Serialize per-user balance read-modify-write transactions                                   |
 | `processRecurringBudgets.ts`          | Cron-processed recurring budget creation                                                    |
 | `processRecurringTransactions.ts`     | Cron-processed recurring transactions                                                       |
 | `analytics/CalculateHighestIncome.ts` | Highest income calculation utility                                                          |
@@ -266,8 +267,8 @@ src/
 | **Transaction**        | id, userId, categoryId, amount (Decimal), currency, description, createdAt                                                   |
 | **Balance**            | id, userId (unique), amount (Decimal, encrypted), currency                                                                   |
 | **Budget**             | id, userId, categoryId, amount, currency, duration, isRecurring, isRollOver, startDate, endDate, parentBudgetId (recurrence) |
-| **PendingBudget**      | id, userId, budgetId, status, scheduledAt (recurring job queue)                                                              |
-| **PendingTransaction** | id, userId, transactionId, status, scheduledAt (recurring job queue)                                                         |
+| **PendingBudget**      | id, userId, budgetId, status, scheduledAt, processingAt, leaseToken (leased recurring job queue)                             |
+| **PendingTransaction** | id, userId, transactionId, status, scheduledAt, processingAt, leaseToken (leased recurring job queue)                        |
 
 Enums: `CategoryType` (INCOME, EXPENSE), `SupportedCurrency` (USD, AUD, VND), `BudgetDuration` (WEEK_1…MONTH_12), `PendingJobStatus` (PENDING, PROCESSING, COMPLETED, FAILED)
 
@@ -284,6 +285,8 @@ Enums: `CategoryType` (INCOME, EXPENSE), `SupportedCurrency` (USD, AUD, VND), `B
 | `20260628000000_encrypt_amount_fields`             | AES-GCM encryption of amount fields          |
 | `20260630085807_add_pending_transactions`          | Pending transaction job queue                |
 | `20260630093733_add_transaction_recurrence_fields` | Transaction recurrence fields                |
+| `20261130000000_add_recurring_job_leases`          | Processing leases for recurring jobs         |
+| `20261130150000_add_recurring_job_lease_tokens`    | Attempt-specific lease tokens                |
 
 ---
 

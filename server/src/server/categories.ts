@@ -1,9 +1,9 @@
 import { CategoryType } from "@prisma/client";
-import { publicProcedure, router } from "./tRPC";
+import { authenticatedProcedure, publicProcedure, router } from "./tRPC";
 import prisma from "@/lib/prisma";
 
 export const categoriesRouter = router({
-  seedDefaultCategories: publicProcedure.mutation(async () => {
+  seedDefaultCategories: authenticatedProcedure.mutation(async () => {
     const defaultCategories = [
       // Income
       { name: "Salary", type: CategoryType.INCOME, description: "Monthly salary" },

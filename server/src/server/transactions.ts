@@ -4,6 +4,7 @@ import z from "zod";
 import { SupportedCurrency } from "@prisma/client";
 import { TRPCError } from "@trpc/server";
 import { readAmount, writeAmount } from "@/lib/crypto";
+import lockUserBalanceUpdates from "@/lib/lockUserBalanceUpdates";
 import getNextRecurrenceDate from "@/helpers/getNextRecurrenceDate";
 import { DEFAULT_TIME_ZONE, getMonthRange, isValidTimeZone } from "@/helpers/serverTimeZone";
 
@@ -71,64 +72,62 @@ export const transactionsRouter = router({
       const userId = ctx.userId;
       const { categoryId, amount, currency, description, isRecurring, createdAt } = input;
 
-      // get category
-      const category = await prisma.category.findUnique({
-        where: {
-          id: categoryId,
-        },
-        select: {
-          type: true,
-        },
-      });
+      return prisma.$transaction(async (tx) => {
+        await lockUserBalanceUpdates(tx, userId);
 
-      // add new transaction
-      const newTransaction = await prisma.transaction.create({
-        data: {
-          userId: userId,
-          categoryId: categoryId,
-          amount: await writeAmount(amount),
-          currency: currency,
-          description: description,
-          isRecurring: isRecurring,
-          createdAt: createdAt || new Date().toISOString(),
-        },
-      });
+        const category = categoryId
+          ? await tx.category.findFirst({
+              where: {
+                id: categoryId,
+                OR: [{ userId }, { userId: null }],
+              },
+              select: { type: true },
+            })
+          : null;
 
-      // recurred transactions handler
-      if (isRecurring) {
-        const scheduledAt = getNextRecurrenceDate(new Date(), 1);
-        await prisma.pendingTransaction.create({
+        if (categoryId && !category) {
+          throw new TRPCError({ code: "NOT_FOUND", message: "Category not found" });
+        }
+
+        const newTransaction = await tx.transaction.create({
           data: {
             userId,
-            transactionId: newTransaction.id,
-            scheduledAt,
+            categoryId,
+            amount: await writeAmount(amount),
+            currency,
+            description,
+            isRecurring,
+            createdAt: createdAt || new Date().toISOString(),
           },
         });
-      }
 
-      // calculate transaction delta
-      const delta = category?.type === "INCOME" ? amount : -amount;
+        if (isRecurring) {
+          await tx.pendingTransaction.create({
+            data: {
+              userId,
+              transactionId: newTransaction.id,
+              scheduledAt: getNextRecurrenceDate(new Date(), 1),
+            },
+          });
+        }
 
-      // update balance (read current, compute new, write back)
-      const currentBalance = await prisma.balance.findUnique({ where: { userId } });
-      const currentAmount = currentBalance ? await readAmount(currentBalance.amount) : 0;
-      const newBalanceAmount = currentAmount + delta;
+        const delta = category?.type === "INCOME" ? amount : -amount;
+        const currentBalance = await tx.balance.findUnique({ where: { userId } });
+        const currentAmount = currentBalance ? await readAmount(currentBalance.amount) : 0;
+        const newBalanceAmount = currentAmount + delta;
 
-      const newBalance = await prisma.balance.upsert({
-        where: {
-          userId,
-        },
-        update: {
-          amount: await writeAmount(newBalanceAmount),
-        },
-        create: {
-          userId,
-          amount: await writeAmount(delta),
-          currency: currency || "AUD",
-        },
+        const newBalance = await tx.balance.upsert({
+          where: { userId },
+          update: { amount: await writeAmount(newBalanceAmount) },
+          create: {
+            userId,
+            amount: await writeAmount(delta),
+            currency: currency || "AUD",
+          },
+        });
+
+        return { newTransaction, newBalance: await readAmount(newBalance.amount) };
       });
-
-      return { newTransaction, newBalance: await readAmount(newBalance.amount) };
     }),
   getTotalIncomeByMonth: authenticatedProcedure
     .input(
@@ -230,51 +229,56 @@ export const transactionsRouter = router({
       const userId = ctx.userId;
       const { transactionId, categoryId, amount, currency, description, createdAt } = input;
 
-      const original = await prisma.transaction.findUnique({
-        where: { id: transactionId, userId },
-        include: { category: { select: { type: true } } },
-      });
-      if (!original) throw new TRPCError({ code: "NOT_FOUND" });
+      return prisma.$transaction(async (tx) => {
+        await lockUserBalanceUpdates(tx, userId);
 
-      // compute old delta
-      const oldType = original.category?.type;
-      const oldAmount = await readAmount(original.amount);
-      const oldDelta = oldType === "INCOME" ? oldAmount : -oldAmount;
-      // compute new delta
-      let newDelta = 0;
-      if (categoryId) {
-        const category = await prisma.category.findUnique({
-          where: { id: categoryId },
-          select: { type: true },
+        const original = await tx.transaction.findUnique({
+          where: { id: transactionId, userId },
+          include: { category: { select: { type: true } } },
         });
-        newDelta = category?.type === "INCOME" ? amount : -amount;
-      } else if (original.categoryId) {
-        // keep original category's type if categoryId not changed
-        newDelta = oldType === "INCOME" ? amount : -amount;
-      }
+        if (!original) throw new TRPCError({ code: "NOT_FOUND" });
 
-      // update transaction
-      const updatedTransaction = await prisma.transaction.update({
-        where: { id: transactionId },
-        data: {
-          categoryId,
-          amount: await writeAmount(amount),
-          currency,
-          description,
-          ...(createdAt ? { createdAt: new Date(createdAt) } : {}),
-        },
+        const oldType = original.category?.type;
+        const oldAmount = await readAmount(original.amount);
+        const oldDelta = oldType === "INCOME" ? oldAmount : -oldAmount;
+        let newDelta = 0;
+        if (categoryId) {
+          const category = await tx.category.findFirst({
+            where: {
+              id: categoryId,
+              OR: [{ userId }, { userId: null }],
+            },
+            select: { type: true },
+          });
+          if (!category) {
+            throw new TRPCError({ code: "NOT_FOUND", message: "Category not found" });
+          }
+          newDelta = category.type === "INCOME" ? amount : -amount;
+        } else if (original.categoryId) {
+          newDelta = oldType === "INCOME" ? amount : -amount;
+        }
+
+        const updatedTransaction = await tx.transaction.update({
+          where: { id: transactionId },
+          data: {
+            categoryId,
+            amount: await writeAmount(amount),
+            currency,
+            description,
+            ...(createdAt ? { createdAt: new Date(createdAt) } : {}),
+          },
+        });
+
+        const currentBalance = await tx.balance.findUnique({ where: { userId } });
+        const currentAmount = currentBalance ? await readAmount(currentBalance.amount) : 0;
+        const newBalanceAmount = currentAmount + (newDelta - oldDelta);
+
+        await tx.balance.update({
+          where: { userId },
+          data: { amount: await writeAmount(newBalanceAmount) },
+        });
+
+        return { updatedTransaction };
       });
-
-      // adjust balance by the difference
-      const currentBalance = await prisma.balance.findUnique({ where: { userId } });
-      const currentAmount = currentBalance ? await readAmount(currentBalance.amount) : 0;
-      const newBalanceAmount = currentAmount + (newDelta - oldDelta);
-
-      await prisma.balance.update({
-        where: { userId },
-        data: { amount: await writeAmount(newBalanceAmount) },
-      });
-
-      return { updatedTransaction };
     }),
 });
