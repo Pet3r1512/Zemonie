@@ -22,6 +22,7 @@ export async function processRecurringTransactions() {
   let processed = 0;
 
   for (const job of dueJobs) {
+    const leaseToken = crypto.randomUUID();
     const claim = await prisma.pendingTransaction.updateMany({
       where: {
         id: job.id,
@@ -32,13 +33,15 @@ export async function processRecurringTransactions() {
           { status: "PROCESSING", processingAt: { lte: recoveryCutoff } },
         ],
       },
-      data: { status: "PROCESSING", processingAt: now },
+      data: { status: "PROCESSING", processingAt: now, leaseToken },
     });
 
     if (claim.count === 0) continue;
 
     try {
       await prisma.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT "id" FROM "user" WHERE "id" = ${job.userId} FOR UPDATE`;
+
         const anchorDay = job.transaction.recurringDay ?? job.transaction.createdAt.getDate();
         const baseDate = new Date(
           job.scheduledAt.getFullYear(),
@@ -82,20 +85,28 @@ export async function processRecurringTransactions() {
           },
         });
 
-        await tx.pendingTransaction.update({
-          where: { id: job.id },
-          data: { status: "COMPLETED", processedAt: now, processingAt: null },
+        const completion = await tx.pendingTransaction.updateMany({
+          where: { id: job.id, status: "PROCESSING", leaseToken },
+          data: {
+            status: "COMPLETED",
+            processedAt: now,
+            processingAt: null,
+            leaseToken: null,
+          },
         });
+
+        if (completion.count !== 1) throw new Error("Recurring transaction lease lost");
       });
       processed += 1;
     } catch (err) {
       await prisma.pendingTransaction.updateMany({
-        where: { id: job.id, status: "PROCESSING", processingAt: now },
+        where: { id: job.id, status: "PROCESSING", leaseToken },
         data: {
           status: "FAILED",
           failedAt: now,
           failReason: err instanceof Error ? err.message : "Unknown error",
           processingAt: null,
+          leaseToken: null,
         },
       });
     }

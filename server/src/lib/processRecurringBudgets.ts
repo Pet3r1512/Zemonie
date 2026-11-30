@@ -30,6 +30,7 @@ export async function processRecurringBudgets() {
   let processed = 0;
 
   for (const job of dueJobs) {
+    const leaseToken = crypto.randomUUID();
     const claim = await prisma.pendingBudget.updateMany({
       where: {
         id: job.id,
@@ -40,7 +41,7 @@ export async function processRecurringBudgets() {
           { status: "PROCESSING", processingAt: { lte: recoveryCutoff } },
         ],
       },
-      data: { status: "PROCESSING", processingAt: now },
+      data: { status: "PROCESSING", processingAt: now, leaseToken },
     });
 
     if (claim.count === 0) continue;
@@ -71,20 +72,28 @@ export async function processRecurringBudgets() {
           },
         });
 
-        await tx.pendingBudget.update({
-          where: { id: job.id },
-          data: { status: "COMPLETED", processedAt: now, processingAt: null },
+        const completion = await tx.pendingBudget.updateMany({
+          where: { id: job.id, status: "PROCESSING", leaseToken },
+          data: {
+            status: "COMPLETED",
+            processedAt: now,
+            processingAt: null,
+            leaseToken: null,
+          },
         });
+
+        if (completion.count !== 1) throw new Error("Recurring budget lease lost");
       });
       processed += 1;
     } catch (err) {
       await prisma.pendingBudget.updateMany({
-        where: { id: job.id, status: "PROCESSING", processingAt: now },
+        where: { id: job.id, status: "PROCESSING", leaseToken },
         data: {
           status: "FAILED",
           failedAt: now,
           failReason: err instanceof Error ? err.message : "Unknown error",
           processingAt: null,
+          leaseToken: null,
         },
       });
     }

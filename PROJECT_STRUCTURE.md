@@ -266,8 +266,8 @@ src/
 | **Transaction**        | id, userId, categoryId, amount (Decimal), currency, description, createdAt                                                   |
 | **Balance**            | id, userId (unique), amount (Decimal, encrypted), currency                                                                   |
 | **Budget**             | id, userId, categoryId, amount, currency, duration, isRecurring, isRollOver, startDate, endDate, parentBudgetId (recurrence) |
-| **PendingBudget**      | id, userId, budgetId, status, scheduledAt, processingAt (leased recurring job queue)                                         |
-| **PendingTransaction** | id, userId, transactionId, status, scheduledAt, processingAt (leased recurring job queue)                                    |
+| **PendingBudget**      | id, userId, budgetId, status, scheduledAt, processingAt, leaseToken (leased recurring job queue)                             |
+| **PendingTransaction** | id, userId, transactionId, status, scheduledAt, processingAt, leaseToken (leased recurring job queue)                        |
 
 Enums: `CategoryType` (INCOME, EXPENSE), `SupportedCurrency` (USD, AUD, VND), `BudgetDuration` (WEEK_1…MONTH_12), `PendingJobStatus` (PENDING, PROCESSING, COMPLETED, FAILED)
 
@@ -284,6 +284,8 @@ Enums: `CategoryType` (INCOME, EXPENSE), `SupportedCurrency` (USD, AUD, VND), `B
 | `20260628000000_encrypt_amount_fields`             | AES-GCM encryption of amount fields          |
 | `20260630085807_add_pending_transactions`          | Pending transaction job queue                |
 | `20260630093733_add_transaction_recurrence_fields` | Transaction recurrence fields                |
+| `20261130000000_add_recurring_job_leases`          | Processing leases for recurring jobs         |
+| `20261130150000_add_recurring_job_lease_tokens`    | Attempt-specific lease tokens                |
 
 ---
 

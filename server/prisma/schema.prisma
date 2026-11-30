@@ -201,6 +201,7 @@ model PendingBudget {
   failedAt DateTime?
   failReason String?
   processingAt DateTime?
+  leaseToken String?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   budget Budget @relation(fields: [budgetId], references: [id], onDelete: Cascade)
@@ -221,6 +222,7 @@ model PendingTransaction {
   failedAt DateTime?
   failReason String?
   processingAt DateTime?
+  leaseToken String?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   transaction Transaction @relation(fields: [transactionId], references: [id])
