@@ -189,16 +189,12 @@ jobs:
           export CLOUDFLARE_API_TOKEN
           printf 'DATABASE_URL=%s\n' "$DATABASE_URL" > .secrets.env
           printf 'BETTER_AUTH_SECRET=%s\n' "$BETTER_AUTH_SECRET" >> .secrets.env
-          printf 'BETTER_AUTH_URL=%s\n' "$BETTER_AUTH_URL" >> .secrets.env
-          printf 'TRUSTED_ORIGINS=%s\n' "$TRUSTED_ORIGINS" >> .secrets.env
           printf 'TURNSTILE_SECRET=%s\n' "$TURNSTILE_SECRET" >> .secrets.env
           pnpm wrangler deploy --minify --config wrangler.staging.jsonc --secrets-file .secrets.env
         working-directory: server
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL_STAGING }}
           BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
-          BETTER_AUTH_URL: ${{ secrets.BETTER_AUTH_URL_STAGING }}
-          TRUSTED_ORIGINS: ${{ secrets.TRUSTED_ORIGINS_STAGING }}
           TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
 
       # Deploy client

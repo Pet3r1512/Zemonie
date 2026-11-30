@@ -11,6 +11,7 @@ import {
   LoginLimitStore,
   SignInOutcome,
 } from "./login-lockout";
+import { requireSignInAccount } from "./requireSignInAccount";
 
 const isProduction = process.env.NODE_ENV !== "development";
 
@@ -48,21 +49,25 @@ export const auth = betterAuth({
 
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
-      if (ctx.path !== SIGN_IN_PATH || !loginLimitStore) return;
+      if (ctx.path !== SIGN_IN_PATH) return;
       const email = emailFromBody(ctx.body);
       if (!email) return;
 
-      const status = await getLockoutStatus(loginLimitStore, email, Date.now());
-      if (!status.locked) return;
+      if (loginLimitStore) {
+        const status = await getLockoutStatus(loginLimitStore, email, Date.now());
+        if (status.locked) {
+          throw new APIError(
+            "TOO_MANY_REQUESTS",
+            {
+              message: "Too many failed sign-in attempts. Please try again later.",
+              code: "LOGIN_TEMPORARILY_LOCKED",
+            },
+            { "X-Retry-After": String(status.retryAfterSeconds) },
+          );
+        }
+      }
 
-      throw new APIError(
-        "TOO_MANY_REQUESTS",
-        {
-          message: "Too many failed sign-in attempts. Please try again later.",
-          code: "LOGIN_TEMPORARILY_LOCKED",
-        },
-        { "X-Retry-After": String(status.retryAfterSeconds) },
-      );
+      await requireSignInAccount(email);
     }),
     after: createAuthMiddleware(async (ctx) => {
       if (ctx.path !== SIGN_IN_PATH || !loginLimitStore) return;

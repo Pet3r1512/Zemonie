@@ -20,7 +20,11 @@ export default async function SignUpEmail(credentials: SignUpFormType & { captch
     throw new Error(getAuthErrorMessage(error, "Too many attempts"));
   }
   if (error) {
-    throw error;
+    const signUpError = new Error(getAuthErrorMessage(error, "Sign up failed")) as Error & {
+      code?: string;
+    };
+    if (typeof error.code === "string") signUpError.code = error.code;
+    throw signUpError;
   }
 
   return data;
