@@ -72,14 +72,19 @@ export const transactionsRouter = router({
       const { categoryId, amount, currency, description, isRecurring, createdAt } = input;
 
       // get category
-      const category = await prisma.category.findUnique({
-        where: {
-          id: categoryId,
-        },
-        select: {
-          type: true,
-        },
-      });
+      const category = categoryId
+        ? await prisma.category.findFirst({
+            where: {
+              id: categoryId,
+              OR: [{ userId }, { userId: null }],
+            },
+            select: { type: true },
+          })
+        : null;
+
+      if (categoryId && !category) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Category not found" });
+      }
 
       // add new transaction
       const newTransaction = await prisma.transaction.create({
@@ -243,11 +248,17 @@ export const transactionsRouter = router({
       // compute new delta
       let newDelta = 0;
       if (categoryId) {
-        const category = await prisma.category.findUnique({
-          where: { id: categoryId },
+        const category = await prisma.category.findFirst({
+          where: {
+            id: categoryId,
+            OR: [{ userId }, { userId: null }],
+          },
           select: { type: true },
         });
-        newDelta = category?.type === "INCOME" ? amount : -amount;
+        if (!category) {
+          throw new TRPCError({ code: "NOT_FOUND", message: "Category not found" });
+        }
+        newDelta = category.type === "INCOME" ? amount : -amount;
       } else if (original.categoryId) {
         // keep original category's type if categoryId not changed
         newDelta = oldType === "INCOME" ? amount : -amount;
