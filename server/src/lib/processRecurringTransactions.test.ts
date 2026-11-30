@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { prismaMock, transactionMock } = vi.hoisted(() => ({
+const { prismaMock, transactionMock, lockUserBalanceUpdatesMock } = vi.hoisted(() => ({
   prismaMock: {
     pendingTransaction: { findMany: vi.fn(), updateMany: vi.fn() },
     $transaction: vi.fn(),
@@ -9,11 +9,14 @@ const { prismaMock, transactionMock } = vi.hoisted(() => ({
     transaction: { create: vi.fn() },
     balance: { findUnique: vi.fn(), upsert: vi.fn() },
     pendingTransaction: { create: vi.fn(), updateMany: vi.fn() },
-    $queryRaw: vi.fn(),
   },
+  lockUserBalanceUpdatesMock: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({ default: prismaMock }));
+vi.mock("@/lib/lockUserBalanceUpdates", () => ({
+  default: lockUserBalanceUpdatesMock,
+}));
 vi.mock("@/lib/crypto", () => ({
   readAmount: vi.fn(async (amount: string) => (amount === "balance" ? 100 : 25)),
   writeAmount: vi.fn(async (amount: number) => String(amount)),
@@ -49,7 +52,6 @@ describe("processRecurringTransactions", () => {
     transactionMock.balance.upsert.mockResolvedValue({});
     transactionMock.pendingTransaction.create.mockResolvedValue({});
     transactionMock.pendingTransaction.updateMany.mockResolvedValue({ count: 1 });
-    transactionMock.$queryRaw.mockResolvedValue([]);
   });
 
   it("updates the balance atomically with a recurring expense", async () => {
@@ -70,10 +72,10 @@ describe("processRecurringTransactions", () => {
       update: { amount: "75" },
       create: { userId: "user-1", amount: "-25", currency: "AUD" },
     });
-    expect(transactionMock.$queryRaw).toHaveBeenCalledOnce();
-    const lockQuery = transactionMock.$queryRaw.mock.calls[0][0].join("");
-    expect(lockQuery).toContain('FROM "user"');
-    expect(lockQuery).toContain("FOR UPDATE");
+    expect(lockUserBalanceUpdatesMock).toHaveBeenCalledWith(transactionMock, "user-1");
+    expect(lockUserBalanceUpdatesMock.mock.invocationCallOrder[0]).toBeLessThan(
+      transactionMock.balance.findUnique.mock.invocationCallOrder[0],
+    );
     expect(transactionMock.pendingTransaction.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: { id: "pending-1", status: "PROCESSING", leaseToken },

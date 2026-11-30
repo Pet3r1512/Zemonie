@@ -1,13 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { prismaMock, authMock } = vi.hoisted(() => ({
+const { prismaMock, authMock, lockUserBalanceUpdatesMock } = vi.hoisted(() => ({
   prismaMock: {
     category: { findFirst: vi.fn() },
     transaction: { create: vi.fn(), findUnique: vi.fn(), update: vi.fn() },
     pendingTransaction: { create: vi.fn() },
     balance: { findUnique: vi.fn(), upsert: vi.fn(), update: vi.fn() },
+    $transaction: vi.fn(),
   },
   authMock: { api: { getSession: vi.fn() } },
+  lockUserBalanceUpdatesMock: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({ default: prismaMock }));
@@ -15,6 +17,9 @@ vi.mock("@/lib/auth", () => ({ auth: authMock }));
 vi.mock("@/lib/crypto", () => ({
   readAmount: vi.fn(async () => 100),
   writeAmount: vi.fn(async (value: number) => String(value)),
+}));
+vi.mock("@/lib/lockUserBalanceUpdates", () => ({
+  default: lockUserBalanceUpdatesMock,
 }));
 
 import { transactionsRouter } from "./transactions";
@@ -30,6 +35,7 @@ describe("transaction category authorization", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     authMock.api.getSession.mockResolvedValue({ user: { id: "user-1" } });
+    prismaMock.$transaction.mockImplementation(async (callback) => callback(prismaMock));
   });
 
   it("rejects another user's category when creating a transaction", async () => {
@@ -65,5 +71,47 @@ describe("transaction category authorization", () => {
     ).rejects.toMatchObject({ code: "NOT_FOUND" });
 
     expect(prismaMock.transaction.update).not.toHaveBeenCalled();
+  });
+
+  it("locks the user's balance before adding a transaction", async () => {
+    prismaMock.category.findFirst.mockResolvedValue({ type: "EXPENSE" });
+    prismaMock.transaction.create.mockResolvedValue({ id: "transaction-2" });
+    prismaMock.balance.findUnique.mockResolvedValue({ amount: "balance" });
+    prismaMock.balance.upsert.mockResolvedValue({ amount: "updated-balance" });
+
+    await caller().addTransaction({ categoryId: 3, amount: 25, currency: "AUD" });
+
+    expect(lockUserBalanceUpdatesMock).toHaveBeenCalledWith(prismaMock, "user-1");
+    expect(lockUserBalanceUpdatesMock.mock.invocationCallOrder[0]).toBeLessThan(
+      prismaMock.balance.findUnique.mock.invocationCallOrder[0],
+    );
+  });
+
+  it("locks the user's balance before reading a transaction to update", async () => {
+    prismaMock.transaction.findUnique.mockResolvedValue({
+      id: "transaction-1",
+      userId: "user-1",
+      categoryId: 1,
+      amount: "amount",
+      category: { type: "EXPENSE" },
+    });
+    prismaMock.category.findFirst.mockResolvedValue({ type: "EXPENSE" });
+    prismaMock.transaction.update.mockResolvedValue({ id: "transaction-1" });
+    prismaMock.balance.findUnique.mockResolvedValue({ amount: "balance" });
+    prismaMock.balance.update.mockResolvedValue({});
+
+    await caller().updateTransaction({
+      transactionId: "transaction-1",
+      categoryId: 1,
+      amount: 50,
+    });
+
+    expect(lockUserBalanceUpdatesMock).toHaveBeenCalledWith(prismaMock, "user-1");
+    expect(lockUserBalanceUpdatesMock.mock.invocationCallOrder[0]).toBeLessThan(
+      prismaMock.transaction.findUnique.mock.invocationCallOrder[0],
+    );
+    expect(lockUserBalanceUpdatesMock.mock.invocationCallOrder[0]).toBeLessThan(
+      prismaMock.balance.findUnique.mock.invocationCallOrder[0],
+    );
   });
 });
