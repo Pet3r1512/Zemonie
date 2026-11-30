@@ -1,17 +1,20 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import getIncomeBreakdown from "@/api/dashboard/charts/IncomeBreakdown";
 import useFetchCurrentMonthExpenses from "@/hooks/data/useFetchCurrentMonthExpense";
 import useFetchCurrentMonthIncome from "@/hooks/data/useFetchCurrentMonthIncome";
 import Charts from "./_index";
 
 vi.mock("@/hooks/data/useFetchCurrentMonthIncome", () => ({ default: vi.fn() }));
 vi.mock("@/hooks/data/useFetchCurrentMonthExpense", () => ({ default: vi.fn() }));
+vi.mock("@/api/dashboard/charts/IncomeBreakdown", () => ({ default: vi.fn() }));
 
 const { queryState, received } = vi.hoisted(() => ({
   queryState: {
     spendingByCategory: undefined as unknown,
     incomeBreakdown: undefined as unknown,
     last7Days: undefined as unknown,
+    incomeQueryFn: undefined as (() => Promise<unknown>) | undefined,
   },
   received: {
     incomeExpense: undefined as unknown,
@@ -22,9 +25,18 @@ const { queryState, received } = vi.hoisted(() => ({
 }));
 
 vi.mock("@tanstack/react-query", () => ({
-  useQuery: ({ queryKey }: { queryKey: readonly unknown[] }) => {
+  useQuery: ({
+    queryKey,
+    queryFn,
+  }: {
+    queryKey: readonly unknown[];
+    queryFn?: () => Promise<unknown>;
+  }) => {
     if (queryKey[0] === "spendingByCategory") return { data: queryState.spendingByCategory };
-    if (queryKey[0] === "incomeBreakdown") return { data: queryState.incomeBreakdown };
+    if (queryKey[0] === "incomeBreakdown") {
+      queryState.incomeQueryFn = queryFn;
+      return { data: queryState.incomeBreakdown };
+    }
     if (queryKey[0] === "last7DaysExpenses") return { data: queryState.last7Days };
     return { data: undefined };
   },
@@ -72,6 +84,7 @@ beforeEach(() => {
   received.spendingByCategory = undefined;
   received.incomeBreakdown = undefined;
   received.last7Days = undefined;
+  queryState.incomeQueryFn = undefined;
 
   mockUseFetchCurrentMonthIncome.mockReturnValue({
     data: { success: true, totalCurrentMonthIncome: { totalIncome: 5000 } },
@@ -117,6 +130,19 @@ describe("Charts", () => {
     render(<Charts />);
 
     expect(received.incomeBreakdown).toEqual(summary);
+  });
+
+  it("queries the current month income breakdown", async () => {
+    const mockIncomeBreakdown = vi.mocked(getIncomeBreakdown);
+    mockIncomeBreakdown.mockResolvedValue({ incomeBreakdown: undefined });
+    render(<Charts />);
+
+    await queryState.incomeQueryFn?.();
+
+    expect(mockIncomeBreakdown).toHaveBeenCalledWith({
+      month: now.getMonth() + 1,
+      year: now.getFullYear(),
+    });
   });
 
   it("passes fetched last-7-days data to the bar chart", () => {
