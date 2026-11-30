@@ -17,8 +17,20 @@ type SpendingByCategoryProps = {
   data: { expenseCategorySummary: ExpenseCategoryEntry[] } | undefined;
 };
 
+export type CategoryBreakdownEntry = {
+  name: string;
+  value: number;
+  fill: string;
+  categoryId: number;
+};
+
+type CategoryBreakdownProps = {
+  title: string;
+  emptyMessage: string;
+  data: CategoryBreakdownEntry[];
+};
+
 export function SpendingByCategory({ data }: SpendingByCategoryProps) {
-  const user_preferences = useUserPreferences();
   const summary: ExpenseCategoryEntry[] = data?.expenseCategorySummary ?? [];
 
   const chartData = summary.map((entry) => {
@@ -33,8 +45,18 @@ export function SpendingByCategory({ data }: SpendingByCategoryProps) {
     };
   });
 
-  const totalAmount = chartData.reduce((sum, entry) => sum + entry.value, 0);
-  const currency = user_preferences.data?.preferences?.currency ?? "AUD";
+  return (
+    <CategoryBreakdown
+      title="Spending by Category"
+      emptyMessage="No expenses this month"
+      data={chartData}
+    />
+  );
+}
+
+export function CategoryBreakdown({ title, emptyMessage, data }: CategoryBreakdownProps) {
+  const totalAmount = data.reduce((sum, entry) => sum + entry.value, 0);
+  const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
   const totalStr = formatCurrency(totalAmount, currency);
   const valueFontSize =
     totalStr.length > 10
@@ -46,7 +68,7 @@ export function SpendingByCategory({ data }: SpendingByCategoryProps) {
           : "text-3xl";
 
   const chartConfig: ChartConfig = {};
-  for (const item of chartData) {
+  for (const item of data) {
     chartConfig[item.categoryId] = {
       label: item.name,
       color: item.fill,
@@ -54,21 +76,21 @@ export function SpendingByCategory({ data }: SpendingByCategoryProps) {
   }
 
   const highestIndex =
-    chartData.length > 0
-      ? chartData.reduce(
+    data.length > 0
+      ? data.reduce(
           (maxIdx, entry, idx, arr) => (entry.value > arr[maxIdx].value ? idx : maxIdx),
           0,
         )
       : -1;
 
-  if (summary.length === 0) {
+  if (data.length === 0) {
     return (
       <Card className="flex flex-col shadow-sm hover:shadow-md transition-shadow duration-200">
         <CardHeader className="items-center pb-0">
-          <CardTitle>Spending by Category</CardTitle>
+          <CardTitle>{title}</CardTitle>
         </CardHeader>
         <CardContent className="flex-1 flex items-center justify-center pb-0">
-          <p className="text-muted-foreground text-sm">No expenses this month</p>
+          <p className="text-muted-foreground text-sm">{emptyMessage}</p>
         </CardContent>
       </Card>
     );
@@ -77,7 +99,7 @@ export function SpendingByCategory({ data }: SpendingByCategoryProps) {
   return (
     <Card className="flex flex-col shadow-sm hover:shadow-md transition-shadow duration-200">
       <CardHeader className="items-center pb-0">
-        <CardTitle>Spending by Category</CardTitle>
+        <CardTitle>{title}</CardTitle>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-62.5">
@@ -105,7 +127,7 @@ export function SpendingByCategory({ data }: SpendingByCategoryProps) {
               }}
             />
             <Pie
-              data={chartData}
+              data={data}
               dataKey="value"
               nameKey="name"
               innerRadius={60}
@@ -152,7 +174,7 @@ export function SpendingByCategory({ data }: SpendingByCategoryProps) {
       </CardContent>
       <CardFooter className="flex-col gap-2 text-sm">
         <div className="flex flex-wrap gap-2 justify-center">
-          {chartData.map((entry) => {
+          {data.map((entry) => {
             const pct = totalAmount > 0 ? ((entry.value / totalAmount) * 100).toFixed(1) : "0.0";
             return (
               <div key={entry.categoryId} className="flex items-center gap-1.5 text-xs">

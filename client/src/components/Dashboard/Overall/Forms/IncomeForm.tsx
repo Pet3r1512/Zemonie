@@ -69,6 +69,9 @@ export function IncomeForm({ onClose }: { onClose: () => void }) {
       queryClient.invalidateQueries({
         queryKey: ["totalIncome"],
       });
+      queryClient.invalidateQueries({
+        queryKey: ["incomeBreakdown"],
+      });
     },
   });
 
