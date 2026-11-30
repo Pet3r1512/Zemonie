@@ -34,6 +34,7 @@ jobs:
 
       - name: Deploy server to production
         run: |
+          : "${TURNSTILE_SECRET:?Missing repository secret TURNSTILE_SECRECT}"
           printf 'DATABASE_URL=%s\n' "$DATABASE_URL" > .secrets.env
           printf 'BETTER_AUTH_SECRET=%s\n' "$BETTER_AUTH_SECRET" >> .secrets.env
           printf 'TURNSTILE_SECRET=%s\n' "$TURNSTILE_SECRET" >> .secrets.env
@@ -42,7 +43,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
-          TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
+          # The repository secret keeps this legacy spelling; map it to the runtime variable.
+          TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRECT }}
 
   deploy-client:
     runs-on: ubuntu-latest
@@ -65,9 +67,10 @@ jobs:
 
       - name: Build and deploy client to production
         run: |
+          : "${VITE_TURNSTILE_SITE_KEY:?Missing repository secret TURNSTILE_SITE_KEY}"
           pnpm build
           pnpm wrangler deploy --minify
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           VITE_SERVER_URL: https://api.zemonie.site
-          VITE_TURNSTILE_SITE_KEY: 0x4AAAAAAF-F5zDNfACWQAq_
+          VITE_TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
