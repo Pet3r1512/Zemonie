@@ -44,7 +44,11 @@ vi.mock("@/components/ui/amount-input", () => ({
       aria-label="amount"
       type="number"
       value={value ?? ""}
-      onChange={(event) => onChange(Number(event.currentTarget.value))}
+      onChange={(event) => {
+        const inputValue = event.currentTarget.value;
+        const parsedValue = inputValue ? Number(inputValue) : undefined;
+        if (parsedValue !== undefined && Number.isFinite(parsedValue)) onChange(parsedValue);
+      }}
     />
   ),
 }));
