@@ -2,6 +2,7 @@ export interface AuthErrorLike {
   status?: number;
   message?: string;
   retryAfter?: number;
+  code?: string;
 }
 
 export function readRetryAfterSeconds(headers: Headers): number | undefined {
