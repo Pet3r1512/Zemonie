@@ -39,8 +39,8 @@ export default function SignUpForm({ className }: { className?: string }) {
   const mutation = useMutation({
     mutationKey: ["signup"],
     mutationFn: SignUpEmail,
-    onError: (error: any) => {
-      if (error.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
+    onError: (error) => {
+      if ("code" in error && error.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
         return toast.error("This Email Is Existed. Please Sign In or Use Another Email");
       }
       return toast.error(error.message || "Something went wrong. Please try again.");
