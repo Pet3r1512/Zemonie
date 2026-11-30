@@ -252,6 +252,7 @@ src/
 | `lockUserBalanceUpdates.ts`           | Serialize per-user balance read-modify-write transactions                                   |
 | `processRecurringBudgets.ts`          | Cron-processed recurring budget creation                                                    |
 | `processRecurringTransactions.ts`     | Cron-processed recurring transactions                                                       |
+| `cleanupE2eAccounts.ts`               | Remove test-created accounts after E2E runs                                                 |
 | `analytics/CalculateHighestIncome.ts` | Highest income calculation utility                                                          |
 
 ### Database Models (`prisma/schema.prisma`)

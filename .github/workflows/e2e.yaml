@@ -1,4 +1,8 @@
 name: E2E
+concurrency:
+  group: e2e-staging-database
+  cancel-in-progress: false
+
 on:
   workflow_dispatch:
   schedule:
@@ -45,7 +49,15 @@ jobs:
           EOF
 
       - run: cd client && pnpm exec playwright install --with-deps chromium
-      - run: cd client && pnpm exec playwright test --project=chromium
+      - name: Run Playwright tests
+        id: playwright
+        run: cd client && pnpm exec playwright test --project=chromium
+      - name: Clean up E2E accounts
+        if: always() && steps.playwright.outcome != 'skipped'
+        run: pnpm exec tsx scripts/cleanup-e2e-accounts.ts
+        working-directory: server
+        env:
+          E2E_CLEANUP_ENABLED: "true"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
