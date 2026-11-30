@@ -313,4 +313,19 @@ describe("onError callback tests", () => {
       expect(toast.error).toHaveBeenCalledWith("Sign in failed");
     });
   });
+
+  it("shows the specific message when the account does not exist", async () => {
+    mockUseMutation.mockImplementation(({ onError }: any) => ({
+      mutate: () => onError(new Error("Account not found")),
+      isPending: false,
+    }));
+
+    renderForm();
+    await fillForm();
+    fireEvent.submit(screen.getByRole("form"));
+
+    await waitFor(() => {
+      expect(toast.error).toHaveBeenCalledWith("Account not found");
+    });
+  });
 });
