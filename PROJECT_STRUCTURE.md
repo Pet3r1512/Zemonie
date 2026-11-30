@@ -235,7 +235,7 @@ src/
 | `_index.ts`       | Root router (merges all sub-routers)                  |
 | `transactions.ts` | getTransactions, addTransaction, summaries            |
 | `balance.ts`      | createDefaultBalance, getCurrentBalance               |
-| `categories.ts`   | seedDefaultCategories, getGlobalCategories            |
+| `categories.ts`   | seedDefaultCategories (auth), getGlobalCategories     |
 | `analytics.ts`    | highestIncomeOfMonth, incomeGrowth, expense analytics |
 | `budget.ts`       | Recurring budget create/get/delete                    |
 | `user.ts`         | setup (avatar, currency, balance)                     |
@@ -266,8 +266,8 @@ src/
 | **Transaction**        | id, userId, categoryId, amount (Decimal), currency, description, createdAt                                                   |
 | **Balance**            | id, userId (unique), amount (Decimal, encrypted), currency                                                                   |
 | **Budget**             | id, userId, categoryId, amount, currency, duration, isRecurring, isRollOver, startDate, endDate, parentBudgetId (recurrence) |
-| **PendingBudget**      | id, userId, budgetId, status, scheduledAt (recurring job queue)                                                              |
-| **PendingTransaction** | id, userId, transactionId, status, scheduledAt (recurring job queue)                                                         |
+| **PendingBudget**      | id, userId, budgetId, status, scheduledAt, processingAt (leased recurring job queue)                                         |
+| **PendingTransaction** | id, userId, transactionId, status, scheduledAt, processingAt (leased recurring job queue)                                    |
 
 Enums: `CategoryType` (INCOME, EXPENSE), `SupportedCurrency` (USD, AUD, VND), `BudgetDuration` (WEEK_1…MONTH_12), `PendingJobStatus` (PENDING, PROCESSING, COMPLETED, FAILED)
 
