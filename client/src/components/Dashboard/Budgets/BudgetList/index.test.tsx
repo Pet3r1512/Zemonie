@@ -1,7 +1,7 @@
 import { describe, it } from "vitest";
 import { BudgetDuration, BudgetResponseType } from "./types";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import BudgetListContainer from ".";
 import getBudgets from "@/api/dashboard/budget/getBudgets";
 import { Currency } from "@/api/users/createBalance";
@@ -209,5 +209,49 @@ describe("Budget List tests", () => {
     expect(screen.getByText(/15.*2026/)).toBeInTheDocument();
     expect(screen.queryByText("Lunch")).not.toBeInTheDocument();
     expect(screen.queryByText("Later fuel")).not.toBeInTheDocument();
+  });
+
+  it("hides the breakdown tooltip when the drawer opens", async () => {
+    vi.mocked(getBudgets).mockResolvedValue({
+      budgets: { budgets: mockBudgets, transactions: [] },
+    });
+
+    renderBudgetList();
+    const breakdownButton = (
+      await screen.findAllByRole("button", {
+        name: "View budget transactions",
+      })
+    )[0];
+    fireEvent.mouseEnter(breakdownButton);
+
+    expect(await screen.findByText("Transactions Breakdown")).toBeInTheDocument();
+    fireEvent.click(breakdownButton);
+
+    expect(await screen.findByText("Budget Breakdown")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText("Transactions Breakdown")).not.toBeInTheDocument();
+    });
+  });
+
+  it("cancels a pending tooltip when the breakdown drawer opens", async () => {
+    vi.mocked(getBudgets).mockResolvedValue({
+      budgets: { budgets: mockBudgets, transactions: [] },
+    });
+
+    renderBudgetList();
+    const breakdownButton = (
+      await screen.findAllByRole("button", {
+        name: "View budget transactions",
+      })
+    )[0];
+    fireEvent.mouseEnter(breakdownButton);
+    fireEvent.click(breakdownButton);
+
+    expect(await screen.findByText("Budget Breakdown")).toBeInTheDocument();
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 350));
+    });
+
+    expect(screen.queryByText("Transactions Breakdown")).not.toBeInTheDocument();
   });
 });
