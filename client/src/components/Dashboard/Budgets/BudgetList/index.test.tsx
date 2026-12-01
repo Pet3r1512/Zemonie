@@ -149,4 +149,65 @@ describe("Budget List tests", () => {
     expect(await screen.findByText("Budget Breakdown")).toBeInTheDocument();
     expect(screen.queryByText("Duration")).not.toBeInTheDocument();
   });
+
+  it("shows only the budget's transactions with amounts and dates", async () => {
+    vi.mocked(getBudgets).mockResolvedValue({
+      budgets: {
+        budgets: [mockBudgets[0]],
+        transactions: [
+          {
+            id: "transaction-in-budget",
+            userId: "mockUserId",
+            categoryId: 10,
+            amount: 125,
+            currency: Currency.AUD,
+            createdAt: "2026-11-15T12:30:00.000Z",
+            description: "Fuel",
+            parentTransactionId: null,
+          },
+          {
+            id: "transaction-without-description",
+            userId: "mockUserId",
+            categoryId: 10,
+            amount: 15,
+            currency: Currency.AUD,
+            createdAt: "2026-11-10T09:00:00.000Z",
+            description: null,
+            parentTransactionId: null,
+          },
+          {
+            id: "transaction-other-category",
+            userId: "mockUserId",
+            categoryId: 8,
+            amount: 40,
+            currency: Currency.AUD,
+            createdAt: "2026-11-15T12:30:00.000Z",
+            description: "Lunch",
+            parentTransactionId: null,
+          },
+          {
+            id: "transaction-outside-budget",
+            userId: "mockUserId",
+            categoryId: 10,
+            amount: 20,
+            currency: Currency.AUD,
+            createdAt: "2026-12-01T12:30:00.000Z",
+            description: "Later fuel",
+            parentTransactionId: null,
+          },
+        ],
+      },
+    });
+
+    renderBudgetList();
+    fireEvent.click(await screen.findByRole("button", { name: "View budget transactions" }));
+
+    expect(await screen.findByText("Vehicle / Transport • Fuel")).toBeInTheDocument();
+    expect(screen.getAllByText("Vehicle / Transport")).toHaveLength(2);
+    expect(screen.getByText(/140\.00/)).toBeInTheDocument();
+    expect(screen.getByText(/125\.00/)).toBeInTheDocument();
+    expect(screen.getByText(/11\/15\/2026/)).toBeInTheDocument();
+    expect(screen.queryByText("Lunch")).not.toBeInTheDocument();
+    expect(screen.queryByText("Later fuel")).not.toBeInTheDocument();
+  });
 });
