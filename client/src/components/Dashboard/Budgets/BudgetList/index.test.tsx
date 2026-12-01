@@ -1,7 +1,7 @@
 import { describe, it } from "vitest";
 import { BudgetDuration, BudgetResponseType } from "./types";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import BudgetListContainer from ".";
 import getBudgets from "@/api/dashboard/budget/getBudgets";
 import { Currency } from "@/api/users/createBalance";
@@ -67,11 +67,25 @@ describe("Budget List tests", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     vi.mocked(getBudgets).mockReset();
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn((media: string) => ({
+        matches: false,
+        media,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    );
 
     vi.spyOn(globalThis, "fetch").mockImplementation(() => new Promise(() => {}));
   });
 
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.resetAllMocks();
   });
 
@@ -113,5 +127,26 @@ describe("Budget List tests", () => {
     const budgetItems = await screen.findAllByLabelText("budget-item");
 
     expect(budgetItems).toHaveLength(mockBudgets.length);
+  });
+
+  it("provides a separate action to open budget details", async () => {
+    vi.mocked(getBudgets).mockResolvedValue({ budgets: { budgets: mockBudgets } });
+
+    renderBudgetList();
+    fireEvent.click((await screen.findAllByRole("button", { name: "View budget details" }))[0]);
+
+    expect(await screen.findByText("Duration")).toBeInTheDocument();
+  });
+
+  it("opens the transaction breakdown without opening budget details", async () => {
+    vi.mocked(getBudgets).mockResolvedValue({ budgets: { budgets: mockBudgets } });
+
+    renderBudgetList();
+    fireEvent.click(
+      (await screen.findAllByRole("button", { name: "View budget transactions" }))[0],
+    );
+
+    expect(await screen.findByText("Budget Breakdown")).toBeInTheDocument();
+    expect(screen.queryByText("Duration")).not.toBeInTheDocument();
   });
 });

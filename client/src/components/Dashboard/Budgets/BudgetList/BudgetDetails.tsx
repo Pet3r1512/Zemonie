@@ -59,7 +59,7 @@ export function BudgetDetails({
   children,
 }: {
   budget: BudgetResponseType;
-  children: React.ReactNode;
+  children: React.ReactNode | ((openDetails: () => void) => React.ReactNode);
 }) {
   const [active, setActive] = useState(false);
   const [editMode, setEditMode] = useState<boolean>(false);
@@ -105,6 +105,8 @@ export function BudgetDetails({
   const period = `${formatUserCalendarDate(budget.startDate)} – ${formatUserCalendarDate(
     budget.endDate,
   )}`;
+  const openDetails = () => setActive(true);
+  const triggerContent = typeof children === "function" ? children(openDetails) : children;
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -273,11 +275,10 @@ export function BudgetDetails({
 
       <m.div
         layoutId={`card-${budget.id}-${id}`}
-        onClick={() => setActive(true)}
-        className={`cursor-pointer ${animating ? "will-change-transform" : "will-change-auto"}`}
+        className={animating ? "will-change-transform" : "will-change-auto"}
         style={{ visibility: active ? "hidden" : "visible" }}
       >
-        {children}
+        {triggerContent}
       </m.div>
     </LazyMotion>
   );

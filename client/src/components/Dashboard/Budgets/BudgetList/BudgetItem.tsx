@@ -2,24 +2,29 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Progress } from "@/components/ui/progress";
-import { Repeat } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Eye, Repeat } from "lucide-react";
 import { BudgetResponseType } from "./types";
 import CalculateBudgetProgress from "@/helpers/calculateBudgetProgress";
 import { formatCurrency } from "@/helpers/formatCurrency";
 import { formatUserCalendarDate } from "@/helpers/userTimezone";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
 import categoryColorDictionary from "@/types/CategoryDict";
+import BudgetChildTransactions from "@/components/Dashboard/Budgets/BudgetChildTransaction";
 
-export default function BudgetItem({ budget }: { budget: BudgetResponseType }) {
+export default function BudgetItem({
+  budget,
+  onViewDetails,
+}: {
+  budget: BudgetResponseType;
+  onViewDetails: () => void;
+}) {
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
   const currentCategory = categoryColorDictionary[budget.categoryId];
 
   return (
-    <Card
-      aria-label="budget-item"
-      className="p-5 shadow-sm lg:hover:scale-101 transition-all duration-150 ease-linear"
-    >
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-1.5">
+    <Card aria-label="budget-item" className="p-5 shadow-sm">
+      <div className="flex items-start justify-between gap-3">
         <div className="space-y-1.5">
           <article className="flex items-center gap-x-1.5">
             {currentCategory.icon}
@@ -31,16 +36,32 @@ export default function BudgetItem({ budget }: { budget: BudgetResponseType }) {
               {formatUserCalendarDate(budget.endDate)}
             </span>
           </p>
+          {budget.isRecurring && (
+            <Badge
+              variant="outline"
+              className="text-green-500 dark:text-green-400 space-x-1 border-green-500 dark:border-green-400 w-fit"
+            >
+              <Repeat size={16} />
+              <p className="text-xs md:text-sm">Recurring</p>
+            </Badge>
+          )}
         </div>
-        {budget.isRecurring && (
-          <Badge
-            variant={"outline"}
-            className="text-green-500 dark:text-green-400 space-x-1 border-green-500 dark:border-green-400 w-fit"
+        <div className="flex shrink-0 items-center gap-1">
+          <Button
+            type="button"
+            size="icon"
+            variant="ghost"
+            aria-label="View budget details"
+            title="View budget details"
+            onClick={(event) => {
+              event.stopPropagation();
+              onViewDetails();
+            }}
           >
-            <Repeat size={16} />
-            <p className="text-xs md:text-sm">Recurred</p>
-          </Badge>
-        )}
+            <Eye className="size-4" aria-hidden="true" />
+          </Button>
+          <BudgetChildTransactions budgetTransactions={budget.transactions} />
+        </div>
       </div>
       <div className="w-full">
         <p></p>
