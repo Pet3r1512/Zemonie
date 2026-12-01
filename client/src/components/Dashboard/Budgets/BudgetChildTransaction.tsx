@@ -46,8 +46,8 @@ export default function BudgetChildTransactions({
           <ReceiptText className="size-4" aria-hidden="true" />
         </Button>
       </DrawerTrigger>
-      <DrawerContent className="max-h-[90dvh] p-1.5 lg:w-[25vw] lg:max-w-none">
-        <DrawerHeader className="text-left">
+      <DrawerContent className="h-[90dvh] max-h-[90dvh] overflow-hidden p-1.5 lg:w-[25vw] lg:max-w-none">
+        <DrawerHeader className="shrink-0 text-left">
           <div className="flex items-center gap-2">
             <div className="space-y-2.5">
               <div className="flex items-center gap-x-2">
@@ -55,16 +55,16 @@ export default function BudgetChildTransactions({
                 <DrawerTitle className="text-primary">Budget Breakdown</DrawerTitle>
               </div>
               <DrawerDescription>
-                <p>{category?.name ?? "Budget"}</p>
-                <p>
+                <span className="block">{category?.name ?? "Budget"}</span>
+                <span className="block">
                   {formatUserCalendarDate(budget.startDate)} –{" "}
                   {formatUserCalendarDate(budget.endDate)}
-                </p>
+                </span>
               </DrawerDescription>
             </div>
           </div>
         </DrawerHeader>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 px-4 pb-4">
+        <div className="grid shrink-0 grid-cols-1 gap-3 px-4 pb-4 md:grid-cols-2">
           <div className="rounded-lg border border-gray-200 p-3 dark:border-white/[0.07]">
             <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
               Total transactions
