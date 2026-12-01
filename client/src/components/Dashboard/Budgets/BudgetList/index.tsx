@@ -3,7 +3,7 @@ import getBudgets from "@/api/dashboard/budget/getBudgets";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BudgetDetails } from "./BudgetDetails";
 import BudgetItem from "./BudgetItem";
-import { BudgetResponseType } from "./types";
+import { BudgetResponseType, BudgetTransactionType } from "./types";
 
 export default function BudgetListContainer() {
   const { data, isLoading } = useQuery({
@@ -35,13 +35,24 @@ export default function BudgetListContainer() {
       </p>
       {data?.budgets.budgets.length !== 0 ? (
         data?.budgets.budgets.map((budget: BudgetResponseType) => {
+          const budgetTransactions = (data?.budgets.transactions ?? []).filter(
+            (transaction: BudgetTransactionType) => {
+              const transactionTime = new Date(transaction.createdAt).getTime();
+              return (
+                transaction.categoryId === budget.categoryId &&
+                transactionTime >= new Date(budget.startDate).getTime() &&
+                transactionTime <= new Date(budget.endDate).getTime()
+              );
+            },
+          );
+
           return (
             <BudgetDetails key={budget.id} budget={budget}>
               {(openDetails) => (
                 <BudgetItem
                   budget={budget}
                   onViewDetails={openDetails}
-                  childTransactions={data.budgets.transactions}
+                  childTransactions={budgetTransactions}
                 />
               )}
             </BudgetDetails>

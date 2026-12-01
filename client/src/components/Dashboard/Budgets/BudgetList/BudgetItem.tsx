@@ -4,7 +4,7 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Eye, Repeat } from "lucide-react";
-import { BudgetResponseType } from "./types";
+import { BudgetResponseType, BudgetTransactionType } from "./types";
 import CalculateBudgetProgress from "@/helpers/calculateBudgetProgress";
 import { formatCurrency } from "@/helpers/formatCurrency";
 import { formatUserCalendarDate } from "@/helpers/userTimezone";
@@ -18,12 +18,7 @@ export default function BudgetItem({
   onViewDetails,
 }: {
   budget: BudgetResponseType;
-  childTransactions: [
-    {
-      categoryId: number;
-      amount: string;
-    },
-  ];
+  childTransactions: BudgetTransactionType[];
   onViewDetails: () => void;
 }) {
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
@@ -67,7 +62,7 @@ export default function BudgetItem({
           >
             <Eye className="size-4" aria-hidden="true" />
           </Button>
-          <BudgetChildTransactions budgetTransactions={childTransactions} />
+          <BudgetChildTransactions budget={budget} budgetTransactions={childTransactions} />
         </div>
       </div>
       <div className="w-full">
