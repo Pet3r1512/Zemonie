@@ -25,4 +25,5 @@ export type BudgetResponseType = {
   isRollOver: boolean;
   name: string;
   parentBudgetId: string;
+  transactions: [{ categoryId: number; amount: string }];
 };
