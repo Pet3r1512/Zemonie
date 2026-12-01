@@ -103,7 +103,7 @@ export const budgetRouter = router({
         })),
       );
 
-      return { budgets: result };
+      return { budgets: result, transactions: transactions };
     }),
   updateBudget: authenticatedProcedure
     .input(
