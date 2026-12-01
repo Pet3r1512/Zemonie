@@ -211,6 +211,51 @@ describe("Budget List tests", () => {
     expect(screen.queryByText("Later fuel")).not.toBeInTheDocument();
   });
 
+  it("does not mix currencies in the budget total", async () => {
+    vi.mocked(getBudgets).mockResolvedValue({
+      budgets: {
+        budgets: [mockBudgets[0]],
+        transactions: [
+          {
+            id: "aud-transaction-1",
+            categoryId: 10,
+            amount: 125,
+            currency: Currency.AUD,
+            createdAt: "2026-11-15T12:30:00.000Z",
+            description: "Fuel",
+            parentTransactionId: null,
+          },
+          {
+            id: "aud-transaction-2",
+            categoryId: 10,
+            amount: 15,
+            currency: Currency.AUD,
+            createdAt: "2026-11-10T09:00:00.000Z",
+            description: "Parking",
+            parentTransactionId: null,
+          },
+          {
+            id: "usd-transaction",
+            categoryId: 10,
+            amount: 77,
+            currency: Currency.USD,
+            createdAt: "2026-11-12T09:00:00.000Z",
+            description: "Toll",
+            parentTransactionId: null,
+          },
+        ],
+      },
+    });
+
+    renderBudgetList();
+    fireEvent.click(await screen.findByRole("button", { name: "View budget transactions" }));
+
+    expect(await screen.findByText(/140\.00/)).toBeInTheDocument();
+    expect(screen.queryByText(/217\.00/)).not.toBeInTheDocument();
+    expect(screen.getByText(/77\.00/)).toBeInTheDocument();
+    expect(screen.getByText("Excludes 1 transaction in other currencies.")).toBeInTheDocument();
+  });
+
   it("hides the breakdown tooltip when the drawer opens", async () => {
     vi.mocked(getBudgets).mockResolvedValue({
       budgets: { budgets: mockBudgets, transactions: [] },
