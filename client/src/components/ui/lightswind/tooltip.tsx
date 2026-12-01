@@ -1,11 +1,17 @@
 import * as React from "react";
-import { motion, AnimatePresence, Variants } from "motion/react";
+import { AnimatePresence, LazyMotion, m, type Variants } from "motion/react";
 import ReactDOM from "react-dom";
 import { cn } from "@/lib/utils";
+
+const loadTooltipFeatures = () => import("motion/react").then((module) => module.domAnimation);
+const subscribeToMount = () => () => {};
+const getClientMounted = () => true;
+const getServerMounted = () => false;
 
 // --- Context Types ---
 interface TooltipContextType {
   open: boolean;
+  disabled: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   content: React.ReactNode;
   config: TooltipConfig;
@@ -69,7 +75,8 @@ const Tooltip: React.FC<TooltipProps> = ({
 
   // Determine if the component is controlled or uncontrolled
   const isControlled = controlledOpen !== undefined;
-  const open = isControlled ? controlledOpen : uncontrolledOpen;
+  const currentOpen = isControlled ? controlledOpen : uncontrolledOpen;
+  const open = !disabled && currentOpen;
 
   // Ref for the trigger element, passed via context to TooltipContentDisplay
   const triggerRef = React.useRef<HTMLElement | null>(null);
@@ -77,16 +84,13 @@ const Tooltip: React.FC<TooltipProps> = ({
   // Function to update the open state, handling both controlled and uncontrolled modes
   const setOpen = React.useCallback(
     (value: boolean | ((prev: boolean) => boolean)) => {
+      const newValue = typeof value === "function" ? value(currentOpen) : value;
       if (!isControlled) {
-        setUncontrolledOpen(value);
+        setUncontrolledOpen(newValue);
       }
-      if (onOpenChange) {
-        // Calculate the new value if a function is passed
-        const newValue = typeof value === "function" ? value(open) : value;
-        onOpenChange(newValue);
-      }
+      onOpenChange?.(newValue);
     },
-    [isControlled, onOpenChange, open],
+    [isControlled, onOpenChange, currentOpen],
   );
 
   // Refs for managing show/hide timeouts
@@ -100,8 +104,7 @@ const Tooltip: React.FC<TooltipProps> = ({
     if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
     showTimeoutRef.current = null;
     hideTimeoutRef.current = null;
-    if (open) setOpen(false);
-  }, [disabled, open, setOpen]);
+  }, [disabled]);
 
   // Memoize configuration object to prevent unnecessary re-renders
   const config = React.useMemo(
@@ -156,6 +159,7 @@ const Tooltip: React.FC<TooltipProps> = ({
   const contextValue = React.useMemo(
     () => ({
       open,
+      disabled,
       setOpen,
       content,
       config,
@@ -165,7 +169,7 @@ const Tooltip: React.FC<TooltipProps> = ({
       handleMouseEnter,
       handleMouseLeave,
     }),
-    [open, setOpen, content, config, triggerRef, handleMouseEnter, handleMouseLeave],
+    [open, disabled, setOpen, content, config, triggerRef, handleMouseEnter, handleMouseLeave],
   );
 
   return (
@@ -246,14 +250,10 @@ const TooltipContentDisplay = () => {
     throw new Error("TooltipContentDisplay must be used within a Tooltip");
   }
 
-  const { open, content, config, triggerRef } = context;
+  const { open, disabled, content, config, triggerRef } = context;
   const [position, setPosition] = React.useState({ x: 0, y: 0 });
   const contentRef = React.useRef<HTMLDivElement | null>(null);
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = React.useSyncExternalStore(subscribeToMount, getClientMounted, getServerMounted);
 
   const getAnimationVariants = React.useCallback((): Variants => {
     const { side } = config;
@@ -440,45 +440,47 @@ const TooltipContentDisplay = () => {
     }
   }, [config]);
 
-  if (!mounted) return null;
+  if (!mounted || disabled) return null;
 
   return ReactDOM.createPortal(
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          ref={contentRef}
-          onMouseEnter={context.handleMouseEnter}
-          onMouseLeave={context.handleMouseLeave}
-          style={{
-            position: "fixed",
-            top: position.y,
-            left: position.x,
-            maxWidth: config.maxWidth,
-            zIndex: 9999,
-          }}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          variants={getAnimationVariants()}
-          className={cn(
-            "rounded-md px-3 py-1.5 text-xs font-medium border border-transparent",
-            "transition-all duration-300",
-            "in-[.lw-3d]:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_2px_4px_0_rgba(0,0,0,0.06),0_4px_12px_0_rgba(0,0,0,0.08)]",
-            "dark:in-[.lw-3d]:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15),0_2px_4px_0_rgba(0,0,0,0.2),0_4px_12px_0_rgba(0,0,0,0.3)]",
-            "in-[.lw-3d]:border-black/10 dark:in-[.lw-3d]:border-white/10",
-            getVariantClasses(),
-          )}
-        >
-          {!config.hideArrow && (
-            <div
-              className={cn("absolute w-2 h-2", getVariantClasses(), "border-0")}
-              style={getArrowStyle()}
-            />
-          )}
-          {content}
-        </motion.div>
-      )}
-    </AnimatePresence>,
+    <LazyMotion features={loadTooltipFeatures}>
+      <AnimatePresence>
+        {open && (
+          <m.div
+            ref={contentRef}
+            onMouseEnter={context.handleMouseEnter}
+            onMouseLeave={context.handleMouseLeave}
+            style={{
+              position: "fixed",
+              top: position.y,
+              left: position.x,
+              maxWidth: config.maxWidth,
+              zIndex: 9999,
+            }}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            variants={getAnimationVariants()}
+            className={cn(
+              "rounded-md px-3 py-1.5 text-xs font-medium border border-transparent",
+              "transition-all duration-300",
+              "in-[.lw-3d]:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_2px_4px_0_rgba(0,0,0,0.06),0_4px_12px_0_rgba(0,0,0,0.08)]",
+              "dark:in-[.lw-3d]:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15),0_2px_4px_0_rgba(0,0,0,0.2),0_4px_12px_0_rgba(0,0,0,0.3)]",
+              "in-[.lw-3d]:border-black/10 dark:in-[.lw-3d]:border-white/10",
+              getVariantClasses(),
+            )}
+          >
+            {!config.hideArrow && (
+              <div
+                className={cn("absolute w-2 h-2", getVariantClasses(), "border-0")}
+                style={getArrowStyle()}
+              />
+            )}
+            {content}
+          </m.div>
+        )}
+      </AnimatePresence>
+    </LazyMotion>,
     document.body,
   );
 };
