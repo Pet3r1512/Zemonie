@@ -81,10 +81,6 @@ export const budgetRouter = router({
           userId,
           createdAt: { gte: startOfMonth, lt: startOfNextMonth },
         },
-        select: {
-          categoryId: true,
-          amount: true,
-        },
       });
 
       // Group by categoryId and sum decrypted amounts
@@ -103,7 +99,14 @@ export const budgetRouter = router({
         })),
       );
 
-      return { budgets: result, transactions: transactions };
+      const decryptedTransactions = await Promise.all(
+        transactions.map(async (transaction) => ({
+          ...transaction,
+          amount: await readAmount(transaction.amount),
+        })),
+      );
+
+      return { budgets: result, transactions: decryptedTransactions };
     }),
   updateBudget: authenticatedProcedure
     .input(
