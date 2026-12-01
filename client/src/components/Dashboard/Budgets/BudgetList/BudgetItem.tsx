@@ -82,6 +82,7 @@ export default function BudgetItem({
               <BudgetChildTransactions
                 budget={budget}
                 budgetTransactions={childTransactions}
+                currency={currency}
                 onOpenChange={(open) => {
                   setBreakdownDrawerOpen(open);
                   if (open) setBreakdownTooltipOpen(false);

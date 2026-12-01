@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatUserCalendarDate, formatUserTime } from "@/helpers/userTimezone";
 import { formatCurrency } from "@/helpers/formatCurrency";
+import { Currency } from "@/api/users/createBalance";
 import categoryColorDictionary from "@/types/CategoryDict";
 import { ReceiptText } from "lucide-react";
 import { BudgetResponseType, BudgetTransactionType } from "./BudgetList/types";
@@ -18,16 +19,23 @@ import ParseISOStringDate from "@/helpers/parseISOStringData";
 export default function BudgetChildTransactions({
   budget,
   budgetTransactions,
+  currency,
   onOpenChange,
 }: {
   budget: BudgetResponseType;
   budgetTransactions: BudgetTransactionType[];
+  currency?: Currency;
   onOpenChange?: (open: boolean) => void;
 }) {
+  const displayCurrency = currency ?? budget.currency;
   const sortedTransactions = [...budgetTransactions].toSorted(
     (first, second) => new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime(),
   );
-  const totalSpent = budgetTransactions.reduce(
+  const displayCurrencyTransactions = budgetTransactions.filter(
+    (transaction) => transaction.currency === displayCurrency,
+  );
+  const excludedCurrencyCount = budgetTransactions.length - displayCurrencyTransactions.length;
+  const totalSpent = displayCurrencyTransactions.reduce(
     (total, transaction) => total + Math.abs(transaction.amount),
     0,
   );
@@ -76,13 +84,19 @@ export default function BudgetChildTransactions({
           <div className="rounded-lg border border-gray-200 p-3 dark:border-white/[0.07]">
             <p className="text-xs font-medium text-gray-500 dark:text-gray-400">Total spent</p>
             <p className="mt-1 text-lg font-semibold text-red-600 dark:text-red-400">
-              {formatCurrency(totalSpent, budget.currency)}
+              {formatCurrency(totalSpent, displayCurrency)}
             </p>
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
               {remaining >= 0
-                ? `${formatCurrency(remaining, budget.currency)} remaining`
-                : `${formatCurrency(Math.abs(remaining), budget.currency)} over budget`}
+                ? `${formatCurrency(remaining, displayCurrency)} remaining`
+                : `${formatCurrency(Math.abs(remaining), displayCurrency)} over budget`}
             </p>
+            {excludedCurrencyCount > 0 && (
+              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                Excludes {excludedCurrencyCount}{" "}
+                {excludedCurrencyCount === 1 ? "transaction" : "transactions"} in other currencies.
+              </p>
+            )}
           </div>
         </div>
         <div
