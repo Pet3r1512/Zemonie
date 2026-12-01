@@ -37,7 +37,13 @@ export default function BudgetListContainer() {
         data?.budgets.budgets.map((budget: BudgetResponseType) => {
           return (
             <BudgetDetails key={budget.id} budget={budget}>
-              {(openDetails) => <BudgetItem budget={budget} onViewDetails={openDetails} />}
+              {(openDetails) => (
+                <BudgetItem
+                  budget={budget}
+                  onViewDetails={openDetails}
+                  childTransactions={data.budgets.transactions}
+                />
+              )}
             </BudgetDetails>
           );
         })

@@ -14,9 +14,16 @@ import BudgetChildTransactions from "@/components/Dashboard/Budgets/BudgetChildT
 
 export default function BudgetItem({
   budget,
+  childTransactions,
   onViewDetails,
 }: {
   budget: BudgetResponseType;
+  childTransactions: [
+    {
+      categoryId: number;
+      amount: string;
+    },
+  ];
   onViewDetails: () => void;
 }) {
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
@@ -60,7 +67,7 @@ export default function BudgetItem({
           >
             <Eye className="size-4" aria-hidden="true" />
           </Button>
-          <BudgetChildTransactions budgetTransactions={budget.transactions} />
+          <BudgetChildTransactions budgetTransactions={childTransactions} />
         </div>
       </div>
       <div className="w-full">
