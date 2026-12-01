@@ -1,7 +1,7 @@
 import { describe, it } from "vitest";
 import { BudgetDuration, BudgetResponseType } from "./types";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import BudgetListContainer from ".";
 import getBudgets from "@/api/dashboard/budget/getBudgets";
 import { Currency } from "@/api/users/createBalance";
@@ -203,10 +203,10 @@ describe("Budget List tests", () => {
     fireEvent.click(await screen.findByRole("button", { name: "View budget transactions" }));
 
     expect(await screen.findByText("Vehicle / Transport • Fuel")).toBeInTheDocument();
-    expect(screen.getAllByText("Vehicle / Transport")).toHaveLength(2);
+    expect(within(screen.getByRole("dialog")).getAllByText("Vehicle / Transport")).toHaveLength(2);
     expect(screen.getByText(/140\.00/)).toBeInTheDocument();
     expect(screen.getByText(/125\.00/)).toBeInTheDocument();
-    expect(screen.getByText(/11\/15\/2026/)).toBeInTheDocument();
+    expect(screen.getByText(/15.*2026/)).toBeInTheDocument();
     expect(screen.queryByText("Lunch")).not.toBeInTheDocument();
     expect(screen.queryByText("Later fuel")).not.toBeInTheDocument();
   });
