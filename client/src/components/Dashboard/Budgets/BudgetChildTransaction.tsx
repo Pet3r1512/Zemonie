@@ -49,17 +49,22 @@ export default function BudgetChildTransactions({
       <DrawerContent className="max-h-[90dvh] p-1.5 lg:w-[25vw] lg:max-w-none">
         <DrawerHeader className="text-left">
           <div className="flex items-center gap-2">
-            {category?.icon}
-            <div>
-              <DrawerTitle className="text-primary">Budget Breakdown</DrawerTitle>
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-x-2">
+                {category?.icon}
+                <DrawerTitle className="text-primary">Budget Breakdown</DrawerTitle>
+              </div>
               <DrawerDescription>
-                {category?.name ?? "Budget"} · {formatUserCalendarDate(budget.startDate)} –{" "}
-                {formatUserCalendarDate(budget.endDate)}
+                <p>{category?.name ?? "Budget"}</p>
+                <p>
+                  {formatUserCalendarDate(budget.startDate)} –{" "}
+                  {formatUserCalendarDate(budget.endDate)}
+                </p>
               </DrawerDescription>
             </div>
           </div>
         </DrawerHeader>
-        <div className="grid grid-cols-2 gap-3 px-4 pb-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 px-4 pb-4">
           <div className="rounded-lg border border-gray-200 p-3 dark:border-white/[0.07]">
             <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
               Total transactions
