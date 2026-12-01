@@ -93,6 +93,16 @@ const Tooltip: React.FC<TooltipProps> = ({
   const showTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const hideTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  React.useEffect(() => {
+    if (!disabled) return;
+
+    if (showTimeoutRef.current) clearTimeout(showTimeoutRef.current);
+    if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
+    showTimeoutRef.current = null;
+    hideTimeoutRef.current = null;
+    if (open) setOpen(false);
+  }, [disabled, open, setOpen]);
+
   // Memoize configuration object to prevent unnecessary re-renders
   const config = React.useMemo(
     () => ({
@@ -160,13 +170,9 @@ const Tooltip: React.FC<TooltipProps> = ({
 
   return (
     <TooltipContext.Provider value={contextValue}>
-      {disabled ? (
-        children
-      ) : (
-        <TooltipTrigger asChild={asChild} triggerRef={triggerRef}>
-          {children}
-        </TooltipTrigger>
-      )}
+      <TooltipTrigger asChild={asChild} triggerRef={triggerRef} disabled={disabled}>
+        {children}
+      </TooltipTrigger>
       <TooltipContentDisplay />
     </TooltipContext.Provider>
   );
@@ -179,11 +185,12 @@ interface TooltipTriggerProps {
   hideDelay?: number;
   asChild?: boolean;
   triggerRef?: React.MutableRefObject<HTMLElement | null>;
+  disabled?: boolean;
 }
 
 // --- TooltipTrigger Component ---
 const TooltipTrigger = React.forwardRef<HTMLElement, TooltipTriggerProps>(
-  ({ children, asChild = false, triggerRef }, ref) => {
+  ({ children, asChild = false, triggerRef, disabled = false }, ref) => {
     const context = React.useContext(TooltipContext);
     if (!context) {
       throw new Error("TooltipTrigger must be used within a Tooltip");
@@ -207,10 +214,10 @@ const TooltipTrigger = React.forwardRef<HTMLElement, TooltipTriggerProps>(
     // Props to be applied to the trigger element
     const triggerProps = {
       ref: combinedRef, // Use the combined ref
-      onMouseEnter: context.handleMouseEnter,
-      onMouseLeave: context.handleMouseLeave,
-      onFocus: () => context.setOpen(true),
-      onBlur: () => context.setOpen(false),
+      onMouseEnter: disabled ? undefined : context.handleMouseEnter,
+      onMouseLeave: disabled ? undefined : context.handleMouseLeave,
+      onFocus: disabled ? undefined : () => context.setOpen(true),
+      onBlur: disabled ? undefined : () => context.setOpen(false),
     };
 
     // If asChild is true, clone props onto the child element

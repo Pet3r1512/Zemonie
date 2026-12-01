@@ -18,9 +18,11 @@ import ParseISOStringDate from "@/helpers/parseISOStringData";
 export default function BudgetChildTransactions({
   budget,
   budgetTransactions,
+  onOpenChange,
 }: {
   budget: BudgetResponseType;
   budgetTransactions: BudgetTransactionType[];
+  onOpenChange?: (open: boolean) => void;
 }) {
   const sortedTransactions = [...budgetTransactions].toSorted(
     (first, second) => new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime(),
@@ -33,7 +35,7 @@ export default function BudgetChildTransactions({
   const category = categoryColorDictionary[budget.categoryId];
 
   return (
-    <Drawer>
+    <Drawer onOpenChange={onOpenChange}>
       <DrawerTrigger asChild>
         <Button
           type="button"

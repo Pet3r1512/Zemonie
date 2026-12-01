@@ -12,6 +12,7 @@ import useUserPreferences from "@/hooks/users/useUserPreferences";
 import categoryColorDictionary from "@/types/CategoryDict";
 import BudgetChildTransactions from "@/components/Dashboard/Budgets/BudgetChildTransaction";
 import { Tooltip, TooltipTrigger } from "@/components/ui/lightswind/tooltip";
+import { useState } from "react";
 
 export default function BudgetItem({
   budget,
@@ -24,6 +25,8 @@ export default function BudgetItem({
 }) {
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
   const currentCategory = categoryColorDictionary[budget.categoryId];
+  const [breakdownTooltipOpen, setBreakdownTooltipOpen] = useState(false);
+  const [breakdownDrawerOpen, setBreakdownDrawerOpen] = useState(false);
 
   return (
     <Card aria-label="budget-item" className="p-5 shadow-sm">
@@ -67,9 +70,23 @@ export default function BudgetItem({
               </Button>
             </TooltipTrigger>
           </Tooltip>
-          <Tooltip content="Transactions Breakdown" variant="default" side="top">
+          <Tooltip
+            content="Transactions Breakdown"
+            variant="default"
+            side="top"
+            disabled={breakdownDrawerOpen}
+            open={breakdownTooltipOpen}
+            onOpenChange={setBreakdownTooltipOpen}
+          >
             <TooltipTrigger asChild>
-              <BudgetChildTransactions budget={budget} budgetTransactions={childTransactions} />
+              <BudgetChildTransactions
+                budget={budget}
+                budgetTransactions={childTransactions}
+                onOpenChange={(open) => {
+                  setBreakdownDrawerOpen(open);
+                  if (open) setBreakdownTooltipOpen(false);
+                }}
+              />
             </TooltipTrigger>
           </Tooltip>
         </div>
