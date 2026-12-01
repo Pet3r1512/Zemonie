@@ -11,6 +11,7 @@ import { formatUserCalendarDate } from "@/helpers/userTimezone";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
 import categoryColorDictionary from "@/types/CategoryDict";
 import BudgetChildTransactions from "@/components/Dashboard/Budgets/BudgetChildTransaction";
+import { Tooltip, TooltipTrigger } from "@/components/ui/lightswind/tooltip";
 
 export default function BudgetItem({
   budget,
@@ -49,20 +50,28 @@ export default function BudgetItem({
           )}
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <Button
-            type="button"
-            size="icon"
-            variant="ghost"
-            aria-label="View budget details"
-            title="View budget details"
-            onClick={(event) => {
-              event.stopPropagation();
-              onViewDetails();
-            }}
-          >
-            <Eye className="size-4" aria-hidden="true" />
-          </Button>
-          <BudgetChildTransactions budget={budget} budgetTransactions={childTransactions} />
+          <Tooltip content="View Details" variant="default" side="top">
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                size="icon"
+                variant="ghost"
+                aria-label="View budget details"
+                title="View budget details"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onViewDetails();
+                }}
+              >
+                <Eye className="size-4" aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+          </Tooltip>
+          <Tooltip content="Transactions Breakdown" variant="default" side="top">
+            <TooltipTrigger asChild>
+              <BudgetChildTransactions budget={budget} budgetTransactions={childTransactions} />
+            </TooltipTrigger>
+          </Tooltip>
         </div>
       </div>
       <div className="w-full">
