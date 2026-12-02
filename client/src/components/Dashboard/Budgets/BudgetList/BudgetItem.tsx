@@ -24,6 +24,9 @@ export default function BudgetItem({
   onViewDetails: () => void;
 }) {
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
+  const totalSpent = childTransactions
+    .filter((transaction) => transaction.currency === currency)
+    .reduce((total, transaction) => total + Math.abs(transaction.amount), 0);
   const currentCategory = categoryColorDictionary[budget.categoryId];
   const [breakdownTooltipOpen, setBreakdownTooltipOpen] = useState(false);
   const [breakdownDrawerOpen, setBreakdownDrawerOpen] = useState(false);
@@ -80,6 +83,7 @@ export default function BudgetItem({
             <BudgetChildTransactions
               budget={budget}
               budgetTransactions={childTransactions}
+              spentAmount={totalSpent}
               currency={currency}
               onOpenChange={(open) => {
                 setBreakdownDrawerOpen(open);
@@ -93,25 +97,23 @@ export default function BudgetItem({
         <p></p>
         <Field className="w-full">
           <FieldLabel htmlFor="progress-upload">
-            <span>{formatCurrency(budget.spentAmount, currency)} spent</span>
+            <span>{formatCurrency(totalSpent, currency)} spent</span>
             <span className="ms-auto">{formatCurrency(budget.amount, currency)}</span>
           </FieldLabel>
           <Progress
-            value={CalculateBudgetProgress({ total: budget.amount, spent: budget.spentAmount })}
+            value={CalculateBudgetProgress({ total: budget.amount, spent: totalSpent })}
             id="progress-upload"
             className="w-full"
           />
           <FieldLabel htmlFor="progress-upload">
-            <span>
-              {CalculateBudgetProgress({ total: budget.amount, spent: budget.spentAmount })}%
-            </span>
-            {budget.spentAmount > budget.amount ? (
+            <span>{CalculateBudgetProgress({ total: budget.amount, spent: totalSpent })}%</span>
+            {totalSpent > budget.amount ? (
               <span className="ms-auto text-red-500 dark:text-red-400">
-                {formatCurrency(budget.spentAmount - budget.amount, currency)} over budget
+                {formatCurrency(totalSpent - budget.amount, currency)} over budget
               </span>
             ) : (
               <span className="ms-auto text-green-500 dark:text-green-400">
-                {formatCurrency(budget.amount - budget.spentAmount, currency)} remaining
+                {formatCurrency(budget.amount - totalSpent, currency)} remaining
               </span>
             )}
           </FieldLabel>

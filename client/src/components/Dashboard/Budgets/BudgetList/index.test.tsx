@@ -203,10 +203,11 @@ describe("Budget List tests", () => {
     fireEvent.click(await screen.findByRole("button", { name: "View budget transactions" }));
 
     expect(await screen.findByText("Vehicle / Transport • Fuel")).toBeInTheDocument();
-    expect(within(screen.getByRole("dialog")).getAllByText("Vehicle / Transport")).toHaveLength(2);
-    expect(screen.getByText(/140\.00/)).toBeInTheDocument();
-    expect(screen.getByText(/125\.00/)).toBeInTheDocument();
-    expect(screen.getByText(/15.*2026/)).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getAllByText("Vehicle / Transport")).toHaveLength(2);
+    expect(within(dialog).getByText(/140\.00/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/125\.00/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/15.*2026/)).toBeInTheDocument();
     expect(screen.queryByText("Lunch")).not.toBeInTheDocument();
     expect(screen.queryByText("Later fuel")).not.toBeInTheDocument();
   });
@@ -250,10 +251,19 @@ describe("Budget List tests", () => {
     renderBudgetList();
     fireEvent.click(await screen.findByRole("button", { name: "View budget transactions" }));
 
-    expect(await screen.findByText(/140\.00/)).toBeInTheDocument();
-    expect(screen.queryByText(/217\.00/)).not.toBeInTheDocument();
-    expect(screen.getByText(/77\.00/)).toBeInTheDocument();
-    expect(screen.getByText("Excludes 1 transaction in other currencies.")).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog");
+    expect(await within(dialog).findByText(/140\.00/)).toBeInTheDocument();
+    expect(within(dialog).queryByText(/217\.00/)).not.toBeInTheDocument();
+    expect(within(dialog).getByText(/77\.00/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/360\.00/)).toBeInTheDocument();
+    expect(
+      within(dialog).getByText("Excludes 1 transaction in other currencies."),
+    ).toBeInTheDocument();
+
+    const budgetCard = screen.getByLabelText("budget-item");
+    expect(within(budgetCard).getByText(/140\.00/)).toBeInTheDocument();
+    expect(within(budgetCard).queryByText(/217\.00/)).not.toBeInTheDocument();
+    expect(within(budgetCard).getByText(/360\.00/)).toBeInTheDocument();
   });
 
   it("shows the transaction date in the user's timezone", async () => {

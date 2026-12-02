@@ -24,6 +24,7 @@ import ParseISOStringDate from "@/helpers/parseISOStringData";
 type BudgetChildTransactionsProps = {
   budget: BudgetResponseType;
   budgetTransactions: BudgetTransactionType[];
+  spentAmount: number;
   currency?: Currency;
   onOpenChange?: (open: boolean) => void;
   ref?: Ref<HTMLButtonElement>;
@@ -35,6 +36,7 @@ type BudgetChildTransactionsProps = {
 export default function BudgetChildTransactions({
   budget,
   budgetTransactions,
+  spentAmount,
   currency,
   onOpenChange,
   ref,
@@ -44,15 +46,10 @@ export default function BudgetChildTransactions({
   const sortedTransactions = [...budgetTransactions].toSorted(
     (first, second) => new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime(),
   );
-  const displayCurrencyTransactions = budgetTransactions.filter(
-    (transaction) => transaction.currency === displayCurrency,
-  );
-  const excludedCurrencyCount = budgetTransactions.length - displayCurrencyTransactions.length;
-  const totalSpent = displayCurrencyTransactions.reduce(
-    (total, transaction) => total + Math.abs(transaction.amount),
-    0,
-  );
-  const remaining = budget.amount - totalSpent;
+  const excludedCurrencyCount = budgetTransactions.filter(
+    (transaction) => transaction.currency !== displayCurrency,
+  ).length;
+  const remaining = budget.amount - spentAmount;
   const category = categoryColorDictionary[budget.categoryId];
 
   return (
@@ -99,7 +96,7 @@ export default function BudgetChildTransactions({
           <div className="rounded-lg border border-gray-200 p-3 dark:border-white/[0.07]">
             <p className="text-xs font-medium text-gray-500 dark:text-gray-400">Total spent</p>
             <p className="mt-1 text-lg font-semibold text-red-600 dark:text-red-400">
-              {formatCurrency(totalSpent, displayCurrency)}
+              {formatCurrency(spentAmount, displayCurrency)}
             </p>
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
               {remaining >= 0
