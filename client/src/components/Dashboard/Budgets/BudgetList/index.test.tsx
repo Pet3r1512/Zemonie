@@ -208,8 +208,8 @@ describe("Budget List tests", () => {
     expect(within(dialog).getByText(/140\.00/)).toBeInTheDocument();
     expect(within(dialog).getByText(/125\.00/)).toBeInTheDocument();
     expect(within(dialog).getByText(/15.*2026/)).toBeInTheDocument();
-    expect(screen.queryByText("Lunch")).not.toBeInTheDocument();
-    expect(screen.queryByText("Later fuel")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Lunch/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Later fuel/)).not.toBeInTheDocument();
   });
 
   it("does not mix currencies in the budget total", async () => {
