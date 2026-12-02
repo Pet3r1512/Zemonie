@@ -11,7 +11,7 @@ import { formatUserCalendarDate } from "@/helpers/userTimezone";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
 import categoryColorDictionary from "@/types/CategoryDict";
 import BudgetChildTransactions from "@/components/Dashboard/Budgets/BudgetChildTransaction";
-import { Tooltip, TooltipTrigger } from "@/components/ui/lightswind/tooltip";
+import { Tooltip } from "@/components/ui/lightswind/tooltip";
 import { useState } from "react";
 
 export default function BudgetItem({
@@ -75,18 +75,17 @@ export default function BudgetItem({
             disabled={breakdownDrawerOpen}
             open={breakdownTooltipOpen}
             onOpenChange={setBreakdownTooltipOpen}
+            asChild
           >
-            <TooltipTrigger asChild>
-              <BudgetChildTransactions
-                budget={budget}
-                budgetTransactions={childTransactions}
-                currency={currency}
-                onOpenChange={(open) => {
-                  setBreakdownDrawerOpen(open);
-                  if (open) setBreakdownTooltipOpen(false);
-                }}
-              />
-            </TooltipTrigger>
+            <BudgetChildTransactions
+              budget={budget}
+              budgetTransactions={childTransactions}
+              currency={currency}
+              onOpenChange={(open) => {
+                setBreakdownDrawerOpen(open);
+                if (open) setBreakdownTooltipOpen(false);
+              }}
+            />
           </Tooltip>
         </div>
       </div>
