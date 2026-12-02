@@ -98,7 +98,7 @@ src/
 | `Auth/Turnstile/`                    | Cloudflare Turnstile widget (sign-up, sign-in, forgot-password captcha)                                                     |
 | `Banner/`                            | Release banner, version tag, cookie consent notice + hooks                                                                  |
 | `Dashboard/DashboardLayout.tsx`      | Dashboard layout wrapper                                                                                                    |
-| `Dashboard/Budgets/`                 | Recurring budget form, list, and overview                                                                                   |
+| `Dashboard/Budgets/`                 | Budget form, details modal, and per-budget transaction breakdown drawer                                                     |
 | `Dashboard/Settings/`                | Profile settings page with Security section                                                                                 |
 | `Dashboard/Category/CategoryTag.tsx` | Category badge/tag display                                                                                                  |
 | `Dashboard/Charts/`                  | Donut charts for income and spending breakdowns                                                                             |

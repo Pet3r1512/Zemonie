@@ -26,3 +26,13 @@ export type BudgetResponseType = {
   name: string;
   parentBudgetId: string;
 };
+
+export type BudgetTransactionType = {
+  id: string;
+  categoryId: number | null;
+  amount: number;
+  currency: Currency;
+  createdAt: string;
+  description: string | null;
+  parentTransactionId: string | null;
+};

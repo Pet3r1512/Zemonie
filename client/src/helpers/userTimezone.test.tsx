@@ -5,6 +5,7 @@ import {
   formatUserCalendarDate,
   formatUserDate,
   formatUserDateShort,
+  formatUserRelativeDate,
   formatUserTime,
   toUserTimezone,
 } from "./userTimezone";
@@ -86,6 +87,32 @@ describe("Time Zone convert help's test: ", () => {
       const result = formatUserDateShort("2026-12-31T20:00:00Z");
 
       expect(result).toBe("01/01/2027");
+    });
+  });
+
+  describe("formatUserRelativeDate", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date("2026-12-31T20:00:00Z"));
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("returns Today for a transaction on the user's current day", () => {
+      // 00:30 Jan 1 in Sydney, while UTC is still Dec 31.
+      expect(formatUserRelativeDate("2026-12-31T13:30:00Z")).toBe("Today");
+    });
+
+    it("returns Yesterday for a transaction on the user's previous day", () => {
+      // 07:00 Dec 31 in Sydney.
+      expect(formatUserRelativeDate("2026-12-30T20:00:00Z")).toBe("Yesterday");
+    });
+
+    it("formats older dates in the user's timezone", () => {
+      // 07:00 Dec 30 in Sydney.
+      expect(formatUserRelativeDate("2026-12-29T20:00:00Z")).toBe("Dec 30, 2026");
     });
   });
 

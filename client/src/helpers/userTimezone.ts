@@ -42,6 +42,23 @@ export function formatUserDateShort(date: Date | string): string {
   });
 }
 
+/** "Today"/"Yesterday" or a short date, compared in the user's timezone. */
+export function formatUserRelativeDate(date: Date | string): string {
+  const target = toUserTimezone(date);
+  const today = toUserTimezone(new Date());
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+
+  if (target.toDateString() === today.toDateString()) return "Today";
+  if (target.toDateString() === yesterday.toDateString()) return "Yesterday";
+
+  return target.toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 /** Format a calendar date (strip time) in user's timezone. */
 export function formatUserCalendarDate(isoOrDate: string): string {
   const dateOnly = String(isoOrDate).split("T")[0];
