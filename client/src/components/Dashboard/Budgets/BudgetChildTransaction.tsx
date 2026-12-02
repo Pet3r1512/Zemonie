@@ -8,7 +8,11 @@ import {
 } from "@/components/ui/drawer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { formatUserCalendarDate, formatUserTime } from "@/helpers/userTimezone";
+import {
+  formatUserCalendarDate,
+  formatUserDateShort,
+  formatUserTime,
+} from "@/helpers/userTimezone";
 import { formatCurrency } from "@/helpers/formatCurrency";
 import { Currency } from "@/api/users/createBalance";
 import categoryColorDictionary from "@/types/CategoryDict";
@@ -135,8 +139,8 @@ export default function BudgetChildTransactions({
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{transactionTitle}</p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
-                      {ParseISOStringDate({ date: formatUserCalendarDate(transaction.createdAt) })}{" "}
-                      · {formatUserTime(transaction.createdAt)}
+                      {ParseISOStringDate({ date: formatUserDateShort(transaction.createdAt) })} ·{" "}
+                      {formatUserTime(transaction.createdAt)}
                     </p>
                     {transaction.parentTransactionId && (
                       <Badge variant="outline" className="mt-1 text-xs">

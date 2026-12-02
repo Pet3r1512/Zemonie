@@ -256,6 +256,35 @@ describe("Budget List tests", () => {
     expect(screen.getByText("Excludes 1 transaction in other currencies.")).toBeInTheDocument();
   });
 
+  it("shows the transaction date in the user's timezone", async () => {
+    vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions").mockReturnValue({
+      timeZone: "Australia/Sydney",
+    } as Intl.ResolvedDateTimeFormatOptions);
+
+    vi.mocked(getBudgets).mockResolvedValue({
+      budgets: {
+        budgets: [mockBudgets[0]],
+        transactions: [
+          {
+            id: "transaction-near-midnight",
+            categoryId: 10,
+            amount: 42,
+            currency: Currency.AUD,
+            createdAt: "2026-11-01T15:00:00.000Z",
+            description: "Late night",
+            parentTransactionId: null,
+          },
+        ],
+      },
+    });
+
+    renderBudgetList();
+    fireEvent.click(await screen.findByRole("button", { name: "View budget transactions" }));
+
+    expect(await screen.findByText("Vehicle / Transport • Late night")).toBeInTheDocument();
+    expect(screen.getByText(/Nov 2, 2026 · 02:00 AM/)).toBeInTheDocument();
+  });
+
   it("anchors the breakdown tooltip to its trigger button", async () => {
     vi.mocked(getBudgets).mockResolvedValue({
       budgets: { budgets: mockBudgets, transactions: [] },
