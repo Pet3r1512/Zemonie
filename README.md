@@ -339,6 +339,18 @@ Distributed under the GNU Affero General Public License v3.0 (AGPL-3.0). See [`L
 
 ---
 
+## Top Contributors
+
+This project exists thanks to all the people who contribute. [[Contribute](CONTRIBUTING.md)].
+
+<a href="https://github.com/Pet3r1512/Zemonie/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Pet3r1512/Zemonie" />
+</a>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
 ## Contact
 
 Zemonie's Creator — [@Pet3r1512](https://github.com/Pet3r1512)
