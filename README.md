@@ -35,6 +35,7 @@ In its initial release, Zemonie offers a simple platform where users can easily 
 - Recurring budgets automatically carry over to the next month
 - Detailed budget view with spending progress and key information
 - Edit budgets and related data — recalculates automatically
+- Budget's transactions breakdown
 
 ### Dashboard
 
@@ -42,6 +43,7 @@ In its initial release, Zemonie offers a simple platform where users can easily 
 - Overall analytics for spending behaviour
 - Bar chart comparing income and expenses in the current month
 - Pie chart displaying spending breakdown by categories
+- Pie chart displaying income breakdown by categories
 - Last 7 days spending chart
 - Net savings for the current month, with savings rate
 - Income growth and personalized insights (e.g. highest income of the month, top spending category)
@@ -334,6 +336,18 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for de
 ## License
 
 Distributed under the GNU Affero General Public License v3.0 (AGPL-3.0). See [`LICENSE`](LICENSE) for more information.
+
+---
+
+## Top Contributors
+
+This project exists thanks to all the people who contribute. [[Contribute](CONTRIBUTING.md)].
+
+<a href="https://github.com/Pet3r1512/Zemonie/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Pet3r1512/Zemonie" />
+</a>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
