@@ -76,16 +76,30 @@ export const budgetRouter = router({
         },
       });
 
-      const transactions = await prisma.transaction.findMany({
-        where: {
-          userId,
-          createdAt: { gte: startOfMonth, lt: startOfNextMonth },
-        },
-      });
+      const budgetRanges = budgets.map((budget) => ({
+        createdAt: { gte: budget.startDate, lte: budget.endDate },
+      }));
 
-      // Group by categoryId and sum decrypted amounts
+      const [currentMonthTransactions, transactions] = await Promise.all([
+        prisma.transaction.findMany({
+          where: {
+            userId,
+            createdAt: { gte: startOfMonth, lt: startOfNextMonth },
+          },
+        }),
+        budgetRanges.length > 0
+          ? prisma.transaction.findMany({
+              where: {
+                userId,
+                OR: budgetRanges,
+              },
+            })
+          : Promise.resolve([]),
+      ]);
+
+      // Group by categoryId and sum decrypted amounts for the current month.
       const totalMap = new Map<number, number>();
-      for (const tx of transactions) {
+      for (const tx of currentMonthTransactions) {
         if (tx.categoryId == null) continue;
         const current = totalMap.get(tx.categoryId) ?? 0;
         totalMap.set(tx.categoryId, current + (await readAmount(tx.amount)));
