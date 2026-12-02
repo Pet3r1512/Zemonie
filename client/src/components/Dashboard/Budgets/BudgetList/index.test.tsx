@@ -256,6 +256,25 @@ describe("Budget List tests", () => {
     expect(screen.getByText("Excludes 1 transaction in other currencies.")).toBeInTheDocument();
   });
 
+  it("anchors the breakdown tooltip to its trigger button", async () => {
+    vi.mocked(getBudgets).mockResolvedValue({
+      budgets: { budgets: mockBudgets, transactions: [] },
+    });
+
+    renderBudgetList();
+    const breakdownButton = (
+      await screen.findAllByRole("button", {
+        name: "View budget transactions",
+      })
+    )[0];
+    const triggerRectSpy = vi.spyOn(breakdownButton, "getBoundingClientRect");
+
+    fireEvent.mouseEnter(breakdownButton);
+
+    expect(await screen.findByText("Transactions Breakdown")).toBeInTheDocument();
+    await waitFor(() => expect(triggerRectSpy).toHaveBeenCalled());
+  });
+
   it("hides the breakdown tooltip when the drawer opens", async () => {
     vi.mocked(getBudgets).mockResolvedValue({
       budgets: { budgets: mockBudgets, transactions: [] },

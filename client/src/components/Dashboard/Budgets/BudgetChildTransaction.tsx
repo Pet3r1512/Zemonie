@@ -13,20 +13,29 @@ import { formatCurrency } from "@/helpers/formatCurrency";
 import { Currency } from "@/api/users/createBalance";
 import categoryColorDictionary from "@/types/CategoryDict";
 import { ReceiptText } from "lucide-react";
+import type { ButtonHTMLAttributes, Ref } from "react";
 import { BudgetResponseType, BudgetTransactionType } from "./BudgetList/types";
 import ParseISOStringDate from "@/helpers/parseISOStringData";
+
+type BudgetChildTransactionsProps = {
+  budget: BudgetResponseType;
+  budgetTransactions: BudgetTransactionType[];
+  currency?: Currency;
+  onOpenChange?: (open: boolean) => void;
+  ref?: Ref<HTMLButtonElement>;
+} & Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "children" | "onClick" | "type" | "aria-label" | "title"
+>;
 
 export default function BudgetChildTransactions({
   budget,
   budgetTransactions,
   currency,
   onOpenChange,
-}: {
-  budget: BudgetResponseType;
-  budgetTransactions: BudgetTransactionType[];
-  currency?: Currency;
-  onOpenChange?: (open: boolean) => void;
-}) {
+  ref,
+  ...triggerProps
+}: BudgetChildTransactionsProps) {
   const displayCurrency = currency ?? budget.currency;
   const sortedTransactions = [...budgetTransactions].toSorted(
     (first, second) => new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime(),
@@ -46,6 +55,8 @@ export default function BudgetChildTransactions({
     <Drawer onOpenChange={onOpenChange}>
       <DrawerTrigger asChild>
         <Button
+          ref={ref}
+          {...triggerProps}
           type="button"
           size="icon"
           variant="ghost"

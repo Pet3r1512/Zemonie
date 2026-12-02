@@ -53,22 +53,20 @@ export default function BudgetItem({
           )}
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <Tooltip content="View Details" variant="default" side="top">
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                size="icon"
-                variant="ghost"
-                aria-label="View budget details"
-                title="View budget details"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onViewDetails();
-                }}
-              >
-                <Eye className="size-4" aria-hidden="true" />
-              </Button>
-            </TooltipTrigger>
+          <Tooltip content="View Details" variant="default" side="top" asChild>
+            <Button
+              type="button"
+              size="icon"
+              variant="ghost"
+              aria-label="View budget details"
+              title="View budget details"
+              onClick={(event) => {
+                event.stopPropagation();
+                onViewDetails();
+              }}
+            >
+              <Eye className="size-4" aria-hidden="true" />
+            </Button>
           </Tooltip>
           <Tooltip
             content="Transactions Breakdown"
