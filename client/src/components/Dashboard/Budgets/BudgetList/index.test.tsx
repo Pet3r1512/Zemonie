@@ -295,6 +295,29 @@ describe("Budget List tests", () => {
     expect(screen.getByText(/Nov 2, 2026 · 02:00 AM/)).toBeInTheDocument();
   });
 
+  it("uses only the lightswind tooltips on the budget actions", async () => {
+    vi.mocked(getBudgets).mockResolvedValue({
+      budgets: { budgets: mockBudgets, transactions: [] },
+    });
+
+    renderBudgetList();
+    const detailsButton = (
+      await screen.findAllByRole("button", { name: "View budget details" })
+    )[0];
+    const breakdownButton = (
+      await screen.findAllByRole("button", { name: "View budget transactions" })
+    )[0];
+
+    expect(detailsButton).not.toHaveAttribute("title");
+    expect(breakdownButton).not.toHaveAttribute("title");
+
+    fireEvent.mouseEnter(detailsButton);
+    expect(await screen.findByText("View Details")).toBeInTheDocument();
+
+    fireEvent.mouseEnter(breakdownButton);
+    expect(await screen.findByText("Transactions Breakdown")).toBeInTheDocument();
+  });
+
   it("anchors the breakdown tooltip to its trigger button", async () => {
     vi.mocked(getBudgets).mockResolvedValue({
       budgets: { budgets: mockBudgets, transactions: [] },
