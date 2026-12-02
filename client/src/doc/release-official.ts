@@ -1,5 +1,24 @@
 const release_official = [
   {
+    version: "v1.2.3",
+    date: "Dec 02, 2026",
+    tag: "official",
+    changes: [
+      {
+        type: "feature",
+        text: "Added an Income Breakdown chart to help you understand how your income is distributed.",
+      },
+      {
+        type: "feature",
+        text: "Introduced a list of all transactions included in each budget, making it easier to review your spending. 🚀",
+      },
+      {
+        type: "update",
+        text: "Continued improving Zemonie's overall quality, reliability, and stability through ongoing maintenance and behind-the-scenes improvements.",
+      },
+    ],
+  },
+  {
     version: "v1.2.2",
     date: "Nov 23, 2026",
     tag: "official",
