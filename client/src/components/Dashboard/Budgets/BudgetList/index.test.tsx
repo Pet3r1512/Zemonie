@@ -85,6 +85,7 @@ describe("Budget List tests", () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.resetAllMocks();
   });
@@ -293,6 +294,37 @@ describe("Budget List tests", () => {
 
     expect(await screen.findByText("Vehicle / Transport • Late night")).toBeInTheDocument();
     expect(screen.getByText(/Nov 2, 2026 · 02:00 AM/)).toBeInTheDocument();
+  });
+
+  it("labels a transaction from today in the user's timezone", async () => {
+    vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions").mockReturnValue({
+      timeZone: "Pacific/Kiritimati",
+    } as Intl.ResolvedDateTimeFormatOptions);
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date("2026-11-01T10:30:00Z"));
+
+    vi.mocked(getBudgets).mockResolvedValue({
+      budgets: {
+        budgets: [mockBudgets[0]],
+        transactions: [
+          {
+            id: "transaction-today",
+            categoryId: 10,
+            amount: 42,
+            currency: Currency.AUD,
+            createdAt: "2026-11-01T10:30:00.000Z",
+            description: "Late night",
+            parentTransactionId: null,
+          },
+        ],
+      },
+    });
+
+    renderBudgetList();
+    fireEvent.click(await screen.findByRole("button", { name: "View budget transactions" }));
+
+    expect(await screen.findByText("Vehicle / Transport • Late night")).toBeInTheDocument();
+    expect(screen.getByText(/Today · 12:30 AM/)).toBeInTheDocument();
   });
 
   it("uses only the lightswind tooltips on the budget actions", async () => {

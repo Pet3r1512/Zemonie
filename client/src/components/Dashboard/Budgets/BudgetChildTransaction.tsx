@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   formatUserCalendarDate,
-  formatUserDateShort,
+  formatUserRelativeDate,
   formatUserTime,
 } from "@/helpers/userTimezone";
 import { formatCurrency } from "@/helpers/formatCurrency";
@@ -19,7 +19,6 @@ import categoryColorDictionary from "@/types/CategoryDict";
 import { ReceiptText } from "lucide-react";
 import type { ButtonHTMLAttributes, Ref } from "react";
 import { BudgetResponseType, BudgetTransactionType } from "./BudgetList/types";
-import ParseISOStringDate from "@/helpers/parseISOStringData";
 
 type BudgetChildTransactionsProps = {
   budget: BudgetResponseType;
@@ -135,7 +134,7 @@ export default function BudgetChildTransactions({
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{transactionTitle}</p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
-                      {ParseISOStringDate({ date: formatUserDateShort(transaction.createdAt) })} ·{" "}
+                      {formatUserRelativeDate(transaction.createdAt)} ·{" "}
                       {formatUserTime(transaction.createdAt)}
                     </p>
                     {transaction.parentTransactionId && (
