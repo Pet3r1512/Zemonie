@@ -4,6 +4,7 @@ const { prismaMock, authMock } = vi.hoisted(() => ({
   prismaMock: {
     budget: {
       create: vi.fn(),
+      findMany: vi.fn(),
       findUnique: vi.fn(),
       update: vi.fn(),
     },
@@ -11,6 +12,9 @@ const { prismaMock, authMock } = vi.hoisted(() => ({
       create: vi.fn(),
       findFirst: vi.fn(),
       deleteMany: vi.fn(),
+    },
+    transaction: {
+      findMany: vi.fn(),
     },
   },
   authMock: {
@@ -21,7 +25,7 @@ const { prismaMock, authMock } = vi.hoisted(() => ({
 vi.mock("@/lib/prisma", () => ({ default: prismaMock }));
 vi.mock("@/lib/auth", () => ({ auth: authMock }));
 vi.mock("@/lib/crypto", () => ({
-  readAmount: vi.fn(async () => 0),
+  readAmount: vi.fn(async (value: string) => Number(value)),
   writeAmount: vi.fn(async (value: number) => String(value)),
 }));
 
@@ -43,6 +47,8 @@ describe("budget timezone handling", () => {
     prismaMock.budget.findUnique.mockResolvedValue({ id: "budget-1", isRecurring: false });
     prismaMock.budget.update.mockImplementation(async ({ data }) => ({ id: "budget-1", ...data }));
     prismaMock.pendingBudget.findFirst.mockResolvedValue(null);
+    prismaMock.budget.findMany.mockResolvedValue([]);
+    prismaMock.transaction.findMany.mockResolvedValue([]);
   });
 
   afterEach(() => {
@@ -106,5 +112,88 @@ describe("budget timezone handling", () => {
     const { data } = prismaMock.budget.create.mock.calls[0][0];
     // Nov 30 21:00 UTC is still November in UTC
     expect(data.startDate).toEqual(new Date("2026-11-01T00:00:00.000Z"));
+  });
+
+  it("fetches transactions across each budget's date range", async () => {
+    // Dec 15 in Los Angeles is Dec 16 in Sydney.
+    vi.setSystemTime(new Date("2026-12-15T12:00:00.000Z"));
+
+    const budget = {
+      id: "budget-1",
+      userId: "user-1",
+      categoryId: 10,
+      amount: "500",
+      currency: "AUD",
+      startDate: new Date("2026-11-30T13:00:00.000Z"),
+      endDate: new Date("2026-12-31T12:59:59.999Z"),
+    };
+    const earlySydneyTransaction = {
+      id: "tx-early",
+      userId: "user-1",
+      categoryId: 10,
+      amount: "25",
+      currency: "AUD",
+      createdAt: new Date("2026-11-30T14:00:00.000Z"),
+    };
+    const decemberTransaction = {
+      id: "tx-december",
+      userId: "user-1",
+      categoryId: 10,
+      amount: "50",
+      currency: "AUD",
+      createdAt: new Date("2026-12-05T12:00:00.000Z"),
+    };
+    const allTransactions = [earlySydneyTransaction, decemberTransaction];
+
+    type TransactionWhere =
+      | { createdAt: { gte: Date; lt: Date } }
+      | { OR: { createdAt: { gte: Date; lte: Date } }[] };
+
+    prismaMock.budget.findMany.mockResolvedValue([budget]);
+    prismaMock.transaction.findMany.mockImplementation(
+      async ({ where }: { where: TransactionWhere }) => {
+        if ("OR" in where) {
+          return allTransactions.filter((transaction) =>
+            where.OR.some(
+              (range) =>
+                transaction.createdAt >= range.createdAt.gte &&
+                transaction.createdAt <= range.createdAt.lte,
+            ),
+          );
+        }
+
+        return allTransactions.filter(
+          (transaction) =>
+            transaction.createdAt >= where.createdAt.gte &&
+            transaction.createdAt < where.createdAt.lt,
+        );
+      },
+    );
+
+    const result = await caller().getBudgets({ timeZone: "America/Los_Angeles" });
+
+    // Los Angeles December starts at 08:00 UTC; the Sydney budget starts before it.
+    expect(prismaMock.transaction.findMany).toHaveBeenCalledWith({
+      where: {
+        userId: "user-1",
+        OR: [{ createdAt: { gte: budget.startDate, lte: budget.endDate } }],
+      },
+    });
+    expect(prismaMock.transaction.findMany).toHaveBeenCalledWith({
+      where: {
+        userId: "user-1",
+        createdAt: {
+          gte: new Date("2026-12-01T08:00:00.000Z"),
+          lt: new Date("2027-01-01T08:00:00.000Z"),
+        },
+      },
+    });
+
+    expect(result.transactions).toEqual([
+      { ...earlySydneyTransaction, amount: 25 },
+      { ...decemberTransaction, amount: 50 },
+    ]);
+    // The current-month aggregation is still based on the Los Angeles month.
+    expect(result.budgets[0].spentAmount).toBe(50);
   });
 });
