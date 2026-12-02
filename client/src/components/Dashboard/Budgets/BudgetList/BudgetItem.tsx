@@ -62,7 +62,6 @@ export default function BudgetItem({
               size="icon"
               variant="ghost"
               aria-label="View budget details"
-              title="View budget details"
               onClick={(event) => {
                 event.stopPropagation();
                 onViewDetails();

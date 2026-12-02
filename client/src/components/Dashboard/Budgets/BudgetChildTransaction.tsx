@@ -62,7 +62,6 @@ export default function BudgetChildTransactions({
           size="icon"
           variant="ghost"
           aria-label="View budget transactions"
-          title="View budget transactions"
           onClick={(event) => event.stopPropagation()}
         >
           <ReceiptText className="size-4" aria-hidden="true" />
