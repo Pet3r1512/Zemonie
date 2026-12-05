@@ -17,7 +17,7 @@ const SelectTrigger = ({
 }: React.ComponentProps<typeof SelectPrimitive.Trigger>) => (
   <SelectPrimitive.Trigger
     className={cn(
-      "flex h-10 w-full items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 ring-offset-white data-[placeholder]:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 dark:border-white/12 dark:bg-white/5 dark:text-white dark:ring-offset-dark-bg dark:data-[placeholder]:text-white/50 dark:focus:ring-[#ff7900]/30",
+      "flex h-10 w-full items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 ring-offset-white data-[placeholder]:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 dark:border-white/12 dark:bg-white/5 dark:text-white dark:ring-offset-dark-bg dark:data-[placeholder]:text-white/60 dark:focus:ring-[#ff7900]/30",
       className,
     )}
     {...props}
