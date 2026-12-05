@@ -180,7 +180,7 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="bg-sidebar text-sidebar-foreground !h-dvh w-(--sidebar-width) border-gray-200 p-0 dark:border-white/12 [&>button]:hidden"
+          className="bg-sidebar dark:bg-sidebar text-sidebar-foreground !h-dvh w-(--sidebar-width) border-gray-200 p-0 dark:border-white/12 [&>button]:hidden"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
