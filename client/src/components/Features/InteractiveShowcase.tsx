@@ -74,7 +74,7 @@ export default function InteractiveShowcase() {
                       <WalletIcon size={20} className="text-white" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">Total Balance</p>
+                      <p className="text-sm text-gray-400">Total Balance</p>
                       <p className="text-2xl font-bold text-white">$12,450.00</p>
                     </div>
                   </div>
@@ -106,7 +106,7 @@ export default function InteractiveShowcase() {
                     </svg>
                     <div className="absolute inset-0 flex items-center justify-center flex-col">
                       <p className="text-3xl font-bold text-white">75%</p>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">Budget Used</p>
+                      <p className="text-sm text-gray-400">Budget Used</p>
                     </div>
                   </div>
                 </div>
@@ -115,21 +115,21 @@ export default function InteractiveShowcase() {
                     <div className="w-8 h-8 rounded-full bg-emerald-400/15 flex items-center justify-center mx-auto mb-2">
                       <TrendingUpIcon size={16} className="text-emerald-400" />
                     </div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Income</p>
+                    <p className="text-xs text-gray-400">Income</p>
                     <p className="text-sm font-semibold text-white">$4,250</p>
                   </div>
                   <div className="text-center">
                     <div className="w-8 h-8 rounded-full bg-red-400/15 flex items-center justify-center mx-auto mb-2">
                       <BarChart3Icon size={16} className="text-red-400" />
                     </div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Expenses</p>
+                    <p className="text-xs text-gray-400">Expenses</p>
                     <p className="text-sm font-semibold text-white">$1,970</p>
                   </div>
                   <div className="text-center">
                     <div className="w-8 h-8 rounded-full bg-sky-400/15 flex items-center justify-center mx-auto mb-2">
                       <TargetIcon size={16} className="text-sky-400" />
                     </div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">Savings</p>
+                    <p className="text-xs text-gray-400">Savings</p>
                     <p className="text-sm font-semibold text-white">$2,280</p>
                   </div>
                 </div>

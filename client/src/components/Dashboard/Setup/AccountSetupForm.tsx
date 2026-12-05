@@ -92,7 +92,9 @@ export default function AccountSetupForm({ className }: { className?: string }) 
               Zemonie
             </p>
           </div>
-          <CardTitle className="text-xl lg:text-2xl text-primary-dark">Account Setup</CardTitle>
+          <CardTitle className="text-xl lg:text-2xl text-primary-dark dark:text-primary">
+            Account Setup
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)}>
