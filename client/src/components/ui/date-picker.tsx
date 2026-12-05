@@ -26,7 +26,7 @@ export function DatePicker({ defaultDate }: { defaultDate?: string }) {
         <Button
           type="button"
           variant="outline"
-          className="h-9 w-64 justify-start rounded-md border border-gray-200 bg-white px-3 py-1 text-left text-base text-gray-900 font-normal pointer-events-auto md:text-sm dark:border-white/[0.07] dark:bg-[#08080a]/85 dark:text-white"
+          className="h-9 w-64 justify-start rounded-md border border-gray-200 bg-white px-3 py-1 text-left text-base text-gray-900 font-normal pointer-events-auto md:text-sm dark:border-white/12 dark:bg-white/5 dark:text-white"
         >
           <CalendarIcon className="mr-2 h-4 w-4" />
           {date ? format(date, "PPP") : format(today, "PPP")}
@@ -48,7 +48,7 @@ export function DatePicker({ defaultDate }: { defaultDate?: string }) {
             setOpen(false);
             setValue("createdAt", d ? localISOString(d) : undefined);
           }}
-          className="h-83 lg:h-75 z-100 w-full rounded-[10px] bg-white pointer-events-auto dark:bg-[#08080a]/95 dark:backdrop-blur-xl"
+          className="h-83 lg:h-75 z-100 w-full rounded-[10px] bg-white pointer-events-auto dark:bg-dark-elevated"
         />
       </PopoverContent>
     </Popover>

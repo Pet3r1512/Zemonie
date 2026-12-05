@@ -39,7 +39,7 @@ export default function BudgetItem({
             {currentCategory.icon}
             <p className={"font-display font-bold text-md md:text-lg"}>{currentCategory.name}</p>
           </article>
-          <p className="text-xs md:text-sm text-gray-600 dark:text-[#b5b3b2]">
+          <p className="text-xs md:text-sm text-gray-600 dark:text-gray-400">
             End Date:{" "}
             <span className="font-semibold text-gray-900 dark:text-white">
               {formatUserCalendarDate(budget.endDate)}

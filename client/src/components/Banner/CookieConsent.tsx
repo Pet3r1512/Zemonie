@@ -13,7 +13,7 @@ export default function CookieConsent() {
       aria-label="Cookie notice"
       className="fixed inset-x-0 bottom-0 z-40 px-3 pb-3 sm:px-6 sm:pb-6"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 rounded-2xl border border-black/5 bg-white p-4 shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-5 dark:border-white/10 dark:bg-dark-card">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 rounded-2xl border border-black/5 bg-white p-4 shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-5 dark:border-white/12 dark:bg-dark-card">
         <div className="flex items-center gap-3">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
             <Cookie className="size-4.5" aria-hidden="true" />
@@ -28,7 +28,7 @@ export default function CookieConsent() {
         </div>
         <Button
           onClick={accept}
-          className="w-full shrink-0 bg-primary dark:bg-primary/85 dark:text-white text-white hover:bg-primary/90 sm:w-auto"
+          className="w-full shrink-0 bg-primary text-[#1a0c00] hover:bg-primary/90 sm:w-auto"
         >
           Got it
         </Button>

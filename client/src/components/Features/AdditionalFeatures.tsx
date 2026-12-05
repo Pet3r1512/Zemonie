@@ -62,7 +62,7 @@ export default function AdditionalFeatures() {
             And there's more
           </h2>
 
-          <p className="text-xl text-gray-600 dark:text-[#b5b3b2]">
+          <p className="text-xl text-gray-600 dark:text-gray-300">
             Additional features to make your financial life easier
           </p>
         </div>
@@ -75,7 +75,7 @@ export default function AdditionalFeatures() {
               <div
                 key={index}
                 className={cn(
-                  "relative flex items-start p-6 rounded-[14px] bg-white border border-gray-200 shadow-sm hover:border-[#ff7900]/40 transition-colors duration-200 dark:bg-[#08080a]/85 dark:backdrop-blur-xl dark:border-white/[0.07] dark:hover:border-[#ff7900]/30",
+                  "relative flex items-start p-6 rounded-[14px] bg-white border border-gray-200 shadow-sm hover:border-[#ff7900]/40 transition-colors duration-200 dark:bg-dark-card dark:border-white/12 dark:hover:border-[#ff7900]/30",
                   feature.badge === "Coming Soon" &&
                     "opacity-75 cursor-default pointer-events-none",
                 )}
@@ -101,7 +101,7 @@ export default function AdditionalFeatures() {
                   <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                     {feature.title}
                   </h4>
-                  <p className="text-sm text-gray-500 dark:text-[#8b8988]">{feature.description}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">{feature.description}</p>
                 </div>
               </div>
             );

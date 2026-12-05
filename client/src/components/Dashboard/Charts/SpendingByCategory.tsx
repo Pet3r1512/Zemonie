@@ -111,7 +111,7 @@ export function CategoryBreakdown({ title, emptyMessage, data }: CategoryBreakdo
                 if (!active || !payload?.length) return null;
                 const entry = payload[0];
                 return (
-                  <div className="rounded-[10px] border border-gray-200 bg-white px-3 py-2 text-xs shadow-xl dark:border-white/[0.07] dark:bg-[#08080a]/95 dark:backdrop-blur-xl">
+                  <div className="rounded-[10px] border border-gray-200 bg-white px-3 py-2 text-xs shadow-xl dark:border-white/12 dark:bg-dark-elevated">
                     <div className="flex items-center gap-2">
                       <span
                         className="inline-block h-2.5 w-2.5 rounded-[2px]"

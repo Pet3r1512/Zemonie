@@ -25,7 +25,7 @@ export default function About() {
               <br />
               <span className="text-primary">future of personal finance</span>
             </h1>
-            <p className="text-lg md:text-xl text-gray-600 dark:text-[#b5b3b2] max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
               <strong className="text-primary">Zemonie</strong> started with a simple belief:
               managing money should feel empowering, not overwhelming. We're here to make that real.
             </p>
@@ -39,13 +39,13 @@ export default function About() {
         {/* CTA */}
         <section className="py-20 px-4">
           <div className="max-w-4xl mx-auto">
-            <div className="relative overflow-hidden rounded-[14px] border border-gray-200 bg-white p-12 md:p-16 text-center shadow-xl dark:border-[#ff7900]/25 dark:bg-[#08080a]/85 dark:backdrop-blur-xl dark:shadow-[0_40px_120px_rgba(0,0,0,0.65)]">
+            <div className="relative overflow-hidden rounded-[14px] border border-gray-200 bg-white p-12 md:p-16 text-center shadow-xl dark:border-[#ff7900]/25 dark:bg-dark-card dark:shadow-[0_40px_120px_rgba(0,0,0,0.65)]">
               <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#ff7900_18%,#ffc48a_50%,#ff7900_82%,transparent)] shadow-[0_0_16px_2px_rgba(255,121,0,0.6)]" />
               <TrendingUp size={48} className="text-primary dark:text-[#ff9a3d] mx-auto mb-6" />
               <h2 className="font-display font-bold tracking-[-0.03em] text-3xl md:text-4xl text-gray-900 dark:text-white mb-4">
                 Join us on the journey
               </h2>
-              <p className="text-xl text-gray-600 dark:text-[#b5b3b2] mb-8 max-w-2xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
                 Whether you're just starting or scaling up, we'd love to help you take control of
                 your finances.
               </p>
@@ -61,7 +61,7 @@ export default function About() {
                 <a
                   href="https://github.com/Pet3r1512/Zemonie"
                   target="_blank"
-                  className="inline-flex items-center justify-center rounded-full px-8 py-4 border border-gray-200 bg-white font-semibold text-gray-900 transition-all duration-200 hover:border-[#ff7900]/40 hover:bg-gray-50 dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:hover:bg-white/[0.09]"
+                  className="inline-flex items-center justify-center rounded-full px-8 py-4 border border-gray-200 bg-white font-semibold text-gray-900 transition-all duration-200 hover:border-[#ff7900]/40 hover:bg-gray-50 dark:border-white/12 dark:bg-white/5 dark:text-white dark:hover:bg-white/8"
                 >
                   Get in Touch
                 </a>

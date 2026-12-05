@@ -521,7 +521,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         <aside
           id="staggered-menu-panel"
           ref={panelRef}
-          className="staggered-menu-panel absolute top-0 right-0 h-full bg-white dark:bg-gray-950 flex flex-col p-[6em_2em_2em_2em] overflow-y-auto z-10 backdrop-blur-md pointer-events-auto"
+          className="staggered-menu-panel absolute top-0 right-0 h-full bg-white dark:bg-dark-bg flex flex-col p-[6em_2em_2em_2em] overflow-y-auto z-10 backdrop-blur-md pointer-events-auto"
           style={{ WebkitBackdropFilter: "blur(10px)" }}
           aria-hidden={!open}
         >
@@ -638,12 +638,12 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   .sm-scope .sm-panel-item { font-size: 1.75rem; white-space: nowrap; }
   .sm-scope .sm-panel-list { gap: 1rem; }
 }
-.dark .sm-scope .staggered-menu-panel { background: #030712; }
+.dark .sm-scope .staggered-menu-panel { background: #121212; }
 .dark .sm-scope .sm-panel-item { color: #fff; }
 .dark .sm-scope .sm-panel-item:hover { color: var(--sm-accent, #ff7900); }
 .dark .sm-scope .sm-socials-link { color: #fff; }
 .dark .sm-scope .sm-socials-link:hover { color: var(--sm-accent, #ff7900); }
-.dark .sm-scope .sm-prelayer:nth-child(1) { background: #030712 !important; }
+.dark .sm-scope .sm-prelayer:nth-child(1) { background: #121212 !important; }
 .dark .sm-scope .sm-prelayer:nth-child(2) { background: #111827 !important; }
 .dark .sm-scope .sm-prelayer:nth-child(3) { background: #1f2937 !important; }
       `}</style>

@@ -22,7 +22,7 @@ const menuItems = [
 ];
 
 const BAR =
-  "bg-white/10 backdrop-blur-lg shadow-lg ring-1 ring-black/5 dark:bg-[#08080a]/85 dark:backdrop-blur-xl dark:shadow-[0_8px_40px_rgba(0,0,0,0.45)] dark:ring-[#ff7900]/25";
+  "bg-white/10 backdrop-blur-lg shadow-lg ring-1 ring-black/5 dark:bg-dark-bg/85 dark:backdrop-blur-xl dark:shadow-[0_8px_40px_rgba(0,0,0,0.45)] dark:ring-[#ff7900]/25";
 
 export default function Header({ hideHeader }: { hideHeader: boolean }) {
   const [bannerVisible] = useReleaseBannerVisible();
@@ -95,7 +95,7 @@ export default function Header({ hideHeader }: { hideHeader: boolean }) {
           openMenuButtonColor="#fff"
           changeMenuColorOnOpen={true}
           className="[&_.sm-panel-list]:!mt-10"
-          colors={["#181C23", "#222833", "#030712", "#111827"]}
+          colors={["#1e1e1e", "#2e2e2e", "#121212", "#1f2937"]}
           accentColor="#ff7900"
           isFixed={true}
           closeOnClickAway={true}

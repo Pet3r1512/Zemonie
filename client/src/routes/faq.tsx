@@ -75,12 +75,12 @@ function RouteComponent() {
             <h1 className="font-display font-bold tracking-[-0.03em] text-3xl md:text-4xl lg:text-5xl text-gray-900 dark:text-white">
               Frequently Asked Questions
             </h1>
-            <p className="text-gray-500 dark:text-[#8b8988] mt-2">
+            <p className="text-gray-500 dark:text-gray-400 mt-2">
               Everything you need to know about Zemonie.
             </p>
           </div>
 
-          <div className="rounded-[14px] border border-gray-200 bg-white shadow-xl p-6 md:p-8 lg:p-10 dark:border-white/[0.07] dark:bg-[#08080a]/85 dark:backdrop-blur-xl dark:shadow-none">
+          <div className="rounded-[14px] border border-gray-200 bg-white shadow-xl p-6 md:p-8 lg:p-10 dark:border-white/12 dark:bg-dark-card dark:shadow-none">
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, index) => (
                 <AccordionItem key={index} value={`item-${index}`}>

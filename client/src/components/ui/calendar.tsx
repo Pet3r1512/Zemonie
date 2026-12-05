@@ -24,7 +24,7 @@ function Calendar({
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
-        "bg-white group/calendar p-3 [--cell-size:2rem] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent dark:bg-oklch(0.145 0 0) h-full",
+        "bg-white group/calendar p-3 [--cell-size:2rem] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent dark:bg-dark-elevated h-full",
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className,
@@ -61,57 +61,48 @@ function Calendar({
           defaultClassNames.dropdowns,
         ),
         dropdown_root: cn(
-          "has-focus:border-oklch(0.708 0 0) border-oklch(0.922 0 0) shadow-xs has-focus:ring-oklch(0.708 0 0)/50 has-focus:ring-[3px] relative rounded-md border dark:has-focus:border-oklch(0.556 0 0) dark:border-oklch(1 0 0 / 15%) dark:has-focus:ring-oklch(0.556 0 0)/50",
+          "has-focus:border-primary border-border shadow-xs has-focus:ring-primary/30 has-focus:ring-[3px] relative rounded-md border dark:has-focus:border-[#ff9a3d] dark:border-white/12 dark:has-focus:ring-[#ff7900]/40",
           defaultClassNames.dropdown_root,
         ),
         dropdown: cn(
-          "bg-oklch(1 0 0) absolute inset-0 opacity-0 dark:bg-oklch(0.205 0 0)",
+          "bg-background absolute inset-0 opacity-0 dark:bg-dark-card",
           defaultClassNames.dropdown,
         ),
         caption_label: cn(
           "select-none font-medium",
           captionLayout === "label"
             ? "text-sm"
-            : "[&>svg]:text-oklch(0.556 0 0) flex h-8 items-center gap-1 rounded-md pl-2 pr-1 text-sm [&>svg]:size-3.5 dark:[&>svg]:text-oklch(0.708 0 0)",
+            : "[&>svg]:text-muted-foreground flex h-8 items-center gap-1 rounded-md pl-2 pr-1 text-sm [&>svg]:size-3.5",
           defaultClassNames.caption_label,
         ),
         table: "w-full border-collapse",
         weekdays: cn("flex", defaultClassNames.weekdays),
         weekday: cn(
-          "text-oklch(0.556 0 0) flex-1 select-none rounded-md text-[0.8rem] font-normal dark:text-oklch(0.708 0 0)",
+          "text-muted-foreground flex-1 select-none rounded-md text-[0.8rem] font-normal",
           defaultClassNames.weekday,
         ),
         week: cn("mt-2 flex w-full", defaultClassNames.week),
         week_number_header: cn("w-[--cell-size] select-none", defaultClassNames.week_number_header),
         week_number: cn(
-          "text-oklch(0.556 0 0) select-none text-[0.8rem] dark:text-oklch(0.708 0 0)",
+          "text-muted-foreground select-none text-[0.8rem]",
           defaultClassNames.week_number,
         ),
         day: cn(
           "group/day relative aspect-square h-full w-full select-none p-0 text-center [&:first-child[data-selected=true]_button]:rounded-l-md [&:last-child[data-selected=true]_button]:rounded-r-md",
           defaultClassNames.day,
         ),
-        range_start: cn(
-          "bg-oklch(0.97 0 0) rounded-l-md dark:bg-oklch(0.269 0 0)",
-          defaultClassNames.range_start,
-        ),
+        range_start: cn("bg-muted rounded-l-md dark:bg-white/12", defaultClassNames.range_start),
         range_middle: cn("rounded-none", defaultClassNames.range_middle),
-        range_end: cn(
-          "bg-oklch(0.97 0 0) rounded-r-md dark:bg-oklch(0.269 0 0)",
-          defaultClassNames.range_end,
-        ),
+        range_end: cn("bg-muted rounded-r-md dark:bg-white/12", defaultClassNames.range_end),
         today: cn(
-          "bg-oklch(0.269 0 0) text-oklch(0.205 0 0) rounded-md data-[selected=true]:rounded-none dark:bg-oklch(0.269 0 0) dark:text-oklch(0.985 0 0)",
+          "bg-muted text-foreground rounded-md data-[selected=true]:rounded-none dark:bg-white/12 dark:text-white",
           defaultClassNames.today,
         ),
         outside: cn(
-          "text-oklch(0.556 0 0) aria-selected:text-oklch(0.556 0 0) dark:text-oklch(0.708 0 0) dark:aria-selected:text-oklch(0.708 0 0)",
+          "text-muted-foreground aria-selected:text-muted-foreground",
           defaultClassNames.outside,
         ),
-        disabled: cn(
-          "text-oklch(0.556 0 0) opacity-50 dark:text-oklch(0.708 0 0)",
-          defaultClassNames.disabled,
-        ),
+        disabled: cn("text-muted-foreground opacity-50", defaultClassNames.disabled),
         hidden: cn("invisible", defaultClassNames.hidden),
         ...classNames,
       }}
@@ -180,8 +171,8 @@ function CalendarDayButton({
       data-range-middle={modifiers.range_middle}
       className={cn(
         modifiers.today &&
-          "bg-primary/80 text-white lg:hover:bg-primary/95 dark:bg-gray-700 dark:text-white",
-        "data-[selected-single=true]:bg-oklch(0.205 0 0) data-[selected-single=true]:text-oklch(0.985 0 0) data-[range-middle=true]:bg-oklch(0.97 0 0) data-[range-middle=true]:text-oklch(0.205 0 0) data-[range-start=true]:bg-oklch(0.205 0 0) data-[range-start=true]:text-oklch(0.985 0 0) data-[range-end=true]:bg-oklch(0.205 0 0) data-[range-end=true]:text-oklch(0.985 0 0) group-data-[focused=true]/day:border-oklch(0.708 0 0) group-data-[focused=true]/day:ring-oklch(0.708 0 0)/50 flex aspect-square h-auto w-full min-w-[--cell-size] flex-col gap-1 font-normal leading-none data-[range-end=true]:rounded-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70 dark:data-[selected-single=true]:bg-oklch(0.922 0 0) dark:data-[selected-single=true]:text-oklch(0.205 0 0) dark:data-[range-middle=true]:bg-oklch(0.269 0 0) dark:data-[range-middle=true]:text-oklch(0.985 0 0) dark:data-[range-start=true]:bg-oklch(0.922 0 0) dark:data-[range-start=true]:text-oklch(0.205 0 0) dark:data-[range-end=true]:bg-oklch(0.922 0 0) dark:data-[range-end=true]:text-oklch(0.205 0 0) dark:group-data-[focused=true]/day:border-oklch(0.556 0 0) dark:group-data-[focused=true]/day:ring-oklch(0.556 0 0)/50",
+          "bg-primary/80 text-[#1a0c00] lg:hover:bg-primary/95 dark:bg-white/12 dark:text-white",
+        "data-[selected-single=true]:bg-foreground data-[selected-single=true]:text-background data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:bg-foreground data-[range-start=true]:text-background data-[range-end=true]:bg-foreground data-[range-end=true]:text-background group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 flex aspect-square h-auto w-full min-w-[--cell-size] flex-col gap-1 font-normal leading-none data-[range-end=true]:rounded-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70 dark:data-[selected-single=true]:bg-white dark:data-[selected-single=true]:text-dark-bg dark:data-[range-middle=true]:bg-white/12 dark:data-[range-middle=true]:text-white dark:data-[range-start=true]:bg-white dark:data-[range-start=true]:text-dark-bg dark:data-[range-end=true]:bg-white dark:data-[range-end=true]:text-dark-bg dark:group-data-[focused=true]/day:border-white/60 dark:group-data-[focused=true]/day:ring-white/30",
         defaultClassNames.day,
         className,
       )}

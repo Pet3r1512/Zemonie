@@ -84,7 +84,7 @@ export default function AccountSetupForm({ className }: { className?: string }) 
       data-testid="signup-form-container"
       className={cn("flex flex-col gap-6 w-full md:max-w-106.25 lg:max-w-lg", className)}
     >
-      <Card className="shadow-2xl dark:bg-[#08080a]/90 dark:backdrop-blur-xl">
+      <Card className="shadow-2xl">
         <CardHeader className="text-center flex flex-col items-center gap-y-3">
           <div className="flex items-center gap-x-2.5 cursor-default">
             <img src="/logo/zemonie-icon-light.svg" alt="" className="w-auto h-8" />
@@ -92,7 +92,9 @@ export default function AccountSetupForm({ className }: { className?: string }) 
               Zemonie
             </p>
           </div>
-          <CardTitle className="text-xl lg:text-2xl text-primary-dark">Account Setup</CardTitle>
+          <CardTitle className="text-xl lg:text-2xl text-primary-dark dark:text-primary">
+            Account Setup
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)}>

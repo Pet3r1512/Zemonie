@@ -62,7 +62,7 @@ export default function MainFeaturesGrid() {
             return (
               <div
                 key={index}
-                className="group relative bg-white rounded-[14px] p-8 transition-all duration-300 border border-gray-200 shadow-sm hover:border-[#ff7900]/40 hover:shadow-md dark:bg-[#08080a]/85 dark:backdrop-blur-xl dark:border-white/[0.07] dark:hover:border-[#ff7900]/30 dark:hover:shadow-[0_0_40px_rgba(255,121,0,0.08)]"
+                className="group relative bg-white rounded-[14px] p-8 transition-all duration-300 border border-gray-200 shadow-sm hover:border-[#ff7900]/40 hover:shadow-md dark:bg-dark-card dark:border-white/12 dark:hover:border-[#ff7900]/30 dark:hover:shadow-[0_0_40px_rgba(255,121,0,0.08)]"
               >
                 <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#ff7900_20%,#ffc48a_50%,#ff7900_80%,transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_14px_2px_rgba(255,121,0,0.5)]" />
 
@@ -74,13 +74,13 @@ export default function MainFeaturesGrid() {
                   {feature.title}
                 </h3>
 
-                <p className="text-gray-500 dark:text-[#8b8988] mb-6">{feature.description}</p>
+                <p className="text-gray-500 dark:text-gray-400 mb-6">{feature.description}</p>
 
                 <ul className="space-y-2">
                   {feature.benefits.map((benefit, i) => (
                     <li
                       key={i}
-                      className="flex items-center text-sm text-gray-600 dark:text-[#b5b3b2]"
+                      className="flex items-center text-sm text-gray-600 dark:text-gray-300"
                     >
                       <CheckIcon
                         size={16}

@@ -79,7 +79,7 @@ export default function Data({ data }: { data: OverallDataType }) {
         </div>
       )}
 
-      <div className="text-gray-500 dark:text-[#8b8988] lg:text-sm">
+      <div className="text-gray-500 dark:text-gray-400 lg:text-sm">
         {data.isLoading ? (
           <Skeleton className="h-4 w-24" />
         ) : data.subtitle === "" ? (

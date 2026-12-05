@@ -42,7 +42,7 @@ const changeBadge = (type: string) => {
 
 function ReleaseCard({ release, showCurrent }: { release: ReleaseNote; showCurrent: boolean }) {
   return (
-    <div className="rounded-[14px] border border-gray-200 bg-white shadow-sm p-4.5 md:p-8 lg:p-10 dark:border-white/[0.07] dark:bg-[#08080a]/85 dark:backdrop-blur-xl dark:shadow-none">
+    <div className="rounded-[14px] border border-gray-200 bg-white shadow-sm p-4.5 md:p-8 lg:p-10 dark:border-white/12 dark:bg-dark-card dark:shadow-none">
       <div className="flex flex-col md:flex-row md:items-center gap-3 mb-1">
         <h3 className="font-display text-2xl lg:text-3xl font-bold text-primary">
           {release.version}
@@ -63,12 +63,12 @@ function ReleaseCard({ release, showCurrent }: { release: ReleaseNote; showCurre
           </div>
         )}
       </div>
-      <p className="text-gray-500 text-sm mb-6 mt-2 md:mt-0 dark:text-[#8b8988]">{release.date}</p>
+      <p className="text-gray-500 text-sm mb-6 mt-2 md:mt-0 dark:text-gray-400">{release.date}</p>
       <div className="space-y-3">
         {release.changes.map((item, i) => (
           <div key={i} className="flex items-start gap-3">
             {changeBadge(item.type)}
-            <span className="text-sm md:text-base text-gray-700 leading-relaxed dark:text-[#b5b3b2]">
+            <span className="text-sm md:text-base text-gray-700 leading-relaxed dark:text-gray-300">
               {item.text}
             </span>
           </div>
@@ -93,13 +93,13 @@ function RouteComponent() {
             <h1 className="font-display font-bold tracking-[-0.03em] text-3xl md:text-4xl lg:text-5xl text-gray-900 dark:text-white">
               Release Notes
             </h1>
-            <p className="text-gray-500 dark:text-[#8b8988] mt-2">What's new in Zemonie</p>
+            <p className="text-gray-500 dark:text-gray-400 mt-2">What's new in Zemonie</p>
           </div>
           <Accordion type="single" collapsible defaultValue="official" className="space-y-6">
             <AccordionItem value="official">
               <AccordionTrigger className="text-left text-xl md:text-2xl font-display font-bold text-gray-900 dark:text-white">
                 Official
-                <span className="text-sm md:text-base font-medium text-gray-500 dark:text-[#8b8988]">
+                <span className="text-sm md:text-base font-medium text-gray-500 dark:text-gray-400">
                   Stable releases
                 </span>
               </AccordionTrigger>
@@ -118,7 +118,7 @@ function RouteComponent() {
             <AccordionItem value="beta">
               <AccordionTrigger className="text-left text-xl md:text-2xl font-display font-bold text-gray-900 dark:text-white">
                 Beta
-                <span className="text-sm md:text-base font-medium text-gray-500 dark:text-[#8b8988]">
+                <span className="text-sm md:text-base font-medium text-gray-500 dark:text-gray-400">
                   Preview releases
                 </span>
               </AccordionTrigger>

@@ -24,7 +24,7 @@ export default function Page({
       className={cn(
         "min-h-screen flex flex-col",
         content
-          ? "font-ui text-gray-900 dark:bg-black dark:text-[#f7f7f8]"
+          ? "font-ui text-gray-900 dark:bg-dark-bg dark:text-gray-100"
           : "body bg-cover bg-center",
       )}
     >

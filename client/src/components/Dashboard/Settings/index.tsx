@@ -50,7 +50,7 @@ export default function SettingsContainer() {
             <p className="font-display font-bold text-gray-900 lg:text-lg dark:text-white">
               App Preferences
             </p>
-            <Separator className="dark:bg-white/10 md:max-w-xl lg:max-w-2xl" />
+            <Separator className="dark:bg-white/12 md:max-w-xl lg:max-w-2xl" />
             <div className="flex items-center justify-between md:max-w-xl lg:max-w-2xl px-6 md:px-10">
               <p>Theme</p>
               <ThemeToggle />

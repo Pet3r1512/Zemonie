@@ -25,7 +25,7 @@ export default function Sidebar() {
         menuButtonColor="#111"
         openMenuButtonColor="#fff"
         changeMenuColorOnOpen={true}
-        colors={["#181C23", "#222833"]}
+        colors={["#1e1e1e", "#2e2e2e"]}
         accentColor="#ff7900"
         isFixed={false}
         closeOnClickAway={true}

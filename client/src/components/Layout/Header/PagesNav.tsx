@@ -17,7 +17,7 @@ export default function PagesNav() {
               "rounded-full px-4 py-2 transition-colors duration-200",
               isActive
                 ? "border border-[#ff7900]/30 bg-[#ff7900]/12 text-primary dark:text-[#ff9a3d]"
-                : "text-gray-600 hover:text-gray-900 dark:text-[#8b8988] dark:hover:text-white",
+                : "text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white",
             )}
           >
             {link.name}

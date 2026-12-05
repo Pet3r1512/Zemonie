@@ -44,10 +44,10 @@ function RouteComponent() {
                 management:
               </p>
 
-              <div className="w-full overflow-x-auto rounded-lg border border-neutral-200 dark:border-dark-card">
+              <div className="w-full overflow-x-auto rounded-lg border border-neutral-200 dark:border-white/12">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-neutral-100 dark:bg-dark-card border-b border-neutral-200 dark:border-dark-card">
+                    <tr className="bg-neutral-100 dark:bg-dark-card border-b border-neutral-200 dark:border-white/12">
                       <th className="text-left px-5 py-3 font-semibold text-gray-700 dark:text-gray-300">
                         Cookie
                       </th>
@@ -60,7 +60,7 @@ function RouteComponent() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-b border-neutral-200 dark:border-dark-card last:border-b-0 lg:hover:bg-gray-100 dark:lg:hover:bg-dark-card transition-all duration-150 ease-linear">
+                    <tr className="border-b border-neutral-200 dark:border-white/12 last:border-b-0 lg:hover:bg-gray-100 dark:lg:hover:bg-white/8 transition-all duration-150 ease-linear">
                       <td className="px-5 py-3">
                         <code className="bg-neutral-100 dark:bg-dark-card px-1.5 py-0.5 rounded text-sm font-mono">
                           session_token
@@ -73,7 +73,7 @@ function RouteComponent() {
                         Session / persistent (7 days)
                       </td>
                     </tr>
-                    <tr className="border-b border-neutral-200 dark:border-dark-card last:border-b-0 lg:hover:bg-gray-100 dark:lg:hover:bg-dark-card transition-all duration-150 ease-linear">
+                    <tr className="border-b border-neutral-200 dark:border-white/12 last:border-b-0 lg:hover:bg-gray-100 dark:lg:hover:bg-white/8 transition-all duration-150 ease-linear">
                       <td className="px-5 py-3">
                         <code className="bg-neutral-100 dark:bg-dark-card px-1.5 py-0.5 rounded text-sm font-mono">
                           session_data

@@ -72,7 +72,7 @@ export default function CommonLinks() {
                   <a
                     key={item.name}
                     href={item.href}
-                    className="transition-all duration-150 ease-linear text-white/90 hover:text-[#ff9a3d] dark:text-[#b5b3b2] dark:hover:text-[#ff9a3d]"
+                    className="transition-all duration-150 ease-linear text-white/90 hover:text-[#ff9a3d] dark:text-gray-300 dark:hover:text-[#ff9a3d]"
                   >
                     {item.name}
                   </a>

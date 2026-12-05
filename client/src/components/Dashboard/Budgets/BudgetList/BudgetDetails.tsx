@@ -157,7 +157,7 @@ export function BudgetDetails({
             exit={{ opacity: 0 }}
             onAnimationStart={() => setAnimating(true)}
             onAnimationComplete={() => setAnimating(false)}
-            className={`fixed inset-0 size-fit! m-auto z-100 max-h-[90dvh] w-[95dvw] md:w-[90dvw]! lg:max-w-250 flex flex-col bg-white rounded-xl overflow-hidden dark:border dark:border-white/[0.07] dark:bg-[#08080a]/95 dark:backdrop-blur-xl sm:rounded-[14px] ${
+            className={`fixed inset-0 size-fit! m-auto z-100 max-h-[90dvh] w-[95dvw] md:w-[90dvw]! lg:max-w-250 flex flex-col bg-white rounded-xl overflow-hidden dark:border dark:border-white/12 dark:bg-dark-elevated sm:rounded-[14px] ${
               animating ? "will-change-transform" : "will-change-auto"
             }`}
           >
@@ -176,7 +176,7 @@ export function BudgetDetails({
                       <p className="text-lg font-semibold">
                         {currCategory?.name ?? "Uncategorized"}
                       </p>
-                      <p className="text-sm text-gray-600 dark:text-[#b5b3b2]">
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
                         {budget.name ? budget.name : period}
                       </p>
                     </div>
@@ -196,7 +196,7 @@ export function BudgetDetails({
                 <div className="space-y-2">
                   <Progress value={progress} className="w-full" />
                   <div className="flex items-center justify-between text-sm">
-                    <p className="text-gray-600 dark:text-[#b5b3b2]">
+                    <p className="text-gray-600 dark:text-gray-400">
                       {formatCurrency(budget.spentAmount, currency)} spent · {progress}%
                     </p>
                     {budget.spentAmount > budget.amount ? (
@@ -211,7 +211,7 @@ export function BudgetDetails({
                   </div>
                 </div>
 
-                <div className="h-0.5 w-full bg-gray-200 dark:bg-gray-600" />
+                <div className="h-0.5 w-full bg-gray-200 dark:bg-white/12" />
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -262,7 +262,7 @@ export function BudgetDetails({
                 <Button
                   size="sm"
                   onClick={() => setEditMode(true)}
-                  className="bg-primary/85 text-white hover:bg-primary"
+                  className="bg-primary/85 text-[#1a0c00] hover:bg-primary"
                 >
                   <Pencil className="size-4" />
                   Edit
@@ -370,7 +370,7 @@ function BudgetEditForm({
             </div>
             <Field
               orientation="horizontal"
-              className="rounded-lg border border-gray-200 px-3 py-2 dark:border-white/[0.07]"
+              className="rounded-lg border border-gray-200 px-3 py-2 dark:border-white/12"
             >
               <FieldContent>
                 <FieldLabel htmlFor="isRecurring">Repeat every month</FieldLabel>

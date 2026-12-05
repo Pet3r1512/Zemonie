@@ -18,7 +18,7 @@ export default function BudgetListContainer() {
     return (
       <section
         aria-label="BudgetListContainer"
-        className="rounded-[14px] border border-gray-200 bg-white p-5 flex flex-col gap-y-5 flex-1 shadow-sm dark:border-white/[0.07] dark:bg-[#08080a]/85 dark:backdrop-blur-xl"
+        className="rounded-[14px] border border-gray-200 bg-white p-5 flex flex-col gap-y-5 flex-1 shadow-sm dark:border-white/12 dark:bg-dark-card"
       >
         <Skeleton className="h-[220.5px] md:h-[196.5px] w-full" />
       </section>
@@ -28,7 +28,7 @@ export default function BudgetListContainer() {
   return (
     <section
       aria-label="BudgetListContainer"
-      className="rounded-[14px] border border-gray-200 bg-white p-5 flex flex-col gap-y-5 flex-1 shadow-sm dark:border-white/[0.07] dark:bg-[#08080a]/85 dark:backdrop-blur-xl"
+      className="rounded-[14px] border border-gray-200 bg-white p-5 flex flex-col gap-y-5 flex-1 shadow-sm dark:border-white/12 dark:bg-dark-card"
     >
       <p className="font-display font-bold text-lg lg:text-xl text-gray-900 shrink-0 dark:text-white">
         Budget By Category
@@ -59,7 +59,7 @@ export default function BudgetListContainer() {
           );
         })
       ) : (
-        <p className="text-gray-500 dark:text-[#8b8988]">You have no budget.</p>
+        <p className="text-gray-500 dark:text-gray-400">You have no budget.</p>
       )}
     </section>
   );

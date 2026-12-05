@@ -13,7 +13,7 @@ const Progress = ({
 }) => (
   <ProgressPrimitive.Root
     className={cn(
-      "relative h-4 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-white/[0.08]",
+      "relative h-4 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-white/12",
       className,
     )}
     {...props}

@@ -52,29 +52,26 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-const fieldVariants = cva(
-  "group/field data-[invalid=true]:text-oklch(0.577 0.245 27.325) flex w-full gap-3 dark:data-[invalid=true]:text-oklch(0.704 0.191 22.216)",
-  {
-    variants: {
-      orientation: {
-        vertical: ["flex-col [&>*]:w-full [&>.sr-only]:w-auto"],
-        horizontal: [
-          "flex-row items-center",
-          "[&>[data-slot=field-label]]:flex-auto",
-          "has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px has-[>[data-slot=field-content]]:items-start",
-        ],
-        responsive: [
-          "@md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>*]:w-auto flex-col [&>*]:w-full [&>.sr-only]:w-auto",
-          "@md/field-group:[&>[data-slot=field-label]]:flex-auto",
-          "@md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
-        ],
-      },
-    },
-    defaultVariants: {
-      orientation: "vertical",
+const fieldVariants = cva("group/field data-[invalid=true]:text-destructive flex w-full gap-3", {
+  variants: {
+    orientation: {
+      vertical: ["flex-col [&>*]:w-full [&>.sr-only]:w-auto"],
+      horizontal: [
+        "flex-row items-center",
+        "[&>[data-slot=field-label]]:flex-auto",
+        "has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px has-[>[data-slot=field-content]]:items-start",
+      ],
+      responsive: [
+        "@md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>*]:w-auto flex-col [&>*]:w-full [&>.sr-only]:w-auto",
+        "@md/field-group:[&>[data-slot=field-label]]:flex-auto",
+        "@md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
+      ],
     },
   },
-);
+  defaultVariants: {
+    orientation: "vertical",
+  },
+});
 
 function Field({
   className,
@@ -109,7 +106,7 @@ function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>)
       className={cn(
         "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>[data-slot=field]]:p-4",
-        "has-data-[state=checked]:bg-oklch(0.205 0 0)/5 has-data-[state=checked]:border-oklch(0.205 0 0) dark:has-data-[state=checked]:bg-oklch(0.205 0 0)/10 dark:has-data-[state=checked]:bg-oklch(0.922 0 0)/5 dark:has-data-[state=checked]:border-oklch(0.922 0 0) dark:dark:has-data-[state=checked]:bg-oklch(0.922 0 0)/10",
+        "has-data-[state=checked]:bg-foreground/5 has-data-[state=checked]:border-foreground dark:has-data-[state=checked]:bg-white/12 dark:has-data-[state=checked]:border-white/60",
         className,
       )}
       {...props}
@@ -135,9 +132,9 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="field-description"
       className={cn(
-        "text-oklch(0.556 0 0) text-sm font-normal leading-normal group-has-[[data-orientation=horizontal]]/field:text-balance dark:text-oklch(0.708 0 0)",
+        "text-muted-foreground text-sm font-normal leading-normal group-has-[[data-orientation=horizontal]]/field:text-balance",
         "nth-last-2:-mt-1 last:mt-0 [[data-variant=legend]+&]:-mt-1.5",
-        "[&>a:hover]:text-oklch(0.205 0 0) [&>a]:underline [&>a]:underline-offset-4 dark:[&>a:hover]:text-oklch(0.922 0 0)",
+        "[&>a:hover]:text-foreground [&>a]:underline [&>a]:underline-offset-4",
         className,
       )}
       {...props}
@@ -165,7 +162,7 @@ function FieldSeparator({
       <Separator className="absolute inset-0 top-1/2" />
       {children && (
         <span
-          className="relative mx-auto block w-fit bg-white px-2 text-gray-600 dark:bg-[#08080a] dark:text-[#b5b3b2]"
+          className="relative mx-auto block w-fit bg-white px-2 text-gray-600 dark:bg-dark-card dark:text-gray-300"
           data-slot="field-separator-content"
         >
           {children}
@@ -211,10 +208,7 @@ function FieldError({
     <div
       role="alert"
       data-slot="field-error"
-      className={cn(
-        "text-oklch(0.577 0.245 27.325) text-sm font-normal dark:text-oklch(0.704 0.191 22.216)",
-        className,
-      )}
+      className={cn("text-destructive text-sm font-normal", className)}
       {...props}
     >
       {content}

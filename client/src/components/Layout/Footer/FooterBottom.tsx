@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 
 export default function FooterBottom() {
   return (
-    <div className="flex flex-col md:flex-row items-center md:items-start md:justify-between gap-y-5 text-gray-500 dark:text-[#8b8988]">
+    <div className="flex flex-col md:flex-row items-center md:items-start md:justify-between gap-y-5 text-gray-500 dark:text-gray-400">
       <p className="cursor-default">
         © {new Date().getFullYear().toString()} <strong className="text-primary">Zemonie</strong>.
         All rights reserved.

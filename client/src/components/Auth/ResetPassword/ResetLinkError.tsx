@@ -9,7 +9,7 @@ export default function ResetLinkError() {
       data-testid="reset-link-error"
       className="flex flex-col gap-6 w-full md:max-w-106.25 lg:max-w-lg"
     >
-      <Card className="dark:bg-black/50 shadow-2xl">
+      <Card className="dark:bg-dark-card shadow-2xl">
         <CardHeader className="text-center flex flex-col items-center gap-y-3">
           <Logo />
           <CircleAlert className="size-10 text-primary" />
@@ -24,7 +24,7 @@ export default function ResetLinkError() {
         <CardContent className="flex flex-col items-center gap-3">
           <Button
             asChild
-            className="w-full bg-primary hover:bg-primary-dark dark:bg-primary dark:hover:bg-primary-dark transition-all duration-150 ease-linear dark:text-white"
+            className="w-full bg-primary hover:bg-primary-dark dark:bg-primary dark:hover:bg-primary-dark transition-all duration-150 ease-linear"
           >
             <a href="/auth/forgot-password">Request a new link</a>
           </Button>
