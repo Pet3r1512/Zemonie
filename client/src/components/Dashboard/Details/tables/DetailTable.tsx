@@ -35,7 +35,7 @@ export function DetailsTable({
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
 
   return (
-    <div className="overflow-x-auto rounded-[10px] border border-gray-200 dark:border-white/[0.07]">
+    <div className="overflow-x-auto rounded-[10px] border border-gray-200 dark:border-white/12">
       <Table className="min-w-150 md:min-w-full table-fixed">
         <TableHeader>
           <TableRow>
@@ -60,7 +60,7 @@ export function DetailsTable({
             <TableRow
               key={index + "_" + transaction.id}
               ref={transaction.id === lastTxId ? lastElementRef : undefined}
-              className="transition-all duration-150 ease-linear lg:hover:bg-gray-100 dark:lg:hover:bg-white/[0.04]"
+              className="transition-all duration-150 ease-linear lg:hover:bg-gray-100 dark:lg:hover:bg-white/8"
             >
               <TableCell className="text-xs sm:text-sm md:text-base truncate">
                 {ParseISOStringDate({ date: transaction.createdAt })}
@@ -80,7 +80,7 @@ export function DetailsTable({
                     Monthly
                   </Badge>
                 ) : (
-                  <Badge className="bg-gray-100 text-gray-700 cursor-default truncate dark:bg-white/[0.08] dark:text-[#b5b3b2]">
+                  <Badge className="bg-gray-100 text-gray-700 cursor-default truncate dark:bg-white/12 dark:text-gray-300">
                     One Time
                   </Badge>
                 )}
@@ -95,7 +95,7 @@ export function DetailsTable({
             <TableRow>
               <TableCell
                 colSpan={4}
-                className="text-center py-4 text-sm text-gray-500 dark:text-[#8b8988]"
+                className="text-center py-4 text-sm text-gray-500 dark:text-gray-400"
               >
                 Loading more...
               </TableCell>

@@ -85,13 +85,13 @@ export default function BudgetChildTransactions({
           </div>
         </DrawerHeader>
         <div className="grid shrink-0 grid-cols-1 gap-3 px-4 pb-4 md:grid-cols-2">
-          <div className="rounded-lg border border-gray-200 p-3 dark:border-white/[0.07]">
+          <div className="rounded-lg border border-gray-200 p-3 dark:border-white/12">
             <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
               Total transactions
             </p>
             <p className="mt-1 text-lg font-semibold">{budgetTransactions.length}</p>
           </div>
-          <div className="rounded-lg border border-gray-200 p-3 dark:border-white/[0.07]">
+          <div className="rounded-lg border border-gray-200 p-3 dark:border-white/12">
             <p className="text-xs font-medium text-gray-500 dark:text-gray-400">Total spent</p>
             <p className="mt-1 text-lg font-semibold text-red-600 dark:text-red-400">
               {formatCurrency(spentAmount, displayCurrency)}
@@ -126,9 +126,9 @@ export default function BudgetChildTransactions({
               return (
                 <article
                   key={transaction.id}
-                  className="flex items-center gap-3 rounded-xl border border-gray-200 p-3 dark:border-white/[0.07]"
+                  className="flex items-center gap-3 rounded-xl border border-gray-200 p-3 dark:border-white/12"
                 >
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gray-100 dark:bg-white/10">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gray-100 dark:bg-white/12">
                     {transactionCategory?.icon ?? <ReceiptText className="size-5" />}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -150,7 +150,7 @@ export default function BudgetChildTransactions({
               );
             })
           ) : (
-            <div className="rounded-xl border border-dashed border-gray-300 p-6 text-center dark:border-white/[0.12]">
+            <div className="rounded-xl border border-dashed border-gray-300 p-6 text-center dark:border-white/12">
               <p className="font-medium">No transactions yet</p>
               <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                 Transactions for this category and budget period will appear here.

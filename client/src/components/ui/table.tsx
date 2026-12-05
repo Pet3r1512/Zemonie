@@ -21,10 +21,7 @@ TableBody.displayName = "TableBody";
 
 const TableFooter = ({ className, ...props }: React.ComponentProps<"tfoot">) => (
   <tfoot
-    className={cn(
-      "border-t bg-oklch(0.97 0 0)/50 font-medium [&>tr]:last:border-b-0 dark:bg-oklch(0.269 0 0)/50",
-      className,
-    )}
+    className={cn("border-t bg-muted/50 font-medium [&>tr]:last:border-b-0", className)}
     {...props}
   />
 );
@@ -33,7 +30,7 @@ TableFooter.displayName = "TableFooter";
 const TableRow = ({ className, ...props }: React.ComponentProps<"tr">) => (
   <tr
     className={cn(
-      "border-b border-gray-200 transition-colors hover:bg-gray-50 data-[state=selected]:bg-gray-50 dark:border-white/[0.07] dark:hover:bg-white/[0.04] dark:data-[state=selected]:bg-white/[0.04]",
+      "border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
       className,
     )}
     {...props}
@@ -44,7 +41,7 @@ TableRow.displayName = "TableRow";
 const TableHead = ({ className, ...props }: React.ComponentProps<"th">) => (
   <th
     className={cn(
-      "h-12 px-4 text-left align-middle font-medium text-oklch(0.556 0 0) [&:has([role=checkbox])]:pr-0 dark:text-oklch(0.708 0 0)",
+      "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
       className,
     )}
     {...props}
@@ -61,10 +58,7 @@ const TableCell = ({ className, ...props }: React.ComponentProps<"td">) => (
 TableCell.displayName = "TableCell";
 
 const TableCaption = ({ className, ...props }: React.ComponentProps<"caption">) => (
-  <caption
-    className={cn("mt-4 text-sm text-oklch(0.556 0 0) dark:text-oklch(0.708 0 0)", className)}
-    {...props}
-  />
+  <caption className={cn("mt-4 text-sm text-muted-foreground", className)} {...props} />
 );
 TableCaption.displayName = "TableCaption";
 

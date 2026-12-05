@@ -53,7 +53,7 @@ export default function ResetPasswordForm({
       data-testid="reset-password-form-container"
       className={cn("flex flex-col gap-6 w-full md:max-w-106.25 lg:max-w-lg", className)}
     >
-      <Card className="dark:bg-black/50 shadow-2xl">
+      <Card className="dark:bg-dark-card shadow-2xl">
         <CardHeader className="text-center flex flex-col items-center gap-y-3">
           <Logo />
           <div className="flex flex-col items-center gap-2">
@@ -141,7 +141,7 @@ export default function ResetPasswordForm({
                   role="submit-btn"
                   disabled={mutation.isPending}
                   type="submit"
-                  className="w-full bg-primary hover:bg-primary-dark dark:bg-primary dark:hover:bg-primary-dark transition-all duration-150 ease-linear dark:text-white"
+                  className="w-full bg-primary hover:bg-primary-dark dark:bg-primary dark:hover:bg-primary-dark transition-all duration-150 ease-linear"
                 >
                   {mutation.isPending ? (
                     <LoaderCircle data-testid="spinner" className="animate-spin" />

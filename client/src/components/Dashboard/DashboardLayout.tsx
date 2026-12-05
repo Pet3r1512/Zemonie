@@ -81,20 +81,20 @@ export default function DashboardLayout({
   }
 
   const dashboard = (
-    <SidebarProvider className="bg-white dark:bg-black">
+    <SidebarProvider className="bg-white dark:bg-dark-bg">
       <AppSidebar />
-      <main className="w-full max-w-7xl mx-auto flex flex-col flex-1 p-2.5 md:p-8 h-dvh overflow-hidden relative bg-white dark:bg-black">
-        <div className="space-y-3 shrink-0 bg-white dark:bg-black mb-6">
+      <main className="w-full max-w-7xl mx-auto flex flex-col flex-1 p-2.5 md:p-8 h-dvh overflow-hidden relative bg-white dark:bg-dark-bg">
+        <div className="space-y-3 shrink-0 bg-white dark:bg-dark-bg mb-6">
           <SidebarTrigger />
           <p className="font-display font-bold tracking-[-0.03em] text-2xl md:text-3xl lg:text-4xl text-gray-900 dark:text-white">
             {section}
           </p>
           {currentUrl === "/dashboard" && (
-            <p className="text-base font-medium text-gray-600 dark:text-[#b5b3b2]">
+            <p className="text-base font-medium text-gray-600 dark:text-gray-400">
               Welcome back, {sessionQuery.data?.user.name}
             </p>
           )}
-          <p className="text-gray-600 dark:text-[#b5b3b2] text-sm md:text-base">{sectionDesc}</p>
+          <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base">{sectionDesc}</p>
         </div>
         <div className="flex-1 min-h-0 flex flex-col gap-y-6 overflow-y-auto overscroll-contain no-scrollbar">
           {children}

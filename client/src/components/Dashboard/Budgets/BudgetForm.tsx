@@ -165,7 +165,7 @@ export function BudgetForm() {
 
               <Field
                 orientation="horizontal"
-                className="rounded-lg border border-gray-200 px-3 py-2 dark:border-white/[0.07]"
+                className="rounded-lg border border-gray-200 px-3 py-2 dark:border-white/12"
               >
                 <FieldContent>
                   <FieldLabel htmlFor="isRecurring">Repeat every month</FieldLabel>

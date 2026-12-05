@@ -56,7 +56,7 @@ export default function Security() {
         Account Security
       </p>
 
-      <Separator className="dark:bg-white/10 md:max-w-xl lg:max-w-2xl" />
+      <Separator className="dark:bg-white/12 md:max-w-xl lg:max-w-2xl" />
 
       <p className="font-semibold text-gray-900 dark:text-white">Update Password</p>
 

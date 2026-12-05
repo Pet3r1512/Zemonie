@@ -17,7 +17,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("border-b border-neutral-200 dark:border-white/[0.07]", className)}
+      className={cn("border-b border-neutral-200 dark:border-white/12", className)}
       {...props}
     />
   );
@@ -39,7 +39,7 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <ChevronDown className="size-4 shrink-0 text-neutral-500 transition-transform duration-200 dark:text-[#8b8988]" />
+        <ChevronDown className="size-4 shrink-0 text-neutral-500 transition-transform duration-200 dark:text-gray-400" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
@@ -56,7 +56,7 @@ function AccordionContent({
       className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
       {...props}
     >
-      <div className={cn("pb-4 pt-0 text-gray-700 leading-relaxed dark:text-[#b5b3b2]", className)}>
+      <div className={cn("pb-4 pt-0 text-gray-700 leading-relaxed dark:text-gray-300", className)}>
         {children}
       </div>
     </AccordionPrimitive.Content>

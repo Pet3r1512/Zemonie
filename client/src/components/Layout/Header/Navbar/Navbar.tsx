@@ -20,7 +20,7 @@ export default function Navbar() {
                 "transition-all duration-200",
                 isSignUp
                   ? "rounded-full px-[18px] py-[9px] font-semibold text-[#1a0c00] hover:brightness-110 hover:shadow-[0_0_28px_rgba(255,121,0,0.5)]"
-                  : "rounded-full px-4 py-2 text-gray-600 hover:text-primary dark:text-[#8b8988] dark:hover:text-white",
+                  : "rounded-full px-4 py-2 text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-white",
               )}
               href={nav.link}
               style={isSignUp ? { backgroundImage: BTN_GRADIENT } : undefined}

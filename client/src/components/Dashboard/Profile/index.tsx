@@ -52,7 +52,7 @@ export default function ProfilePage() {
         </p>
       </div>
 
-      <div className="rounded-[14px] border border-gray-200 bg-white shadow-sm divide-y divide-gray-100 dark:divide-white/[0.07] dark:border-white/[0.07] dark:bg-[#08080a]/85 dark:backdrop-blur-xl">
+      <div className="rounded-[14px] border border-gray-200 bg-white shadow-sm divide-y divide-gray-100 dark:divide-white/12 dark:border-white/12 dark:bg-dark-card">
         {profileFields.map((field) => {
           const Icon = field.icon;
           return (
@@ -63,7 +63,7 @@ export default function ProfilePage() {
               {field.key === "email" ? (
                 <div className="flex-1 min-w-0 flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-600 dark:text-[#b5b3b2]">{field.label}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{field.label}</p>
                     <p className="text-base font-medium text-gray-900 dark:text-white truncate max-w-7/8 md:max-w-none">
                       {fieldValues[field.key]}
                     </p>
@@ -100,7 +100,7 @@ export default function ProfilePage() {
                 </div>
               ) : (
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-600 dark:text-[#b5b3b2]">{field.label}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{field.label}</p>
                   <p className="text-base font-medium text-gray-900 dark:text-white truncate">
                     {fieldValues[field.key]}
                   </p>

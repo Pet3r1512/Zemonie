@@ -40,20 +40,20 @@ export default function NewTransactionForm() {
         </DialogHeader>
         <DialogDescription className="sr-only"></DialogDescription>
         <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as TabValue)}>
-          <TabsList className="flex items-center gap-x-2.5">
+          <TabsList className="flex items-center gap-x-2.5 bg-transparent dark:bg-transparent">
             <TabsTrigger
-              className="flex-1 rounded-[10px] border-2 border-transparent bg-gray-100 dark:bg-white/[0.06]
+              className="flex-1 rounded-[10px] border-2 border-transparent bg-gray-100 dark:bg-white/5
              data-[state=active]:border-b-green-500
-             data-[state=active]:bg-b-green-500/20"
+             data-[state=active]:bg-green-500/20 dark:data-[state=active]:bg-green-500/15"
               value="income"
             >
               <ArrowDown />
               Income
             </TabsTrigger>
             <TabsTrigger
-              className="flex-1 rounded-[10px] border-2 border-transparent bg-gray-100 dark:bg-white/[0.06]
+              className="flex-1 rounded-[10px] border-2 border-transparent bg-gray-100 dark:bg-white/5
              data-[state=active]:border-b-red-500
-             data-[state=active]:bg-b-red-500/20"
+             data-[state=active]:bg-red-500/20 dark:data-[state=active]:bg-red-500/15"
               value="expense"
             >
               <ArrowUp />

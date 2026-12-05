@@ -82,7 +82,7 @@ export default function SignUpForm({ className }: { className?: string }) {
       data-testid="signup-form-container"
       className={cn("flex flex-col gap-6 w-full md:max-w-106.25 lg:max-w-lg", className)}
     >
-      <Card className="dark:bg-black/50 shadow-2xl">
+      <Card className="dark:bg-dark-card shadow-2xl">
         <CardHeader className="text-center flex flex-col items-center gap-y-3">
           <Logo />
           <CardTitle className="text-xl lg:text-2xl text-primary-dark">Create An Account</CardTitle>
@@ -213,7 +213,7 @@ export default function SignUpForm({ className }: { className?: string }) {
                 </div>
                 <Field
                   orientation="horizontal"
-                  className="rounded-lg border border-oklch(0.922 0 0) p-3 transition-colors has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary/5 dark:border-oklch(1 0 0 / 10%) dark:has-data-[state=checked]:bg-primary/10"
+                  className="rounded-lg border border-border p-3 transition-colors has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary/5 dark:border-white/12 dark:has-data-[state=checked]:bg-primary/10"
                 >
                   <Controller
                     name="terms"
@@ -266,7 +266,7 @@ export default function SignUpForm({ className }: { className?: string }) {
                   role="submit-btn"
                   disabled={mutation.isPending}
                   type="submit"
-                  className="w-full bg-primary hover:bg-primary-dark dark:bg-primary dark:hover:bg-primary-dark transition-all duration-150 ease-linear dark:text-white"
+                  className="w-full bg-primary hover:bg-primary-dark dark:bg-primary dark:hover:bg-primary-dark transition-all duration-150 ease-linear"
                 >
                   {mutation.isPending ? (
                     <LoaderCircle data-testid="spinner" className="animate-spin" />

@@ -67,7 +67,7 @@ export default function UpdatePassword() {
                 id="currentPassword"
                 type={hideCurrentPassword ? "password" : "text"}
                 role="currentPasswordInput"
-                className="h-10 bg-white border-gray-200 text-gray-900 placeholder:text-gray-500 dark:bg-[#08080a]/85 dark:border-white/[0.07] dark:text-white dark:placeholder:text-[#8b8988]"
+                className="h-10 dark:bg-white/5 dark:border-white/12 dark:placeholder:text-white/50"
                 {...register("currentPassword", {
                   required: "Current password is required",
                   minLength: {
@@ -109,7 +109,7 @@ export default function UpdatePassword() {
                 id="newPassword"
                 type={hideNewPassword ? "password" : "text"}
                 role="newPasswordInput"
-                className="h-10 bg-white border-gray-200 text-gray-900 placeholder:text-gray-500 dark:bg-[#08080a]/85 dark:border-white/[0.07] dark:text-white dark:placeholder:text-[#8b8988]"
+                className="h-10 dark:bg-white/5 dark:border-white/12 dark:placeholder:text-white/50"
                 {...register("newPassword", {
                   required: "New password is required",
                   minLength: {
@@ -154,7 +154,7 @@ export default function UpdatePassword() {
                 id="newPasswordConfirm"
                 type={hideNewConfirmPassword ? "password" : "text"}
                 role="newPasswordConfirmInput"
-                className="h-10 bg-white border-gray-200 text-gray-900 placeholder:text-gray-500 dark:bg-[#08080a]/85 dark:border-white/[0.07] dark:text-white dark:placeholder:text-[#8b8988]"
+                className="h-10 dark:bg-white/5 dark:border-white/12 dark:placeholder:text-white/50"
                 {...register("newPasswordConfirm", {
                   required: "New password confirm is required",
                   validate: (value) =>

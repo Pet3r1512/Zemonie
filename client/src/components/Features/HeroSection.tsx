@@ -20,7 +20,7 @@ export default function HeroSection() {
             <span className="text-primary">master your money</span>
           </h1>
 
-          <p className="text-xl text-gray-600 dark:text-[#b5b3b2] max-w-3xl mx-auto">
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
             Powerful tools and intelligent insights to help you take control of your financial
             future.
           </p>

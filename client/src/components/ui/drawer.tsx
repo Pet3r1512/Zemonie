@@ -68,7 +68,7 @@ const DrawerContent = ({
       <DrawerPrimitive.Content
         className={cn(
           drawerContentVariants({ direction, className }),
-          "border-none bg-white dark:bg-black",
+          "border-none bg-white dark:bg-dark-bg",
         )}
         {...props}
       >

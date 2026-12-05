@@ -24,9 +24,7 @@ export default function Team() {
           <h2 className="font-display font-bold tracking-[-0.03em] text-4xl text-gray-900 dark:text-white mb-4">
             The people behind Zemonie
           </h2>
-          <p className="text-xl text-gray-600 dark:text-[#b5b3b2]">
-            A small team with a big vision
-          </p>
+          <p className="text-xl text-gray-600 dark:text-gray-300">A small team with a big vision</p>
         </div>
         <div className="flex gpa-6 justify-center">
           {team.map((member) => (
@@ -44,7 +42,7 @@ export default function Team() {
               <p className="text-sm text-primary dark:text-[#ff9a3d] mb-2 font-medium">
                 {member.role}
               </p>
-              <p className="text-sm text-gray-500 dark:text-[#8b8988]">{member.bio}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{member.bio}</p>
             </div>
           ))}
         </div>

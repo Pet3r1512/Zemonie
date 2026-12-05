@@ -431,7 +431,7 @@ const TooltipContentDisplay = () => {
         );
       default:
         return cn(
-          "bg-popover/90 text-popover-foreground border-gray-200 dark:border-gray-800 backdrop-blur-md shadow-xl",
+          "bg-popover/90 text-popover-foreground border-gray-200 dark:border-white/12 backdrop-blur-md shadow-xl",
           "[.lw-3d_&]:bg-gradient-to-b [.lw-3d_&]:from-white [.lw-3d_&]:to-zinc-50/90",
           "dark:[.lw-3d_&]:from-zinc-800 dark:[.lw-3d_&]:to-zinc-900",
           "[.lw-3d_&]:shadow-[inset_0_1.5px_0_0_rgba(255,255,255,0.6)]",
@@ -466,7 +466,7 @@ const TooltipContentDisplay = () => {
               "transition-all duration-300",
               "in-[.lw-3d]:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_2px_4px_0_rgba(0,0,0,0.06),0_4px_12px_0_rgba(0,0,0,0.08)]",
               "dark:in-[.lw-3d]:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.15),0_2px_4px_0_rgba(0,0,0,0.2),0_4px_12px_0_rgba(0,0,0,0.3)]",
-              "in-[.lw-3d]:border-black/10 dark:in-[.lw-3d]:border-white/10",
+              "in-[.lw-3d]:border-black/10 dark:in-[.lw-3d]:border-white/12",
               getVariantClasses(),
             )}
           >

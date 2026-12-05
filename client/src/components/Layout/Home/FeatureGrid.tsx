@@ -46,7 +46,7 @@ export default function FeatureGrid() {
   return (
     <section
       aria-label="feature-highlights"
-      className="relative overflow-hidden px-4 py-16 md:py-24 dark:bg-black"
+      className="relative overflow-hidden px-4 py-16 md:py-24 dark:bg-dark-bg"
     >
       <Starfield seed={90210} className="hidden dark:block" />
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-12">
@@ -55,7 +55,7 @@ export default function FeatureGrid() {
             Built for <span className="text-primary">privacy</span>, designed for{" "}
             <span className="text-primary">you</span>
           </h2>
-          <p className="max-w-2xl text-base text-gray-600 dark:text-[#b5b3b2] lg:text-lg">
+          <p className="max-w-2xl text-base text-gray-600 dark:text-gray-300 lg:text-lg">
             No bank logins, no data mining — just encrypted tracking, recurring automation, and a
             leaderboard that makes saving actually fun.
           </p>
@@ -67,7 +67,7 @@ export default function FeatureGrid() {
             return (
               <div
                 key={card.title}
-                className="group relative overflow-hidden rounded-[14px] border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-[#ff7900]/40 hover:shadow-md dark:border-white/[0.07] dark:bg-[#08080a]/85 dark:backdrop-blur-xl dark:hover:border-[#ff7900]/30 dark:hover:shadow-[0_0_40px_rgba(255,121,0,0.08)]"
+                className="group relative overflow-hidden rounded-[14px] border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:border-[#ff7900]/40 hover:shadow-md dark:border-white/12 dark:bg-dark-card dark:hover:border-[#ff7900]/30 dark:hover:shadow-[0_0_40px_rgba(255,121,0,0.08)]"
               >
                 <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#ff7900_20%,#ffc48a_50%,#ff7900_80%,transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_14px_2px_rgba(255,121,0,0.5)]" />
 
@@ -83,7 +83,7 @@ export default function FeatureGrid() {
                 <h3 className="font-display text-lg font-bold text-gray-900 dark:text-white">
                   {card.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-[#8b8988]">
+                <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
                   {card.description}
                 </p>
               </div>

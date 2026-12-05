@@ -136,7 +136,7 @@ const TooltipLabel = React.memo(
       return null;
     }
 
-    return <div className={cn("font-medium text-black", labelClassName)}>{value}</div>;
+    return <div className={cn("font-medium text-foreground", labelClassName)}>{value}</div>;
   },
 );
 TooltipLabel.displayName = "TooltipLabel";
@@ -176,7 +176,7 @@ const ChartTooltipContent = ({
   return (
     <div
       className={cn(
-        "grid min-w-32 items-start gap-1.5 rounded-lg border border-oklch(0.922 0 0) border-oklch(0.922 0 0)/50 bg-white px-2.5 py-1.5 text-xs shadow-xl dark:border-oklch(1 0 0 / 10%) dark:border-oklch(1 0 0 / 10%)/50 dark:bg-oklch(0.145 0 0)",
+        "grid min-w-32 items-start gap-1.5 rounded-lg border border-border/60 bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-xl",
         className,
       )}
     >
@@ -203,7 +203,7 @@ const ChartTooltipContent = ({
               <div
                 key={item.dataKey}
                 className={cn(
-                  "flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-oklch(0.556 0 0) dark:[&>svg]:text-oklch(0.708 0 0)",
+                  "flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground",
                   indicator === "dot" && "items-center",
                 )}
               >
@@ -253,12 +253,12 @@ const ChartTooltipContent = ({
                             payload={payload}
                           />
                         ) : null}
-                        <span className="text-oklch(0.556 0 0) dark:text-black">
+                        <span className="text-muted-foreground">
                           {itemConfig?.label || item.name}
                         </span>
                       </div>
                       {item.value !== undefined && item.value !== null && (
-                        <span className="font-mono font-medium tabular-nums text-oklch(0.145 0 0) dark:text-black">
+                        <span className="font-mono font-medium tabular-nums text-foreground">
                           {valueFormatter
                             ? valueFormatter(Number(item.value))
                             : item.value.toLocaleString()}
@@ -313,7 +313,7 @@ const ChartLegendContent = ({
             <div
               key={item.value}
               className={cn(
-                "flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-oklch(0.556 0 0) dark:[&>svg]:text-oklch(0.708 0 0)",
+                "flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground",
               )}
             >
               {itemConfig?.icon && !hideIcon ? (

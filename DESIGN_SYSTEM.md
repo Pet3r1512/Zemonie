@@ -13,10 +13,10 @@ Apple-inspired, calm, intentional. Used by AI code review to keep new changes co
 ## Colors
 
 - Brand accent: `primary` = `#ff7900` (orange). Keep as brand identity.
-- Light bg: `#f5f5f7` (`body`); dashboard surfaces use white. Dark bg: `#0f1115` (`dark-bg`).
-- Cards: white / `dark-card` (`#181c23`), elevated `dark-elevated` (`#222833`).
+- Light bg: `#f5f5f7` (`body`); dashboard surfaces use white. Dark bg: `#121212` (`dark-bg`).
+- Cards: white / `dark-card` (`#1e1e1e`, 5% white overlay), elevated `dark-elevated` (`#2e2e2e`, 12% overlay).
 - Text: gray-900/white headings; gray-500/400 muted; red-500 errors.
-- Borders: `border-black/5` (light), `border-white/10` (dark).
+- Borders: `border-black/5` (light), `border-white/12` (dark).
 
 ## Radius
 
@@ -53,32 +53,50 @@ Apple-inspired, calm, intentional. Used by AI code review to keep new changes co
 
 ## Dark mode
 
-- Always provide `dark:` variants. Backgrounds use `dark-bg`/`dark-card`.
+Follows Material's dark theme implementation: dark grey surfaces (not black), elevation expressed
+by lightening surfaces with a white overlay, and desaturated accents.
+
+- Base surface: `dark:bg-dark-bg` (`#121212`, 0dp, 0% overlay). Cards/containers:
+  `dark:bg-dark-card` (`#1e1e1e`, ~5% white overlay). Dialogs, drawers, popovers, menus, and other
+  elevated overlays: `dark:bg-dark-elevated` (`#2e2e2e`, ~12% white overlay).
+- Borders/dividers: `dark:border-white/12` (12% white). Hover state layer: `dark:hover:bg-white/8`;
+  focus/selected state layer: `dark:bg-white/12`.
+- Text: high emphasis `dark:text-white`; muted `dark:text-gray-400`; disabled `opacity-50`.
+- Form controls: `dark:bg-white/5 dark:border-white/12 dark:placeholder:text-white/50`.
+- Avoid `dark:bg-black`, raw `#08080a`, and translucent dark card surfaces. Keep the palette on the
+  three surface tokens so elevation and contrast stay consistent.
+- Primary orange is used for small accents/controls, not large surfaces. Text on orange uses
+  `text-[#1a0c00]` (not white) to meet WCAG AA contrast. Large surfaces use `dark-card`/
+  `dark-elevated`.
+- Prefer semantic tokens (`bg-card`, `bg-popover`, `text-foreground`, `text-muted-foreground`) in
+  shared primitives, especially charts and tables.
 
 ## Theme system (light + dark)
 
 Every page follows the light/dark theme: `useTheme` writes `localStorage.theme` and toggles the
 `.dark` class on `<html>` (`@custom-variant dark` in `index.css`; `:root` = `#f5f5f7`, `.dark` =
-`#0f1115`). Prefer CSS `dark:` variants and `hidden dark:block` gating over JS theme branching —
+`#121212`). Prefer CSS `dark:` variants and `hidden dark:block` gating over JS theme branching —
 each `useTheme()` call holds independent state and won't sync across components.
 
 - **Content pages** opt into theme-aware chrome via the `content` prop on `Page` (font +
-  `dark:bg-black` + shared `Starfield` gated with `hidden dark:block`). Legal/auth pages keep the
+  `dark:bg-dark-bg` + shared `Starfield` gated with `hidden dark:block`). Legal/auth pages keep the
   default light wrapper.
-- **Homepage** has no `Page` wrapper: its sections carry `dark:bg-black` themselves, and the hero
-  is transparent in light (html `#f5f7f7` shows) with `dark:bg-black`. The hero dashboard is a
+- **Homepage** has no `Page` wrapper: its sections carry `dark:bg-dark-bg` themselves, and the hero
+  is transparent in light (html `#f5f7f7` shows) with `dark:bg-dark-bg`. The hero dashboard is a
   pair of light/dark screenshots (`dark:hidden` / `hidden dark:block`), not a live mock, to keep
   homepage load light. Starfield sections are still gated with `hidden dark:block`.
-- Token mapping: headings `text-gray-900 dark:text-white`; ledes `text-gray-600 dark:text-[#b5b3b2]`;
-  secondary `text-gray-500 dark:text-[#8b8988]`; cards `bg-white border-gray-200` →
-  `dark:bg-[#08080a]/85 dark:border-white/[0.07]`; section bands `bg-gray-50 dark:bg-transparent`.
+- Token mapping: headings `text-gray-900 dark:text-white`; ledes `text-gray-600 dark:text-gray-400`;
+  secondary `text-gray-500 dark:text-gray-400`; cards `bg-white border-gray-200` →
+  `dark:bg-dark-card dark:border-white/12`; section bands `bg-gray-50 dark:bg-transparent`.
 - **Product mocks stay dark in both modes** (hero dashboard, showcase screenshot, interactive
   donut mock, dashboard cards).
-- Header/footer follow the theme: light = white/10 bar + `#111827` footer (original design),
-  dark = `#08080a` bar with `#ff7900` ring + pure-black footer.
-- **Dashboard** follows the same language: chrome/sidebar `dark:bg-black`, hero cards
-  (`rounded-[14px]`, dark `#08080a]/85` + `white/[0.07]`), `font-display` headings, gradient
-  primary buttons, orange active nav chips; semantic income/expense/chart colors are kept.
+- Header/footer follow the theme: light = white/10 bar + `#111827` footer (original design), dark =
+  `dark:bg-dark-bg/85` bar with `#ff7900` ring + `dark:bg-dark-bg` footer.
+- **Dashboard** uses the semantic dark palette: page/inset `dark:bg-dark-bg`, sidebar `bg-sidebar`,
+  hero/stat cards `dark:bg-dark-card dark:border-white/12`, modals and drawers
+  `dark:bg-dark-elevated`, `font-display` headings, gradient primary buttons, orange active nav
+  chips; semantic income/expense/chart colors are kept. Chart tooltips and tables use
+  `bg-popover`/`text-popover-foreground` and `text-muted-foreground` so text stays legible.
 
 ## Content-page & hero visual language
 
@@ -87,14 +105,14 @@ equivalent light translation):
 
 - Headings: `font-display font-bold tracking-[-0.03em]` (Space Grotesk); orange (`text-primary`)
   only for accents.
-- Cards: `rounded-[14px]`; dark = `bg-[#08080a]/85 border-white/[0.07]`, light = `bg-white
+- Cards: `rounded-[14px]`; dark = `bg-dark-card border-white/12`, light = `bg-white
 border-gray-200 shadow-sm`; optional orange top-edge line on hover/emphasis.
 - Nav/page chips: active = `border-[#ff7900]/30 bg-[#ff7900]/12 text-primary dark:text-[#ff9a3d]`.
 - Badges (light base + dark variant): `bg-green-100 text-green-700` / `bg-blue-100 text-blue-700`
   → `dark:bg-emerald-400/15 dark:text-emerald-300` etc.
 - Primary buttons: gradient `#ff9d33 → #ff7900 → #ff6200` with `text-[#1a0c00]` (both modes);
-  secondary = light `border-gray-200 bg-white text-gray-900` → `dark:border-white/10
-dark:bg-white/[0.05] dark:text-white`.
+  secondary = light `border-gray-200 bg-white text-gray-900` → `dark:border-white/12
+dark:bg-white/5 dark:text-white`.
 
 ## Conventions
 

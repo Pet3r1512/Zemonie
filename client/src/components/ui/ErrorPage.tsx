@@ -23,7 +23,7 @@ function ErrorContent({
         )}
         <div className="flex gap-3 mt-4">
           <Button
-            className="bg-primary dark:bg-primary dark:hover:bg-secondary/90 dark:text-white hover:bg-primary/95"
+            className="bg-primary text-[#1a0c00] dark:hover:bg-secondary/90 hover:bg-primary/95"
             variant="default"
             asChild
           >
@@ -31,7 +31,7 @@ function ErrorContent({
           </Button>
           {reset && (
             <Button
-              className="bg-primary dark:bg-primary dark:hover:bg-secondary/90 text-white dark:text-white hover:bg-primary/95"
+              className="bg-primary text-[#1a0c00] dark:hover:bg-secondary/90 hover:bg-primary/95"
               variant="outline"
               onClick={reset}
             >

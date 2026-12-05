@@ -68,7 +68,7 @@ function HeroCopy() {
         ))}
       </h1>
       <motion.p
-        className="mx-auto mt-5 max-w-[880px] text-[15px] leading-[1.65] text-gray-600 md:text-[16.5px] lg:mt-6 lg:leading-[1.7] dark:text-[#b5b3b2]"
+        className="mx-auto mt-5 max-w-[880px] text-[15px] leading-[1.65] text-gray-600 md:text-[16.5px] lg:mt-6 lg:leading-[1.7] dark:text-gray-300"
         variants={{
           hidden: { opacity: 0, y: 22 },
           show: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.56, ease: EASE } },
@@ -88,7 +88,7 @@ function HeroCopy() {
         <GetStarted />
         <Link
           to="/features"
-          className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-white px-[26px] py-[13px] text-[14.5px] font-semibold text-gray-900 transition-all duration-200 hover:border-[#ff7900]/40 hover:bg-gray-50 dark:border-white/10 dark:bg-white/[0.05] dark:text-white dark:hover:bg-white/[0.09] dark:hover:shadow-[0_0_24px_rgba(255,121,0,0.25)]"
+          className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-white px-[26px] py-[13px] text-[14.5px] font-semibold text-gray-900 transition-all duration-200 hover:border-[#ff7900]/40 hover:bg-gray-50 dark:border-white/12 dark:bg-white/5 dark:text-white dark:hover:bg-white/8 dark:hover:shadow-[0_0_24px_rgba(255,121,0,0.25)]"
         >
           Learn More
         </Link>
@@ -133,7 +133,7 @@ export default function Hero() {
   return (
     <section
       aria-label="Zemonie hero"
-      className="relative w-full overflow-hidden px-5 pb-16 font-ui text-gray-900 md:pb-24 dark:bg-black dark:text-[#f7f7f8]"
+      className="relative w-full overflow-hidden px-5 pb-16 font-ui text-gray-900 md:pb-24 dark:bg-dark-bg dark:text-gray-100"
       style={{ paddingTop: 130 + bannerOffset }}
     >
       <motion.div
