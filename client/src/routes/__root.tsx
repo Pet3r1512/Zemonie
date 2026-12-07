@@ -1,6 +1,8 @@
+import * as Sentry from "@sentry/react";
 import CookieConsent from "@/components/Banner/CookieConsent";
 import { Release } from "@/components/Banner/Release";
 import SEO, { SITE_URL } from "@/components/SEO";
+import { ErrorPage } from "@/components/ui/ErrorPage";
 import { warmupDb } from "@/lib/ping";
 import { createRootRoute, Outlet } from "@tanstack/react-router";
 
@@ -35,7 +37,11 @@ export const Route = createRootRoute({
     warmupDb();
   },
   component: () => (
-    <>
+    <Sentry.ErrorBoundary
+      fallback={({ error, resetError }) => (
+        <ErrorPage error={error instanceof Error ? error : null} reset={resetError} />
+      )}
+    >
       <SEO
         title="Finance Assistant for Gen Z"
         canonicalPath="/"
@@ -44,6 +50,6 @@ export const Route = createRootRoute({
       <Release />
       <CookieConsent />
       <Outlet />
-    </>
+    </Sentry.ErrorBoundary>
   ),
 });

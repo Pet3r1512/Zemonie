@@ -11,6 +11,7 @@ import LoadingScreen from "./components/Layout/LoadingScreen";
 import { ErrorPage, NotFoundPage } from "./components/ui/ErrorPage";
 import { routeTree } from "./routeTree.gen";
 
+import { initSentry } from "./lib/sentry";
 import { queryClient } from "./lib/trpc";
 
 const router = createRouter({
@@ -19,6 +20,8 @@ const router = createRouter({
   defaultNotFoundComponent: NotFoundPage,
   defaultErrorComponent: ErrorPage,
 });
+
+initSentry(router);
 
 declare module "@tanstack/react-router" {
   interface Register {

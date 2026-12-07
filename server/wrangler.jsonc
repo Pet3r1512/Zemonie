@@ -21,6 +21,8 @@
     "EMAIL_SEND_INTERVAL_SECONDS": "60",
     "EMAIL_RECIPIENT_DAILY_LIMIT": "5",
     "EMAIL_DAILY_LIMIT": "250",
+    "SENTRY_ENVIRONMENT": "production",
+    "SENTRY_TRACES_SAMPLE_RATE": "0.1",
   },
 
   "kv_namespaces": [
