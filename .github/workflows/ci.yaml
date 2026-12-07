@@ -156,6 +156,8 @@ jobs:
         env:
           VITE_SERVER_URL: https://api.zemonie.site
           VITE_TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY || '0x4AAAAAAF-F5zDNfACWQAq_' }}
+          VITE_SENTRY_DSN: ${{ secrets.SENTRY_DSN_CLIENT }}
+          VITE_SENTRY_ENVIRONMENT: ci
 
       - name: Enforce client bundle-size budget
         run: pnpm size:client
@@ -188,17 +190,26 @@ jobs:
       - name: Deploy server to staging
         run: |
           : "${TURNSTILE_SECRET:?Missing repository secret TURNSTILE_SECRECT}"
+          : "${SENTRY_DSN:?Missing repository secret SENTRY_DSN_SERVER}"
+          : "${SENTRY_AUTH_TOKEN:?Missing repository secret SENTRY_AUTH_TOKEN}"
           export CLOUDFLARE_API_TOKEN
           printf 'DATABASE_URL=%s\n' "$DATABASE_URL" > .secrets.env
           printf 'BETTER_AUTH_SECRET=%s\n' "$BETTER_AUTH_SECRET" >> .secrets.env
           printf 'TURNSTILE_SECRET=%s\n' "$TURNSTILE_SECRET" >> .secrets.env
-          pnpm wrangler deploy --minify --config wrangler.staging.jsonc --secrets-file .secrets.env
+          printf 'SENTRY_DSN=%s\n' "$SENTRY_DSN" >> .secrets.env
+          SENTRY_RELEASE=$(pnpm exec sentry release propose-version)
+          pnpm wrangler deploy --minify --config wrangler.staging.jsonc --secrets-file .secrets.env --outdir dist --upload-source-maps --var SENTRY_RELEASE:$SENTRY_RELEASE
+          pnpm exec sentry sourcemap upload --release="$SENTRY_RELEASE" --strip-prefix 'dist/..' dist
         working-directory: server
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL_STAGING }}
           BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
           # The repository secret keeps this legacy spelling; map it to the runtime variable.
           TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRECT }}
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN_SERVER }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: zemonie
+          SENTRY_PROJECT: zemonie/zemonie-server
 
       # Deploy client
       - name: Build client
@@ -209,6 +220,9 @@ jobs:
         env:
           VITE_SERVER_URL: https://staging.api.zemonie.site
           VITE_TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
+          VITE_SENTRY_DSN: ${{ secrets.SENTRY_DSN_CLIENT }}
+          VITE_SENTRY_ENVIRONMENT: staging
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
       - name: Deploy client to staging
         run: pnpm wrangler deploy --minify --config wrangler.staging.toml
