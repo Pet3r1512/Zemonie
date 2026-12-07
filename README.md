@@ -258,6 +258,9 @@ Loaded via `env_file`. Compose overrides some values for local container usage.
 | `BREVO_API`                         | Brevo API key       | Required for transactional emails.                                                                                                                                                    |
 | `TRUSTED_ORIGINS`                   | Allowed origins     | In dev the server is permissive, but keep it set.                                                                                                                                     |
 | `TURNSTILE_SECRET`                  | Turnstile secret    | Cloudflare Turnstile secret for the captcha on sign-up, sign-in and forgot-password. Required in production; in development the server falls back to Cloudflare's public test secret. |
+| `SENTRY_DSN`                        | Sentry server DSN   | Optional locally. Enables server error, tracing, log, and cron monitoring.                                                                                                            |
+| `SENTRY_ENVIRONMENT`                | Sentry environment  | Optional locally. Defaults to `NODE_ENV` or `production`.                                                                                                                             |
+| `SENTRY_RELEASE`                    | Sentry release      | Injected at deploy time so server errors match uploaded source maps.                                                                                                                  |
 
 #### Login lockout (KV)
 
@@ -267,6 +270,8 @@ Sign-in is locked per email after repeated wrong passwords: 3 failures lock for 
 
 `VITE_SERVER_URL` is baked in at build time via the `VITE_SERVER_URL` build arg. Default is `http://localhost:9999` in Compose. Changing it requires rebuilding the image.
 `VITE_TURNSTILE_SITE_KEY` (Turnstile site key, public) is also baked in at build time. Set it in the client build environment wherever the client is built. Without it the auth forms show "Verification is unavailable". Compose defaults to Cloudflare's public Turnstile **test** site key (`1x00000000000000000000AA`) and the matching test secret, so local sign-in works without Cloudflare credentials. To test with real keys, override `VITE_TURNSTILE_SITE_KEY` in your shell (or root `.env`) and set `TURNSTILE_SECRET` in `server/.env`, then recreate both containers.
+
+`VITE_SENTRY_DSN` enables client error, tracing, and Session Replay monitoring when set at build time. `VITE_SENTRY_ENVIRONMENT` labels events by deployment. Source map uploads use `SENTRY_AUTH_TOKEN` at build time and are skipped when the token is absent.
 
 ### Manual Build & Run (Without Compose)
 
