@@ -3,4 +3,5 @@ packages:
   - server
 
 minimumReleaseAge: 10080
+minimumReleaseAgeStrict: false
 trustPolicy: no-downgrade
