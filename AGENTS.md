@@ -214,3 +214,19 @@ Follow the established patterns on each side of the stack.
   ```
 - Prefer user-friendly, specific messages over raw error strings where a known error code
   maps to a clear explanation.
+
+---
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues on `Pet3r1512/Zemonie`, managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, shared by `client/`, `server/`, and `analytics/`. See `docs/agents/domain.md`.
