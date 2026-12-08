@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { isSensitiveAuthUrl, scrubSensitiveUrl } from "./sentry";
+import { describe, expect, it, vi } from "vitest";
+import { isSensitiveAuthUrl, resumeReplay, scrubSensitiveUrl } from "./sentry";
 
 describe("isSensitiveAuthUrl", () => {
   it("detects reset tokens on auth pages", () => {
@@ -39,5 +39,34 @@ describe("scrubSensitiveUrl", () => {
     expect(scrubSensitiveUrl("/auth/forget-password?token=secret&error=expired#form")).toBe(
       `${window.location.origin}/auth/forget-password?error=expired#form`,
     );
+  });
+});
+
+const createReplay = () => ({ start: vi.fn(), startBuffering: vi.fn() });
+
+describe("resumeReplay", () => {
+  it("resumes full recording for a replay that was recording the session", () => {
+    const replay = createReplay();
+    resumeReplay(replay, "session", 0.1, () => 0.99);
+    expect(replay.start).toHaveBeenCalledOnce();
+    expect(replay.startBuffering).not.toHaveBeenCalled();
+  });
+
+  it("resumes error-only buffering for a replay that was buffering", () => {
+    const replay = createReplay();
+    resumeReplay(replay, "buffer", 0.1, () => 0);
+    expect(replay.startBuffering).toHaveBeenCalledOnce();
+    expect(replay.start).not.toHaveBeenCalled();
+  });
+
+  it("samples a replay suppressed from the first page load at the session rate", () => {
+    const sampledIn = createReplay();
+    resumeReplay(sampledIn, undefined, 0.1, () => 0.05);
+    expect(sampledIn.start).toHaveBeenCalledOnce();
+
+    const sampledOut = createReplay();
+    resumeReplay(sampledOut, undefined, 0.1, () => 0.5);
+    expect(sampledOut.startBuffering).toHaveBeenCalledOnce();
+    expect(sampledOut.start).not.toHaveBeenCalled();
   });
 });
