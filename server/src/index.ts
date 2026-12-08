@@ -117,6 +117,12 @@ app.use(
     endpoint: "/api/trpc",
     router: appRouter,
     createContext,
+    // tRPC turns procedure errors into responses, so they never reach app.onError.
+    onError: ({ error }) => {
+      if (error.code === "INTERNAL_SERVER_ERROR") {
+        Sentry.captureException(error.cause ?? error);
+      }
+    },
   }),
 );
 
