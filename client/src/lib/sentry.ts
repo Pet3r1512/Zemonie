@@ -92,6 +92,29 @@ function scrubSensitiveEvent<T extends Sentry.Event>(event: T): T {
   return event;
 }
 
+type Replay = NonNullable<ReturnType<typeof Sentry.getReplay>>;
+type ReplayRecordingMode = NonNullable<ReturnType<Replay["getRecordingMode"]>>;
+
+/**
+ * Restarts a replay stopped for a sensitive page in the mode it was in before.
+ * A replay suppressed from the first page load has no prior mode, so it is sampled
+ * like a fresh session: full recording at the session rate, otherwise error-only buffering.
+ */
+export function resumeReplay(
+  replay: Pick<Replay, "start" | "startBuffering">,
+  previousMode: ReplayRecordingMode | undefined,
+  sessionSampleRate: number,
+  random: () => number = Math.random,
+): void {
+  const mode = previousMode ?? (random() < sessionSampleRate ? "session" : "buffer");
+
+  if (mode === "session") {
+    replay.start();
+  } else {
+    replay.startBuffering();
+  }
+}
+
 export function initSentry(router: AnyRouter): void {
   const dsn = import.meta.env.VITE_SENTRY_DSN;
   if (!dsn) return;
@@ -126,11 +149,7 @@ export function initSentry(router: AnyRouter): void {
     ],
   });
 
-  Sentry.metrics.count("button_click", 1);
-  Sentry.metrics.gauge("page_load_time", 150);
-  Sentry.metrics.distribution("response_time", 200);
-
-  let replayWasActiveBeforeSensitive = false;
+  let modeBeforeSensitive: ReplayRecordingMode | undefined;
   let replaySuppressedFromInitialLoad = initialUrlIsSensitive;
   let pendingReplayStart = false;
   let replayTransition = Promise.resolve();
@@ -141,7 +160,7 @@ export function initSentry(router: AnyRouter): void {
         const replay = Sentry.getReplay();
         if (!replay?.getReplayId()) return;
 
-        replayWasActiveBeforeSensitive = true;
+        modeBeforeSensitive = replay.getRecordingMode();
         await replay.stop({ flush: false });
       })
       .catch(() => undefined);
@@ -156,8 +175,8 @@ export function initSentry(router: AnyRouter): void {
         const replay = Sentry.getReplay();
         if (!replay) return;
 
-        replay.start();
-        replayWasActiveBeforeSensitive = false;
+        resumeReplay(replay, modeBeforeSensitive, sessionReplaySampleRate);
+        modeBeforeSensitive = undefined;
         replaySuppressedFromInitialLoad = false;
       })
       .catch(() => undefined);
@@ -169,7 +188,7 @@ export function initSentry(router: AnyRouter): void {
       return;
     }
 
-    if (replayWasActiveBeforeSensitive || replaySuppressedFromInitialLoad) {
+    if (modeBeforeSensitive || replaySuppressedFromInitialLoad) {
       pendingReplayStart = true;
     }
   });
