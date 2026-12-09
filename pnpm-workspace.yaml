@@ -4,3 +4,10 @@ packages:
 
 minimumReleaseAge: 10080
 trustPolicy: no-downgrade
+# Exact versions only. Each is a maintenance release on an older major line, published by the
+# same maintainer as the versions before it (which also had no provenance). pnpm flags them
+# because newer major lines gained provenance. This broke Dependabot's lockfile verification.
+trustPolicyExclude:
+  - semver@6.3.1
+  - tailwind-merge@2.6.1
+  - undici-types@6.21.0
