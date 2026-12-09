@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/react";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
@@ -11,6 +12,7 @@ import LoadingScreen from "./components/Layout/LoadingScreen";
 import { ErrorPage, NotFoundPage } from "./components/ui/ErrorPage";
 import { routeTree } from "./routeTree.gen";
 
+import { initSentry } from "./lib/sentry";
 import { queryClient } from "./lib/trpc";
 
 const router = createRouter({
@@ -18,7 +20,11 @@ const router = createRouter({
   defaultPendingComponent: LoadingScreen,
   defaultNotFoundComponent: NotFoundPage,
   defaultErrorComponent: ErrorPage,
+  // Route error boundaries catch page errors before Sentry.ErrorBoundary in __root sees them.
+  defaultOnCatch: (error) => Sentry.captureException(error),
 });
+
+initSentry(router);
 
 declare module "@tanstack/react-router" {
   interface Register {

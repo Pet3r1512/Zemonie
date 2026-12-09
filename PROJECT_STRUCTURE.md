@@ -140,6 +140,7 @@ src/
 | `groupTransactions.ts`       | Group transactions by local date                |
 | `navigations.ts`             | Navigation menu definitions                     |
 | `ping.ts`                    | Keep-alive ping to prevent cold starts          |
+| `sentry.ts`                  | Sentry client init (errors, tracing, replay)    |
 | `trpc.ts`                    | tRPC Client context provider                    |
 | `utils.ts`                   | `cn()` utility (Tailwind class merging)         |
 | `types/`                     | Shared TypeScript types (sign-in/sign-up forms) |
@@ -216,7 +217,7 @@ src/
 
 ```
 src/
-├── index.ts          # Hono app entry (CORS, session, tRPC mount, auth mount, cron)
+├── index.ts          # Hono app entry (CORS, session, tRPC mount, auth mount, cron, Sentry)
 ├── docker.ts         # Node adapter for container runs (fetch + graceful shutdown)
 ├── env.ts            # Zod-validated environment variables
 ├── server/           # tRPC routers

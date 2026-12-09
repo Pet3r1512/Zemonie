@@ -1,4 +1,5 @@
 // oxlint-disable oxc/no-async-endpoint-handlers
+import * as Sentry from "@sentry/cloudflare";
 import { Hono, type MiddlewareHandler } from "hono";
 import { cors } from "hono/cors";
 import { trpcServer } from "@hono/trpc-server";
@@ -18,6 +19,43 @@ type AppEnv = {
     session: typeof auth.$Infer.Session.session | null;
   };
 };
+
+function parseTracesSampleRate(value: string | undefined): number {
+  if (!value) return 0.1;
+
+  const rate = Number(value);
+  if (!Number.isFinite(rate)) return 0.1;
+
+  return Math.min(Math.max(rate, 0), 1);
+}
+
+function getSentryOptions(env: Record<string, string | undefined>) {
+  if (!env.SENTRY_DSN) return undefined;
+
+  return {
+    dsn: env.SENTRY_DSN,
+    environment: env.SENTRY_ENVIRONMENT ?? env.NODE_ENV ?? "production",
+    release: env.SENTRY_RELEASE,
+    tracesSampleRate: parseTracesSampleRate(env.SENTRY_TRACES_SAMPLE_RATE),
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpBodies: [],
+      urlQueryParams: false,
+      databaseQueryData: false,
+      stackFrameVariables: false,
+    },
+    integrations: [
+      Sentry.cronTriggersIntegration({
+        monitorSlug: (cron) => {
+          if (cron === "0 0 * * *") return "daily-recurring-processing";
+          if (cron === "*/15 * * * *") return "database-warmup";
+          return undefined;
+        },
+      }),
+    ],
+  } satisfies Sentry.CloudflareOptions;
+}
 
 const app = new Hono<AppEnv>();
 
@@ -79,6 +117,12 @@ app.use(
     endpoint: "/api/trpc",
     router: appRouter,
     createContext,
+    // tRPC turns procedure errors into responses, so they never reach app.onError.
+    onError: ({ error }) => {
+      if (error.code === "INTERNAL_SERVER_ERROR") {
+        Sentry.captureException(error.cause ?? error);
+      }
+    },
   }),
 );
 
@@ -144,6 +188,11 @@ app.notFound((c) => {
 });
 
 app.onError((err, c) => {
+  Sentry.captureException(err);
+  Sentry.logger.error("Unhandled server error", {
+    method: c.req.method,
+    path: c.req.path,
+  });
   console.error(`Unhandled error on ${c.req.method} ${c.req.path}:`, err);
   return c.json(
     { error: "Internal Server Error", message: err.message || "Something went wrong" },
@@ -160,7 +209,7 @@ app.get("/api/ping", async (c) => {
   }
 });
 
-export default {
+const worker = {
   async fetch(request: Request, env: Record<string, string | undefined>, ctx: ExecutionContext) {
     if (env.DEV_DATABASE_URL) {
       setPrismaConnectionString(env.DEV_DATABASE_URL);
@@ -190,3 +239,5 @@ export default {
     }
   },
 };
+
+export default Sentry.withSentry(getSentryOptions, worker);
