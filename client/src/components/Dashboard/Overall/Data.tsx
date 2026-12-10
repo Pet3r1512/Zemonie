@@ -6,10 +6,20 @@ import NumberFlow from "@number-flow/react";
 import { CircleAlert, TrendingDown, TrendingUp } from "lucide-react";
 import { OverallDataType } from ".";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
+import Last7DaysSpendings from "../Charts/Last7DaysSpendings";
+import { useQuery } from "@tanstack/react-query";
+import getLast7DaysExpenses from "@/api/users/analytics/expenses/getLast7DayExpenses";
 
 const GROWTH_RATE_ICON_SIZE = 16;
 
 export default function Data({ data }: { data: OverallDataType }) {
+  const spendingByLast7Days = useQuery({
+    queryKey: ["last7DaysExpenses"],
+    queryFn: () => getLast7DaysExpenses(),
+    refetchOnWindowFocus: false,
+    staleTime: 3 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+  });
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
   const isRateCard = data.name === "Income Growth" || data.name === "Save Rate";
   const isNetSavings = data.name === "Net Savings";
@@ -88,6 +98,10 @@ export default function Data({ data }: { data: OverallDataType }) {
           <p>{data.subtitle}</p>
         )}
       </div>
+
+      {data.name === "Total Balance" && !isMobile && (
+        <Last7DaysSpendings className="lg:mt-2" chartData={spendingByLast7Days.data ?? []} />
+      )}
     </Card>
   );
 }
