@@ -106,9 +106,15 @@ export default function Overall() {
   ];
 
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl">
+    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 lg:grid-rows-3 gap-4 max-w-7xl">
       {data.map((item) => (
-        <Data key={item.name} data={item} />
+        <Data
+          className={
+            item.name === "Total Balance" ? "lg:row-span-3 lg:col-span-3" : "lg:col-span-2"
+          }
+          key={item.name}
+          data={item}
+        />
       ))}
     </section>
   );
