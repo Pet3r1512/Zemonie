@@ -50,7 +50,7 @@ export default function Last7DaysSpendings({
           <CardTitle className="text-xs mx-auto">Last 7 Days Spendings</CardTitle>
         </CardHeader>
       )}
-      <CardContent>
+      <CardContent className="px-0 lg:px-6">
         <ChartContainer className="w-full!" config={chartConfig}>
           <BarChart
             className="w-full"
