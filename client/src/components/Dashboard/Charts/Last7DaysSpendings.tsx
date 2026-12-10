@@ -2,7 +2,7 @@
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   type ChartConfig,
   ChartContainer,
@@ -12,6 +12,8 @@ import {
 import { formatChartDate, formatChartTooltip } from "@/helpers/userTimezone";
 import { formatCurrency } from "@/helpers/formatCurrency";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
+import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/useMobile";
 
 export const description = "A bar chart";
 
@@ -33,16 +35,21 @@ function formatDate(dateStr: string) {
 
 export default function Last7DaysSpendings({
   chartData,
+  className,
 }: {
   chartData: Last7DaysExpensesChartType;
+  className?: string;
 }) {
+  const isMobile = useIsMobile();
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
 
   return (
-    <Card className="shadow-sm hover:shadow-md transition-shadow duration-200">
-      <CardHeader>
-        <CardTitle>Last 7 Days Spendings</CardTitle>
-      </CardHeader>
+    <Card className={cn("shadow-sm hover:shadow-md transition-shadow duration-200", className)}>
+      {isMobile && (
+        <CardHeader>
+          <CardTitle className="text-xs mx-auto">Last 7 Days Spendings</CardTitle>
+        </CardHeader>
+      )}
       <CardContent>
         <ChartContainer className="w-full!" config={chartConfig}>
           <BarChart
@@ -74,6 +81,11 @@ export default function Last7DaysSpendings({
           </BarChart>
         </ChartContainer>
       </CardContent>
+      {!isMobile && (
+        <CardFooter>
+          <CardTitle className="text-xs mx-auto">Last 7 Days Spendings</CardTitle>
+        </CardFooter>
+      )}
     </Card>
   );
 }
