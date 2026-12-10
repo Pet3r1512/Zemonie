@@ -1,15 +1,16 @@
 import getGlobalCategories from "@/api/categories/getGlobalCategories";
 import checkUserSetup from "@/api/users/checkUserSetup";
 import { Toaster } from "@/components/ui/sonner";
-import { useCurrentUrl } from "@/hooks/useCurrentUrl";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
 import { authClient } from "@/lib/auth-client";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { ReactNode, useEffect } from "react";
 import LoadingScreen from "../Layout/LoadingScreen";
 import { AppSidebar } from "../ui/app-sidebar";
 import { SidebarProvider, SidebarTrigger } from "../ui/sidebar";
 import AccountSetupForm from "./Setup/AccountSetupForm";
+import AvatarSprites from "./Setup/AvatarSprites";
 import { toast } from "sonner";
 
 const SETUP_CACHE_KEY = "isSetupDone";
@@ -35,9 +36,10 @@ export default function DashboardLayout({
   section?: string;
   sectionDesc?: string;
 }) {
-  const currentUrl = useCurrentUrl().currUrl;
   const sessionQuery = authClient.useSession();
   const userPreferences = useUserPreferences();
+  const avatar = userPreferences.data?.preferences?.avatar ?? "fox";
+  const userName = sessionQuery.data?.user.name ?? "there";
 
   const getGlobalCategoriesQuery = useQuery({
     queryKey: ["globalCategories"],
@@ -82,18 +84,29 @@ export default function DashboardLayout({
 
   const dashboard = (
     <SidebarProvider className="bg-white dark:bg-dark-bg">
+      <AvatarSprites />
       <AppSidebar />
       <main className="w-full max-w-7xl mx-auto flex flex-col flex-1 p-3.5 md:p-8 h-dvh overflow-hidden relative bg-white dark:bg-dark-bg">
         <div className="space-y-3 shrink-0 bg-white dark:bg-dark-bg mb-6">
-          <SidebarTrigger />
+          <div className="flex items-center justify-between gap-3">
+            <SidebarTrigger />
+            <Link
+              to="/dashboard/profile"
+              className="flex min-w-0 translate-y-1 items-center gap-2 rounded-full border border-gray-200 bg-white py-1 pr-1 pl-3 text-left shadow-xs transition-colors hover:bg-gray-50 focus-visible:ring-primary/30 focus-visible:ring-[3px] focus-visible:outline-none md:gap-2.5 md:py-1.5 md:pr-1.5 md:pl-3.5 dark:border-white/12 dark:bg-white/5 dark:hover:bg-white/8 dark:focus-visible:ring-[#ff7900]/30"
+            >
+              <span className="truncate text-xs font-semibold text-gray-900 md:text-sm dark:text-white">
+                {userName}!
+              </span>
+              <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-primary to-secondary md:size-9">
+                <svg className="size-8 md:size-9" viewBox="0 0 100 100" aria-hidden="true">
+                  <use href={`#avatar-${avatar}`} />
+                </svg>
+              </span>
+            </Link>
+          </div>
           <p className="font-display font-bold tracking-[-0.03em] text-2xl md:text-3xl lg:text-4xl text-gray-900 dark:text-white">
             {section}
           </p>
-          {currentUrl === "/dashboard" && (
-            <p className="text-base font-medium text-gray-600 dark:text-gray-400">
-              Welcome back, {sessionQuery.data?.user.name}
-            </p>
-          )}
           <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base">{sectionDesc}</p>
         </div>
         <div className="flex-1 min-h-0 flex flex-col gap-y-6 overflow-y-auto overscroll-contain no-scrollbar">
