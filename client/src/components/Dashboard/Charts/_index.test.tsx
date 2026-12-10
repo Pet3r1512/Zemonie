@@ -3,11 +3,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import getIncomeBreakdown from "@/api/dashboard/charts/IncomeBreakdown";
 import useFetchCurrentMonthExpenses from "@/hooks/data/useFetchCurrentMonthExpense";
 import useFetchCurrentMonthIncome from "@/hooks/data/useFetchCurrentMonthIncome";
+import { useIsMobile } from "@/hooks/useMobile";
 import Charts from "./_index";
 
 vi.mock("@/hooks/data/useFetchCurrentMonthIncome", () => ({ default: vi.fn() }));
 vi.mock("@/hooks/data/useFetchCurrentMonthExpense", () => ({ default: vi.fn() }));
 vi.mock("@/api/dashboard/charts/IncomeBreakdown", () => ({ default: vi.fn() }));
+vi.mock("@/hooks/useMobile", () => ({ useIsMobile: vi.fn(() => true) }));
 
 const { queryState, received } = vi.hoisted(() => ({
   queryState: {
@@ -72,6 +74,7 @@ vi.mock("./Last7DaysSpendings", () => ({
 
 const mockUseFetchCurrentMonthIncome = vi.mocked(useFetchCurrentMonthIncome);
 const mockUseFetchCurrentMonthExpenses = vi.mocked(useFetchCurrentMonthExpenses);
+const mockUseIsMobile = vi.mocked(useIsMobile);
 
 const now = new Date();
 const expectedMonthLabel = `${now.toLocaleString("default", { month: "short" })} ${now.getFullYear()}`;
@@ -96,6 +99,7 @@ beforeEach(() => {
     isLoading: false,
     isError: false,
   });
+  mockUseIsMobile.mockReturnValue(true);
 });
 
 describe("Charts", () => {
@@ -106,6 +110,13 @@ describe("Charts", () => {
     expect(screen.getByTestId("spending-by-category")).toBeInTheDocument();
     expect(screen.getByTestId("income-breakdown")).toBeInTheDocument();
     expect(screen.getByTestId("last-7-days")).toBeInTheDocument();
+  });
+
+  it("hides the last-7-days chart on desktop", () => {
+    mockUseIsMobile.mockReturnValue(false);
+    render(<Charts />);
+
+    expect(screen.queryByTestId("last-7-days")).not.toBeInTheDocument();
   });
 
   it("passes the current month income and expenses to the bar chart", () => {
