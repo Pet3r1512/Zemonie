@@ -106,7 +106,7 @@ export default function Overall() {
   ];
 
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 lg:grid-rows-3 gap-4 max-w-7xl">
+    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-3 gap-4 max-w-7xl">
       {data.map((item) => (
         <Data
           className={
