@@ -53,8 +53,8 @@ export default function Overall() {
       name: "Total Balance",
       subtitle: "Current Balance",
       icon: (
-        <div className="flex items-center justify-center rounded-full p-2.5 bg-blue-100 dark:bg-blue-900/30">
-          <Wallet className="text-blue-500" />
+        <div className="flex items-center justify-center rounded-full p-2 bg-orange-100 dark:bg-orange-900/30">
+          <Wallet className="text-orange-500" />
         </div>
       ),
       isLoading: balanceQuery.isLoading,
@@ -66,8 +66,8 @@ export default function Overall() {
       name: "Net Savings",
       subtitle: "Current Month",
       icon: (
-        <div className="flex items-center justify-center rounded-full p-2.5 bg-yellow-100 dark:bg-yellow-900/30">
-          <TrendingUp className="text-yellow-500" />
+        <div className="flex items-center justify-center rounded-full p-2 bg-violet-100 dark:bg-violet-900/30">
+          <TrendingUp className="text-violet-500" />
         </div>
       ),
       isLoading: totalIncome.isLoading || totalExpense.isLoading,
@@ -81,7 +81,7 @@ export default function Overall() {
       name: "Latest Income",
       subtitle: latestTransactionsQuery.data?.latestIncome?.description ?? "",
       icon: (
-        <div className="flex items-center justify-center rounded-full p-2.5 bg-green-100 dark:bg-green-900/30">
+        <div className="flex items-center justify-center rounded-full p-2 bg-green-100 dark:bg-green-900/30">
           <MoveDown className="text-green-500" />
         </div>
       ),
@@ -94,7 +94,7 @@ export default function Overall() {
       name: "Latest Expense",
       subtitle: latestTransactionsQuery.data?.latestExpense?.description ?? "",
       icon: (
-        <div className="flex items-center justify-center rounded-full p-2.5 bg-red-100 dark:bg-red-900/30">
+        <div className="flex items-center justify-center rounded-full p-2 bg-red-100 dark:bg-red-900/30">
           <MoveUp className="text-red-500" />
         </div>
       ),
