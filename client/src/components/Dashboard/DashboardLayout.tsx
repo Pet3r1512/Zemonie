@@ -92,7 +92,7 @@ export default function DashboardLayout({
             <SidebarTrigger />
             <Link
               to="/dashboard/profile"
-              className="flex min-w-0 translate-y-1 items-center gap-2 rounded-full border border-gray-200 bg-white py-1 pr-1 pl-3 text-left shadow-xs transition-colors hover:bg-gray-50 focus-visible:ring-primary/30 focus-visible:ring-[3px] focus-visible:outline-none md:gap-2.5 md:py-1.5 md:pr-1.5 md:pl-3.5 dark:border-white/12 dark:bg-white/5 dark:hover:bg-white/8 dark:focus-visible:ring-[#ff7900]/30"
+              className="flex min-w-0 translate-y-1 items-center gap-2 rounded-full border border-gray-200 bg-white py-1 pr-1 pl-3 text-left shadow-xs transition-colors hover:bg-gray-50 focus-visible:ring-[#C2410C] focus-visible:ring-[3px] focus-visible:outline-none md:gap-2.5 md:py-1.5 md:pr-1.5 md:pl-3.5 dark:border-white/12 dark:bg-white/5 dark:hover:bg-white/8 dark:focus-visible:ring-[#ff7900]"
             >
               <span className="truncate text-xs font-semibold text-gray-900 md:text-sm dark:text-white">
                 {userName}!
