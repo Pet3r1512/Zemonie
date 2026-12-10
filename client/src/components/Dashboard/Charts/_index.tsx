@@ -6,8 +6,10 @@ import useFetchCurrentMonthIncome from "@/hooks/data/useFetchCurrentMonthIncome"
 import { useQuery } from "@tanstack/react-query";
 import { CurrentMonthIncomeExpenseChart } from "./CurrentMonthIncomeExpenseChart";
 import { IncomeBreakdown } from "./IncomeBreakdown";
-import Last7DaysSpendings from "./Last7DaysSpendings";
+// import Last7DaysSpendings from "./Last7DaysSpendings";
 import { SpendingByCategory } from "./SpendingByCategory";
+import Last7DaysSpendings from "./Last7DaysSpendings";
+import { useIsMobile } from "@/hooks/useMobile";
 
 const now = new Date();
 const currentMonth = now.getMonth() + 1;
@@ -15,6 +17,7 @@ const currentMonthShorten = now.toLocaleString("default", { month: "short" });
 const currentYear = now.getFullYear();
 
 export default function Charts() {
+  const isMobile = useIsMobile();
   const totalIncomeQuery = useFetchCurrentMonthIncome({
     month: currentMonth,
     year: currentYear,
@@ -62,7 +65,7 @@ export default function Charts() {
           },
         ]}
       />
-      <Last7DaysSpendings chartData={spendingByLast7Days.data ?? []} />
+      {isMobile && <Last7DaysSpendings chartData={spendingByLast7Days.data ?? []} />}
     </section>
   );
 }
