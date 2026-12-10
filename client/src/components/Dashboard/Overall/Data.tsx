@@ -37,9 +37,9 @@ export default function Data({ data, className }: { data: OverallDataType; class
       )}
     >
       <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#ff7900_18%,#ffc48a_50%,#ff7900_82%,transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_14px_2px_rgba(255,121,0,0.5)]" />
-      <div className="flex items-center justify-between">
-        <p className="lg:text-xl font-display font-bold truncate">{data.name}</p>
+      <div className="flex items-center gap-x-2.5">
         {data.icon}
+        <p className="lg:text-xl font-display font-bold truncate">{data.name}</p>
       </div>
 
       {data.isError ? (
