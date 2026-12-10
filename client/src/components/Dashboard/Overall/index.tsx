@@ -110,7 +110,7 @@ export default function Overall() {
       {data.map((item) => (
         <Data
           className={
-            item.name === "Total Balance" ? "lg:row-span-3 lg:col-span-3" : "lg:col-span-2"
+            item.name === "Total Balance" ? "lg:row-span-3 lg:col-span-3" : "lg:col-span-1"
           }
           key={item.name}
           data={item}
