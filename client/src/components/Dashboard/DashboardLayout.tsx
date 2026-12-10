@@ -83,7 +83,7 @@ export default function DashboardLayout({
   const dashboard = (
     <SidebarProvider className="bg-white dark:bg-dark-bg">
       <AppSidebar />
-      <main className="w-full max-w-7xl mx-auto flex flex-col flex-1 p-2.5 md:p-8 h-dvh overflow-hidden relative bg-white dark:bg-dark-bg">
+      <main className="w-full max-w-7xl mx-auto flex flex-col flex-1 p-3.5 md:p-8 h-dvh overflow-hidden relative bg-white dark:bg-dark-bg">
         <div className="space-y-3 shrink-0 bg-white dark:bg-dark-bg mb-6">
           <SidebarTrigger />
           <p className="font-display font-bold tracking-[-0.03em] text-2xl md:text-3xl lg:text-4xl text-gray-900 dark:text-white">
