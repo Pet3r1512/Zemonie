@@ -1,4 +1,3 @@
-import AvatarSprites from "@/components/Dashboard/Setup/AvatarSprites";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
 import useVerificationCooldown from "@/hooks/users/useVerificationCooldown";
 import { authClient } from "@/lib/auth-client";
@@ -46,7 +45,6 @@ export default function ProfilePage() {
             <use href={`#avatar-${data?.preferences.avatar ?? "fox"}`} />
           </svg>
         </div>
-        <AvatarSprites />
         <p className="font-display font-bold text-lg text-gray-900 dark:text-white capitalize">
           {data?.preferences.avatar ?? "fox"}
         </p>
