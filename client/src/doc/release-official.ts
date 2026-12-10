@@ -1,5 +1,24 @@
 const release_official = [
   {
+    version: "v1.2.4",
+    date: "Dec 10, 2026",
+    tag: "official",
+    changes: [
+      {
+        type: "update",
+        text: "Improved contrast across dashboard components for better readability.",
+      },
+      {
+        type: "update",
+        text: "Redesigned the dashboard layout to make overall financial statistics and profile access easier to find.",
+      },
+      {
+        type: "update",
+        text: "Continued improving Zemonie's overall quality, reliability, and stability through ongoing maintenance and behind-the-scenes improvements.",
+      },
+    ],
+  },
+  {
     version: "v1.2.3",
     date: "Dec 02, 2026",
     tag: "official",
