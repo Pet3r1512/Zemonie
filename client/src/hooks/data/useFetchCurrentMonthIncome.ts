@@ -9,7 +9,7 @@ export default function useFetchCurrentMonthIncome({
   year?: number;
 }) {
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["totalIncome"],
+    queryKey: ["totalIncome", month, year],
     queryFn: () =>
       getTotalIncomeByMonth({
         month: month,

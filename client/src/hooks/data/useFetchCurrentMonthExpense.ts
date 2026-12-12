@@ -9,7 +9,7 @@ export default function useFetchCurrentMonthExpenses({
   year?: number;
 }) {
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["totalExpenses"],
+    queryKey: ["totalExpenses", month, year],
     queryFn: () =>
       getTotalExpensesByMonth({
         month: month,
