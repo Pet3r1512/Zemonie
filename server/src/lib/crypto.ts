@@ -8,7 +8,7 @@ async function getKey(): Promise<CryptoKey> {
   return crypto.subtle.importKey("raw", raw, ALG, false, ["encrypt", "decrypt"]);
 }
 
-export async function encryptAmount(value: string): Promise<string> {
+export async function encryptValue(value: string): Promise<string> {
   const key = await getKey();
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const encoded = new TextEncoder().encode(value);
@@ -28,17 +28,17 @@ export async function decryptValue(stored: string): Promise<string> {
 }
 
 export async function readAmount(stored: string): Promise<number> {
-  return Number(await decryptAmount(stored));
-}
-
-export async function readDescription(stored: string): Promise<string> {
-  return await decryptDescription(stored);
+  return Number(await decryptValue(stored));
 }
 
 export async function writeAmount(value: number): Promise<string> {
-  return encryptAmount(String(value));
+  return encryptValue(String(value));
 }
 
-export async function writeDescription(value?: string): Promise<string> {
-  return encryptDescription(value);
+export async function readDescription(stored: string | null): Promise<string | null> {
+  return stored === null ? null : decryptValue(stored);
+}
+
+export async function writeDescription(value: string | undefined): Promise<string | undefined> {
+  return value === undefined ? undefined : encryptValue(value);
 }
