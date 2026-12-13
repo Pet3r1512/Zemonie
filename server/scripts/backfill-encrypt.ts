@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaNeon } from "@prisma/adapter-neon";
-import { createCipheriv, randomBytes } from "node:crypto";
+import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+import { pathToFileURL } from "node:url";
 
 const ALG = "aes-256-gcm";
 const KEY = Buffer.from(process.env.ENCRYPTION_KEY!, "base64");
@@ -15,10 +16,27 @@ function encryptValue(value: string): string {
   return `${toB64(iv)}:${toB64(Buffer.concat([encrypted, tag]))}`;
 }
 
-const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL! });
-const prisma = new PrismaClient({ adapter });
+function decryptDescriptionIfEncrypted(stored: string): string | undefined {
+  const [ivB64, payloadB64, ...extraParts] = stored.split(":");
+  if (!ivB64 || !payloadB64 || extraParts.length > 0) return undefined;
 
-async function backfillTransactions() {
+  const iv = Buffer.from(ivB64, "base64");
+  const payload = Buffer.from(payloadB64, "base64");
+  const isCanonicalEnvelope =
+    toB64(iv) === ivB64 &&
+    toB64(payload) === payloadB64 &&
+    iv.length === 12 &&
+    payload.length >= 16;
+  if (!isCanonicalEnvelope) return undefined;
+
+  const encrypted = payload.subarray(0, payload.length - 16);
+  const tag = payload.subarray(payload.length - 16);
+  const decipher = createDecipheriv(ALG, KEY, iv);
+  decipher.setAuthTag(tag);
+  return Buffer.concat([decipher.update(encrypted), decipher.final()]).toString("utf8");
+}
+
+async function backfillTransactions(prisma: PrismaClient) {
   const BATCH = 100;
   let cursor: string | undefined;
   let total = 0;
@@ -48,7 +66,7 @@ async function backfillTransactions() {
   return total;
 }
 
-async function backfillBalances() {
+async function backfillBalances(prisma: PrismaClient) {
   const BATCH = 100;
   let cursor: string | undefined;
   let total = 0;
@@ -78,7 +96,7 @@ async function backfillBalances() {
   return total;
 }
 
-async function backfillBudgets() {
+async function backfillBudgets(prisma: PrismaClient) {
   const BATCH = 100;
   let cursor: string | undefined;
   let total = 0;
@@ -108,21 +126,81 @@ async function backfillBudgets() {
   return total;
 }
 
-async function main() {
-  console.log("Starting backfill encryption...");
+export async function backfillTransactionDescriptions(prisma: PrismaClient) {
+  const BATCH = 100;
+  let cursor: string | undefined;
+  let encrypted = 0;
+  let alreadyEncrypted = 0;
+  let nullDescriptions = 0;
 
-  const txCount = await backfillTransactions();
-  const balanceCount = await backfillBalances();
-  const budgetCount = await backfillBudgets();
+  while (true) {
+    const rows = await prisma.transaction.findMany({
+      take: BATCH,
+      ...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
+      select: { id: true, description: true },
+    });
 
-  console.log(
-    `\nDone! Encrypted ${txCount} transactions, ${balanceCount} balances, ${budgetCount} budgets.`,
-  );
+    if (rows.length === 0) break;
+
+    for (const row of rows) {
+      if (row.description === null) {
+        nullDescriptions++;
+        continue;
+      }
+
+      let decrypted: string | undefined;
+      try {
+        decrypted = decryptDescriptionIfEncrypted(row.description);
+      } catch {
+        throw new Error(
+          `Transaction ${row.id} has a description that looks encrypted but failed authentication`,
+        );
+      }
+
+      if (decrypted !== undefined) {
+        alreadyEncrypted++;
+        continue;
+      }
+
+      await prisma.transaction.update({
+        where: { id: row.id },
+        data: { description: encryptValue(row.description) },
+      });
+      encrypted++;
+    }
+
+    cursor = rows[rows.length - 1].id;
+    console.log(
+      `Transaction descriptions: encrypted ${encrypted}, already encrypted ${alreadyEncrypted}, null ${nullDescriptions}, last id: ${cursor}`,
+    );
+  }
+
+  return { encrypted, alreadyEncrypted, nullDescriptions };
 }
 
-main()
-  .catch((e) => {
-    console.error("Backfill failed:", e);
+async function main() {
+  const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL! });
+  const prisma = new PrismaClient({ adapter });
+
+  try {
+    console.log("Starting backfill encryption...");
+
+    const txCount = await backfillTransactions(prisma);
+    const balanceCount = await backfillBalances(prisma);
+    const budgetCount = await backfillBudgets(prisma);
+    const descriptionCounts = await backfillTransactionDescriptions(prisma);
+
+    console.log(
+      `\nDone! Encrypted ${txCount} transaction amounts, ${balanceCount} balances, ${budgetCount} budgets, and ${descriptionCounts.encrypted} descriptions. Skipped ${descriptionCounts.alreadyEncrypted} encrypted and ${descriptionCounts.nullDescriptions} null descriptions.`,
+    );
+  } finally {
+    await prisma.$disconnect();
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error("Backfill failed:", error);
     process.exit(1);
-  })
-  .finally(() => prisma.$disconnect());
+  });
+}

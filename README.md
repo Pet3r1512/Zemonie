@@ -262,6 +262,18 @@ Loaded via `env_file`. Compose overrides some values for local container usage.
 | `SENTRY_ENVIRONMENT`                | Sentry environment  | Optional locally. Defaults to `NODE_ENV` or `production`.                                                                                                                             |
 | `SENTRY_RELEASE`                    | Sentry release      | Injected at deploy time so server errors match uploaded source maps.                                                                                                                  |
 
+#### Encryption backfill
+
+`server/scripts/backfill-encrypt.ts` is a manual migration for legacy plaintext amounts and transaction descriptions. It is not run by application startup or deployment.
+
+Before running it, back up the target database and pause transaction writes and recurring cron jobs. The command must receive the target environment's `DATABASE_URL` and the exact same base64-encoded 32-byte `ENCRYPTION_KEY` used by that environment's server. Using another environment's key will prevent existing ciphertext from authenticating.
+
+```bash
+pnpm --dir server exec dotenv -e .env -- tsx scripts/backfill-encrypt.ts
+```
+
+Use the target environment's approved secret-loading mechanism instead of committing credentials. The description backfill skips ciphertext that authenticates successfully and stops on an encrypted envelope that fails authentication. After the backfill, deploy the corresponding server changes and verify reads and writes before resuming traffic. Do not run the script against staging or production without explicit approval.
+
 #### Login lockout (KV)
 
 Sign-in is locked per email after repeated wrong passwords: 3 failures lock for 3 minutes, 5 for 10 minutes, 10 for 24 hours. A successful sign-in clears the count. The counters live in the Cloudflare KV namespace bound as `LOGIN_LIMITS` (`wrangler.jsonc` for production, `wrangler.staging.jsonc` for staging). Create a namespace with `pnpm wrangler kv namespace create LOGIN_LIMITS` and put its id in the config before deploying.
