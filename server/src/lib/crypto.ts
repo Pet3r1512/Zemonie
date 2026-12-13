@@ -16,7 +16,7 @@ export async function encryptAmount(value: string): Promise<string> {
   return `${toB64(iv.buffer)}:${toB64(cipher)}`;
 }
 
-export async function encryptDescription(value: string): Promise<string> {
+export async function encryptDescription(value?: string): Promise<string> {
   const key = await getKey();
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const encoded = new TextEncoder().encode(value);
@@ -50,6 +50,14 @@ export async function readAmount(stored: string): Promise<number> {
   return Number(await decryptAmount(stored));
 }
 
+export async function readDescription(stored: string): Promise<string> {
+  return await decryptDescription(stored);
+}
+
 export async function writeAmount(value: number): Promise<string> {
   return encryptAmount(String(value));
+}
+
+export async function writeDescription(value?: string): Promise<string> {
+  return encryptDescription(value);
 }
