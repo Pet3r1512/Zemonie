@@ -7,7 +7,7 @@ const KEY = Buffer.from(process.env.ENCRYPTION_KEY!, "base64");
 
 const toB64 = (buf: Buffer) => buf.toString("base64");
 
-function encryptAmount(value: string): string {
+function encryptValue(value: string): string {
   const iv = randomBytes(12);
   const cipher = createCipheriv(ALG, KEY, iv);
   const encrypted = Buffer.concat([cipher.update(value, "utf8"), cipher.final()]);
@@ -36,7 +36,7 @@ async function backfillTransactions() {
     for (const row of rows) {
       await prisma.transaction.update({
         where: { id: row.id },
-        data: { amount: encryptAmount(row.amount) },
+        data: { amount: encryptValue(row.amount) },
       });
     }
 
@@ -66,7 +66,7 @@ async function backfillBalances() {
     for (const row of rows) {
       await prisma.balance.update({
         where: { id: row.id },
-        data: { amount: encryptAmount(row.amount) },
+        data: { amount: encryptValue(row.amount) },
       });
     }
 
@@ -96,7 +96,7 @@ async function backfillBudgets() {
     for (const row of rows) {
       await prisma.budget.update({
         where: { id: row.id },
-        data: { amount: encryptAmount(row.amount) },
+        data: { amount: encryptValue(row.amount) },
       });
     }
 
