@@ -35,6 +35,17 @@ export async function decryptAmount(stored: string): Promise<string> {
   return new TextDecoder().decode(plain);
 }
 
+export async function decryptDescription(stored: string): Promise<string> {
+  const key = await getKey();
+  const [ivB64, cipherB64] = stored.split(":");
+  const plain = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: fromB64(ivB64) },
+    key,
+    fromB64(cipherB64),
+  );
+  return new TextDecoder().decode(plain);
+}
+
 export async function readAmount(stored: string): Promise<number> {
   return Number(await decryptAmount(stored));
 }
