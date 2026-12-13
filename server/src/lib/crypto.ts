@@ -16,26 +16,7 @@ export async function encryptAmount(value: string): Promise<string> {
   return `${toB64(iv.buffer)}:${toB64(cipher)}`;
 }
 
-export async function encryptDescription(value?: string): Promise<string> {
-  const key = await getKey();
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const encoded = new TextEncoder().encode(value);
-  const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
-  return `${toB64(iv.buffer)}:${toB64(cipher)}`;
-}
-
-export async function decryptAmount(stored: string): Promise<string> {
-  const key = await getKey();
-  const [ivB64, cipherB64] = stored.split(":");
-  const plain = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: fromB64(ivB64) },
-    key,
-    fromB64(cipherB64),
-  );
-  return new TextDecoder().decode(plain);
-}
-
-export async function decryptDescription(stored: string): Promise<string> {
+export async function decryptValue(stored: string): Promise<string> {
   const key = await getKey();
   const [ivB64, cipherB64] = stored.split(":");
   const plain = await crypto.subtle.decrypt(
