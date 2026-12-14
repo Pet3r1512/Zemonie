@@ -3,7 +3,7 @@ import { authenticatedProcedure, router } from "./tRPC";
 import z from "zod";
 import { SupportedCurrency } from "@prisma/client";
 import { TRPCError } from "@trpc/server";
-import { readAmount, writeAmount } from "@/lib/crypto";
+import { readAmount, readDescription, writeAmount, writeDescription } from "@/lib/crypto";
 import lockUserBalanceUpdates from "@/lib/lockUserBalanceUpdates";
 import getNextRecurrenceDate from "@/helpers/getNextRecurrenceDate";
 import { DEFAULT_TIME_ZONE, getMonthRange, isValidTimeZone } from "@/helpers/serverTimeZone";
@@ -126,7 +126,13 @@ export const transactionsRouter = router({
           },
         });
 
-        return { newTransaction, newBalance: await readAmount(newBalance.amount) };
+        return {
+          newTransaction: {
+            ...newTransaction,
+            description: await readDescription(newTransaction.description),
+          },
+          newBalance: await readAmount(newBalance.amount),
+        };
       });
     }),
   getTotalIncomeByMonth: authenticatedProcedure
@@ -278,7 +284,12 @@ export const transactionsRouter = router({
           data: { amount: await writeAmount(newBalanceAmount) },
         });
 
-        return { updatedTransaction };
+        return {
+          updatedTransaction: {
+            ...updatedTransaction,
+            description: await readDescription(updatedTransaction.description),
+          },
+        };
       });
     }),
 });
