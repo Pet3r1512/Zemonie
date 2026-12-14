@@ -10,6 +10,8 @@ const { prismaMock, authMock, lockUserBalanceUpdatesMock } = vi.hoisted(() => ({
   },
   authMock: { api: { getSession: vi.fn() } },
   lockUserBalanceUpdatesMock: vi.fn(),
+  readDescriptionMock: vi.fn(async (value: string | null) => value),
+  writeDescriptionMock: vi.fn(async (value: string | undefined) => value),
 }));
 
 vi.mock("@/lib/prisma", () => ({ default: prismaMock }));
@@ -17,6 +19,8 @@ vi.mock("@/lib/auth", () => ({ auth: authMock }));
 vi.mock("@/lib/crypto", () => ({
   readAmount: vi.fn(async () => 100),
   writeAmount: vi.fn(async (value: number) => String(value)),
+  readDescription: vi.fn(async (value: string | null) => value),
+  writeDescription: vi.fn(async (value: string | undefined) => value),
 }));
 vi.mock("@/lib/lockUserBalanceUpdates", () => ({
   default: lockUserBalanceUpdatesMock,
