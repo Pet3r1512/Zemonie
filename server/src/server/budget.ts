@@ -1,7 +1,7 @@
 import z from "zod";
 import { authenticatedProcedure, router } from "./tRPC";
 import prisma from "@/lib/prisma";
-import { readAmount, writeAmount } from "@/lib/crypto";
+import { readAmount, readDescription, writeAmount } from "@/lib/crypto";
 import { TRPCError } from "@trpc/server";
 import {
   DEFAULT_TIME_ZONE,
@@ -117,6 +117,7 @@ export const budgetRouter = router({
         transactions.map(async (transaction) => ({
           ...transaction,
           amount: await readAmount(transaction.amount),
+          description: await readDescription(transaction.description),
         })),
       );
 

@@ -27,6 +27,7 @@ vi.mock("@/lib/auth", () => ({ auth: authMock }));
 vi.mock("@/lib/crypto", () => ({
   readAmount: vi.fn(async (value: string) => Number(value)),
   writeAmount: vi.fn(async (value: number) => String(value)),
+  readDescription: vi.fn(async (value: string | null) => value),
 }));
 
 import { budgetRouter } from "./budget";

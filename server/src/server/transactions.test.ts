@@ -9,7 +9,13 @@ const {
 } = vi.hoisted(() => ({
   prismaMock: {
     category: { findFirst: vi.fn() },
-    transaction: { create: vi.fn(), findUnique: vi.fn(), update: vi.fn() },
+    transaction: {
+      create: vi.fn(),
+      findMany: vi.fn(),
+      count: vi.fn(),
+      findUnique: vi.fn(),
+      update: vi.fn(),
+    },
     pendingTransaction: { create: vi.fn() },
     balance: { findUnique: vi.fn(), upsert: vi.fn(), update: vi.fn() },
     $transaction: vi.fn(),
@@ -226,6 +232,25 @@ describe("transactionsRouter", () => {
 
     expect(prismaMock.$transaction).not.toHaveBeenCalled();
     expect(prismaMock.transaction.create).not.toHaveBeenCalled();
+  });
+
+  it("rejects when a transaction description cannot be decrypted", async () => {
+    prismaMock.transaction.findMany.mockResolvedValue([
+      {
+        id: "transaction-1",
+        userId: "user-1",
+        categoryId: 1,
+        amount: "encrypted-amount",
+        description: "corrupt-ciphertext",
+        parentTransactionId: null,
+        createdAt: new Date("2026-12-01T00:00:00.000Z"),
+      },
+    ]);
+    prismaMock.transaction.count.mockResolvedValue(1);
+    readDescriptionMock.mockRejectedValue(new Error("Decryption failed"));
+
+    await expect(caller().getTransactions({ page: 1 })).rejects.toThrow("Decryption failed");
+    expect(readDescriptionMock).toHaveBeenCalledWith("corrupt-ciphertext");
   });
 
   it("rejects another user's category when creating a transaction", async () => {
