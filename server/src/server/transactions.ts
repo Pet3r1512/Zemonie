@@ -49,7 +49,7 @@ export const transactionsRouter = router({
             categoryId: tx.categoryId,
             amount: await readAmount(tx.amount),
             currency: tx.currency,
-            description: tx.description,
+            description: await readDescription(tx.description),
             parentTransactionId: tx.parentTransactionId,
             createdAt: tx.createdAt.toISOString(),
           })),
