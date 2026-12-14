@@ -95,7 +95,7 @@ export const transactionsRouter = router({
             categoryId,
             amount: await writeAmount(amount),
             currency,
-            description,
+            description: await writeDescription(description),
             isRecurring,
             createdAt: createdAt || new Date().toISOString(),
           },
