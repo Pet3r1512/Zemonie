@@ -51,7 +51,7 @@ describe("transaction category authorization", () => {
     writeDescriptionMock.mockImplementation(async (value: string | undefined) => value);
   });
 
-  it("encrypts a created transaction and returns plain text", async () => {
+  it("encrypts a created transaction and returns plaintext", async () => {
     writeDescriptionMock.mockResolvedValue("stored-ciphertext");
     readDescriptionMock.mockResolvedValue("coffee");
 
@@ -77,11 +77,11 @@ describe("transaction category authorization", () => {
         description: "stored-ciphertext",
       }),
     });
-    expect(readDescriptionMock).toHaveBeenCalledWith("store-ciphertext");
+    expect(readDescriptionMock).toHaveBeenCalledWith("stored-ciphertext");
     expect(result.newTransaction.description).toBe("coffee");
   });
 
-  it("encrypts an updated transaction and returns plain text", async () => {
+  it("encrypts an updated transaction and returns plaintext", async () => {
     writeDescriptionMock.mockResolvedValue("new-ciphertext");
     readDescriptionMock.mockResolvedValue("after");
 
