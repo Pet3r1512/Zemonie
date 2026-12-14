@@ -51,6 +51,36 @@ describe("transaction category authorization", () => {
     writeDescriptionMock.mockImplementation(async (value: string | undefined) => value);
   });
 
+  it("encrypts a created transaction and returns plain text", async () => {
+    writeDescriptionMock.mockResolvedValue("stored-ciphertext");
+    readDescriptionMock.mockResolvedValue("coffee");
+
+    prismaMock.category.findFirst.mockResolvedValue({ type: "EXPENSE" });
+    prismaMock.transaction.create.mockResolvedValue({
+      id: "transaction-2",
+      description: "stored-ciphertext",
+    });
+
+    prismaMock.balance.findUnique.mockResolvedValue({ amount: "balance" });
+    prismaMock.balance.upsert.mockResolvedValue({ amount: "updated-balance" });
+
+    const result = await caller().addTransaction({
+      categoryId: 3,
+      amount: 25,
+      currency: "AUD",
+      description: "coffee",
+    });
+
+    expect(writeDescriptionMock).toHaveBeenCalledWith("coffee");
+    expect(prismaMock.transaction.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        description: "stored-ciphertext",
+      }),
+    });
+    expect(readDescriptionMock).toHaveBeenCalledWith("store-ciphertext");
+    expect(result.newTransaction.description).toBe("coffee");
+  });
+
   it("rejects another user's category when creating a transaction", async () => {
     prismaMock.category.findFirst.mockResolvedValue(null);
 
