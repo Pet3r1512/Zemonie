@@ -1,6 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { prismaMock, authMock, lockUserBalanceUpdatesMock } = vi.hoisted(() => ({
+const {
+  prismaMock,
+  authMock,
+  lockUserBalanceUpdatesMock,
+  readDescriptionMock,
+  writeDescriptionMock,
+} = vi.hoisted(() => ({
   prismaMock: {
     category: { findFirst: vi.fn() },
     transaction: { create: vi.fn(), findUnique: vi.fn(), update: vi.fn() },
@@ -40,6 +46,9 @@ describe("transaction category authorization", () => {
     vi.clearAllMocks();
     authMock.api.getSession.mockResolvedValue({ user: { id: "user-1" } });
     prismaMock.$transaction.mockImplementation(async (callback) => callback(prismaMock));
+
+    readDescriptionMock.mockImplementation(async (value: string | null) => value);
+    writeDescriptionMock.mockImplementation(async (value: string | undefined) => value);
   });
 
   it("rejects another user's category when creating a transaction", async () => {
