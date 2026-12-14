@@ -25,8 +25,8 @@ vi.mock("@/lib/auth", () => ({ auth: authMock }));
 vi.mock("@/lib/crypto", () => ({
   readAmount: vi.fn(async () => 100),
   writeAmount: vi.fn(async (value: number) => String(value)),
-  readDescription: vi.fn(async (value: string | null) => value),
-  writeDescription: vi.fn(async (value: string | undefined) => value),
+  readDescription: readDescriptionMock,
+  writeDescription: writeDescriptionMock,
 }));
 vi.mock("@/lib/lockUserBalanceUpdates", () => ({
   default: lockUserBalanceUpdatesMock,
@@ -41,7 +41,7 @@ const caller = () =>
     auth: authMock as never,
   } as never);
 
-describe("transaction category authorization", () => {
+describe("transactionsRouter", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     authMock.api.getSession.mockResolvedValue({ user: { id: "user-1" } });
@@ -120,18 +120,19 @@ describe("transaction category authorization", () => {
         description: "new-ciphertext",
       }),
     });
+    expect(readDescriptionMock).toHaveBeenCalledWith("new-ciphertext");
     expect(result.updatedTransaction.description).toBe("after");
   });
 
-  it("encrypts an updated transaction (with omitted descriptions) and returns plain text", async () => {
-    writeDescriptionMock.mockResolvedValue("new-ciphertext");
+  it("preserves an existing description when the update omits it", async () => {
+    readDescriptionMock.mockResolvedValue("before");
 
     prismaMock.transaction.findUnique.mockResolvedValue({
       id: "transaction-1",
       userId: "user-1",
       categoryId: 1,
       amount: "amount",
-      description: "old-description",
+      description: "old-ciphertext",
       category: {
         type: "EXPENSE",
       },
@@ -140,19 +141,18 @@ describe("transaction category authorization", () => {
     prismaMock.category.findFirst.mockResolvedValue({ type: "EXPENSE" });
     prismaMock.transaction.update.mockResolvedValue({
       id: "transaction-1",
-      description: "new-ciphertext",
+      description: "old-ciphertext",
     });
     prismaMock.balance.findUnique.mockResolvedValue({ amount: "balance" });
     prismaMock.balance.update.mockResolvedValue({});
 
-    await caller().updateTransaction({
+    const result = await caller().updateTransaction({
       transactionId: "transaction-1",
       categoryId: 1,
       amount: 50,
-      description: "after",
     });
 
-    expect(writeDescriptionMock).toHaveBeenCalledWith("after");
+    expect(writeDescriptionMock).toHaveBeenCalledWith(undefined);
     expect(prismaMock.transaction.update).toHaveBeenCalledWith({
       where: {
         id: "transaction-1",
@@ -161,9 +161,11 @@ describe("transaction category authorization", () => {
         description: undefined,
       }),
     });
+    expect(readDescriptionMock).toHaveBeenCalledWith("old-ciphertext");
+    expect(result.updatedTransaction.description).toBe("before");
   });
 
-  it("handles well for empty transaction's description", async () => {
+  it("encrypts an empty transaction description", async () => {
     writeDescriptionMock.mockImplementation(async (value) =>
       value === undefined ? undefined : `encrypted:${value}`,
     );
