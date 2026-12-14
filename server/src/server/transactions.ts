@@ -213,10 +213,18 @@ export const transactionsRouter = router({
 
     return {
       latestIncome: latestIncomeTx
-        ? { ...latestIncomeTx, amount: await readAmount(latestIncomeTx.amount) }
+        ? {
+            ...latestIncomeTx,
+            amount: await readAmount(latestIncomeTx.amount),
+            description: await readDescription(latestIncomeTx.description),
+          }
         : undefined,
       latestExpense: latestExpenseTx
-        ? { ...latestExpenseTx, amount: await readAmount(latestExpenseTx.amount) }
+        ? {
+            ...latestExpenseTx,
+            amount: await readAmount(latestExpenseTx.amount),
+            description: await readDescription(latestExpenseTx.description),
+          }
         : undefined,
     };
   }),
