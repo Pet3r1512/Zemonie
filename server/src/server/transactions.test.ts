@@ -9,7 +9,13 @@ const {
 } = vi.hoisted(() => ({
   prismaMock: {
     category: { findFirst: vi.fn() },
-    transaction: { create: vi.fn(), findUnique: vi.fn(), update: vi.fn() },
+    transaction: {
+      create: vi.fn(),
+      findMany: vi.fn(),
+      count: vi.fn(),
+      findUnique: vi.fn(),
+      update: vi.fn(),
+    },
     pendingTransaction: { create: vi.fn() },
     balance: { findUnique: vi.fn(), upsert: vi.fn(), update: vi.fn() },
     $transaction: vi.fn(),
