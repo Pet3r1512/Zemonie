@@ -264,7 +264,7 @@ export const transactionsRouter = router({
             categoryId,
             amount: await writeAmount(amount),
             currency,
-            description,
+            description: await writeDescription(description),
             ...(createdAt ? { createdAt: new Date(createdAt) } : {}),
           },
         });
