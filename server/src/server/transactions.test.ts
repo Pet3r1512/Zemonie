@@ -192,6 +192,40 @@ describe("transaction category authorization", () => {
     });
   });
 
+  it("accepts a description with exactly 100 characters", async () => {
+    const description = "a".repeat(100);
+
+    prismaMock.category.findFirst.mockResolvedValue({ type: "EXPENSE" });
+    prismaMock.transaction.create.mockResolvedValue({
+      id: "transaction-2",
+      description,
+    });
+    prismaMock.balance.findUnique.mockResolvedValue({ amount: "balance" });
+    prismaMock.balance.upsert.mockResolvedValue({ amount: "updated-balance" });
+
+    await caller().addTransaction({
+      categoryId: 3,
+      amount: 25,
+      currency: "AUD",
+      description,
+    });
+
+    expect(writeDescriptionMock).toHaveBeenCalledWith(description);
+    expect(prismaMock.transaction.create).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects descriptions longer than 100 characters", async () => {
+    await expect(
+      caller().addTransaction({
+        amount: 50,
+        description: "a".repeat(101),
+      }),
+    ).rejects.toThrow();
+
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
+    expect(prismaMock.transaction.create).not.toHaveBeenCalled();
+  });
+
   it("rejects another user's category when creating a transaction", async () => {
     prismaMock.category.findFirst.mockResolvedValue(null);
 
