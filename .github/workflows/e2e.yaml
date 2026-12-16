@@ -48,7 +48,7 @@ jobs:
           TURNSTILE_SECRET=1x0000000000000000000000000000000AA
           EOF
 
-      - run: cd client && pnpm exec playwright install --with-deps chromium
+      - run: cd client && node --no-experimental-strip-types node_modules/@playwright/test/cli.js install --with-deps chromium
       - name: Run Playwright tests
         id: playwright
         run: cd client && node --no-experimental-strip-types node_modules/@playwright/test/cli.js test --project=chromium
