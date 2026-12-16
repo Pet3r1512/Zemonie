@@ -24,6 +24,26 @@ vi.mock("@/lib/crypto", () => ({
 
 import { processRecurringTransactions } from "./processRecurringTransactions";
 
+function createRecurringJob(description: string | null = "stored-ciphertext") {
+  return {
+    id: "pending-1",
+    userId: "user-1",
+    scheduledAt: new Date("2026-11-01T00:00:00.000Z"),
+    transaction: {
+      id: "transaction-1",
+      userId: "user-1",
+      categoryId: 3,
+      amount: "encrypted-amount",
+      currency: "AUD",
+      description,
+      recurringDay: 1,
+      createdAt: new Date("2026-10-01T00:00:00.000Z"),
+      parentTransactionId: null,
+      category: { type: "EXPENSE" },
+    },
+  };
+}
+
 describe("processRecurringTransactions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -44,6 +64,7 @@ describe("processRecurringTransactions", () => {
         category: { type: "EXPENSE" },
       },
     };
+    prismaMock.pendingTransaction.findMany.mockResolvedValue([createRecurringJob()]);
     prismaMock.pendingTransaction.findMany.mockResolvedValue([job]);
     prismaMock.pendingTransaction.updateMany.mockResolvedValue({ count: 1 });
     prismaMock.$transaction.mockImplementation(async (callback) => callback(transactionMock));
@@ -117,5 +138,34 @@ describe("processRecurringTransactions", () => {
 
     await expect(processRecurringTransactions()).resolves.toEqual({ processed: 0 });
     expect(prismaMock.$transaction).not.toHaveBeenCalled();
+  });
+
+  it("copies the stored description ciphertext without re-encrypting it", async () => {
+    const ciphertext = "stored-description-ciphertext";
+    prismaMock.pendingTransaction.findMany.mockResolvedValue([createRecurringJob(ciphertext)]);
+
+    await expect(processRecurringTransactions()).resolves.toEqual({
+      processed: 1,
+    });
+
+    expect(transactionMock.transaction.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        description: ciphertext,
+      }),
+    });
+  });
+
+  it("copies a null recurring description as null", async () => {
+    prismaMock.pendingTransaction.findMany.mockResolvedValue([createRecurringJob(null)]);
+
+    await expect(processRecurringTransactions()).resolves.toEqual({
+      processed: 1,
+    });
+
+    expect(transactionMock.transaction.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        description: null,
+      }),
+    });
   });
 });
