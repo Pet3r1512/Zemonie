@@ -24,6 +24,26 @@ vi.mock("@/lib/crypto", () => ({
 
 import { processRecurringTransactions } from "./processRecurringTransactions";
 
+function createRecurringJob(description: string | null = "stored-ciphertext") {
+  return {
+    id: "pending-1",
+    userId: "user-1",
+    scheduledAt: new Date("2026-11-01T00:00:00.000Z"),
+    transaction: {
+      id: "transaction-1",
+      userId: "user-1",
+      categoryId: 3,
+      amount: "encrypted-amount",
+      currency: "AUD",
+      description,
+      recurringDay: 1,
+      createdAt: new Date("2026-10-01T00:00:00.000Z"),
+      parentTransactionId: null,
+      category: { type: "EXPENSE" },
+    },
+  };
+}
+
 describe("processRecurringTransactions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
