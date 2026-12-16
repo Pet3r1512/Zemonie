@@ -139,4 +139,19 @@ describe("processRecurringTransactions", () => {
     await expect(processRecurringTransactions()).resolves.toEqual({ processed: 0 });
     expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
+
+  it("copies the stored description ciphertext without re-encrypting it", async () => {
+    const ciphertext = "stored-description-ciphertext";
+    prismaMock.pendingTransaction.findMany.mockResolvedValue([createRecurringJob(ciphertext)]);
+
+    await expect(processRecurringTransactions()).resolves.toEqual({
+      processed: 1,
+    });
+
+    expect(transactionMock.transaction.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        description: ciphertext,
+      }),
+    });
+  });
 });
