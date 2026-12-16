@@ -64,6 +64,7 @@ describe("processRecurringTransactions", () => {
         category: { type: "EXPENSE" },
       },
     };
+    prismaMock.pendingTransaction.findMany.mockResolvedValue([createRecurringJob()]);
     prismaMock.pendingTransaction.findMany.mockResolvedValue([job]);
     prismaMock.pendingTransaction.updateMany.mockResolvedValue({ count: 1 });
     prismaMock.$transaction.mockImplementation(async (callback) => callback(transactionMock));
