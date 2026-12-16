@@ -154,4 +154,18 @@ describe("processRecurringTransactions", () => {
       }),
     });
   });
+
+  it("copies a null recurring description as null", async () => {
+    prismaMock.pendingTransaction.findMany.mockResolvedValue([createRecurringJob(null)]);
+
+    await expect(processRecurringTransactions()).resolves.toEqual({
+      processed: 1,
+    });
+
+    expect(transactionMock.transaction.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        description: null,
+      }),
+    });
+  });
 });
