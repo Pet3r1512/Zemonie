@@ -267,13 +267,13 @@ Loaded via `env_file`. Compose overrides some values for local container usage.
 
 `server/scripts/backfill-encrypt.ts` is a manual migration for legacy plaintext amounts and transaction descriptions. It is not run by application startup or deployment.
 
-Before running it, back up the target database and pause transaction writes and recurring cron jobs. The command must receive the target environment's `DATABASE_URL` and the exact same base64-encoded 32-byte `ENCRYPTION_KEY` used by that environment's server. Using another environment's key will prevent existing ciphertext from authenticating.
+Before running it, create and verify a secure backup of the target database, route all API reads and writes away from the old server, and pause recurring cron jobs. Keep old readers offline throughout the migration so they cannot expose ciphertext, and prevent concurrent plaintext writes from being missed by the backfill. The command must receive the target environment's `DATABASE_URL` and the exact same base64-encoded 32-byte `ENCRYPTION_KEY` used by that environment's server. Using another environment's key will prevent existing ciphertext from authenticating.
 
 ```bash
 pnpm --dir server exec dotenv -e .env -- tsx scripts/backfill-encrypt.ts
 ```
 
-Use the target environment's approved secret-loading mechanism instead of committing credentials. The description backfill skips ciphertext that authenticates successfully and stops on an encrypted envelope that fails authentication. After the backfill, deploy the corresponding server changes and verify reads and writes before resuming traffic. Do not run the script against staging or production without explicit approval.
+Use the target environment's approved secret-loading mechanism instead of committing credentials. The description backfill skips ciphertext that authenticates successfully and stops on an encrypted envelope that fails authentication. After the backfill, deploy the decryption-capable server changes and verify reads and writes before resuming traffic and recurring cron jobs. Do not run the script against staging or production without explicit approval. If verification fails, keep traffic and cron paused and do not run pre-migration server readers against encrypted data; restore the verified backup if required.
 
 #### Login lockout (KV)
 
