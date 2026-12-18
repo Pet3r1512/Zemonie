@@ -24,7 +24,7 @@ flowchart TB
             hono[Hono app]
             trpc["tRPC routers<br/>(+ Zod validation)"]
             auth["Better-Auth<br/>(User authentication)"]
-            crypto["AES-GCM encryption<br/>(all amount fields)"]
+            crypto["AES-GCM encryption<br/>(amounts + transaction descriptions)"]
             cron["Cron jobs<br/>(recurring budgets & transactions)"]
         end
     end
@@ -62,8 +62,8 @@ flowchart TB
 
 ## Request flow — "Add transaction"
 
-This path exercises the auth guard, Zod validation, and AES-GCM amount
-encryption before the row is persisted.
+This path exercises the auth guard, Zod validation, and AES-GCM encryption of
+both the transaction amount and description before the row is persisted.
 
 ```mermaid
 sequenceDiagram
@@ -83,8 +83,8 @@ sequenceDiagram
     API->>Auth: validate session
     Auth-->>API: userId
     API->>API: Zod validate input
-    API->>Crypto: writeAmount(amount)
-    Crypto-->>API: encrypted string (iv:cipher)
+    API->>Crypto: writeAmount(amount) + writeDescription(description)
+    Crypto-->>API: encrypted strings (iv:cipher)
     API->>DB: create transaction + upsert balance
     DB-->>API: rows
     API-->>SPA: { newTransaction, newBalance }
@@ -99,19 +99,26 @@ sequenceDiagram
 
 ---
 
-## Data at rest — amount encryption
+## Data at rest — amount and transaction-description encryption
 
-Monetary `amount` fields (balances, transactions) are stored **encrypted** with
-AES-256-GCM (`server/src/lib/crypto.ts`):
+Monetary `amount` fields (balances, transactions, budgets) and transaction
+`description` fields are stored **encrypted** with AES-256-GCM
+(`server/src/lib/crypto.ts`):
 
 - A random 12-byte IV is generated per write and prepended to the ciphertext
-  (`iv:cipher`, base64). Identical amounts therefore never produce identical
-  ciphertext.
+  (`iv:cipher`, base64). Identical amounts or descriptions therefore never
+  produce identical ciphertext.
 - GCM's authentication tag means any tampering with the stored value causes
-  decryption to **fail** rather than silently return a corrupted number.
-- `writeAmount(number)` / `readAmount()` wrap the encrypt/decrypt primitives for
-  the persistence pipeline. See `server/src/lib/crypto.test.ts` for the
-  round-trip, IV-uniqueness, and tamper-detection tests.
+  decryption to **fail** rather than silently return corrupted data.
+- `writeAmount(number)` / `readAmount()` and `writeDescription(string)` /
+  `readDescription()` wrap the encrypt/decrypt primitives for the persistence
+  pipeline. See `server/src/lib/crypto.test.ts` for round-trip, IV-uniqueness,
+  and tamper-detection tests.
+
+Encryption uses a shared `ENCRYPTION_KEY` managed by the server. This is
+encryption at rest, **not end-to-end encryption**: the server can decrypt amounts
+and descriptions for normal application behavior, including analytics and
+returning transaction details to the client.
 
 ---
 
@@ -145,7 +152,7 @@ cloud "Cloudflare" {
     [Hono app] as hono
     [tRPC routers\n(+ Zod validation)] as trpc
     [Better-Auth] as auth
-    [AES-GCM crypto\n(balance encryption)] as crypto
+    [AES-GCM crypto\n(amounts + transaction descriptions)] as crypto
     [Cron: recurring\nbudgets & transactions] as cron
   }
 }
@@ -198,8 +205,8 @@ SPA -> API : POST /api/trpc/transactions.addTransaction\n(input, cookie)
 API -> Auth : validate session
 Auth --> API : userId
 API -> API : Zod validate input
-API -> Crypto : writeAmount(amount)
-Crypto --> API : encrypted string (iv:cipher)
+API -> Crypto : writeAmount(amount) + writeDescription(description)
+Crypto --> API : encrypted strings (iv:cipher)
 API -> DB : create transaction + upsert balance
 DB --> API : rows
 API --> SPA : { newTransaction, newBalance }
