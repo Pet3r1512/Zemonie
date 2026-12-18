@@ -248,7 +248,7 @@ src/
 | `auth.ts`                             | Better-Auth config (adapter, email/password, email verification, sessions)                  |
 | `brevo.ts`                            | Brevo transactional email client + rate-limiting wrapper                                    |
 | `login-lockout.ts`                    | Per-email sign-in lockout (3 fails: 3 min, 5: 10 min, 10: 24 h) stored in KV `LOGIN_LIMITS` |
-| `crypto.ts`                           | AES-GCM encryption for balances                                                             |
+| `crypto.ts`                           | AES-256-GCM encryption/decryption for monetary amounts and transaction descriptions         |
 | `requireSignInAccount.ts`             | Return a specific account-not-found auth error                                              |
 | `prisma.ts`                           | Prisma client with Neon adapter                                                             |
 | `lockUserBalanceUpdates.ts`           | Serialize per-user balance read-modify-write transactions                                   |
@@ -267,7 +267,7 @@ src/
 | **Account**            | id, accountId, providerId, userId, accessToken, refreshToken, scope, password                                                |
 | **Verification**       | id, identifier, value, expiresAt                                                                                             |
 | **Category**           | id, userId (nullable = global), name, description, type (INCOME/EXPENSE)                                                     |
-| **Transaction**        | id, userId, categoryId, amount (Decimal), currency, description, createdAt                                                   |
+| **Transaction**        | id, userId, categoryId, amount (Decimal, encrypted), currency, description (encrypted), createdAt                            |
 | **Balance**            | id, userId (unique), amount (Decimal, encrypted), currency                                                                   |
 | **Budget**             | id, userId, categoryId, amount, currency, duration, isRecurring, isRollOver, startDate, endDate, parentBudgetId (recurrence) |
 | **PendingBudget**      | id, userId, budgetId, status, scheduledAt, processingAt, leaseToken (leased recurring job queue)                             |
