@@ -1,6 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { prismaMock, transactionMock, lockUserBalanceUpdatesMock } = vi.hoisted(() => ({
+const {
+  prismaMock,
+  transactionMock,
+  lockUserBalanceUpdatesMock,
+  readDescriptionMock,
+  writeDescriptionMock,
+} = vi.hoisted(() => ({
   prismaMock: {
     pendingTransaction: { findMany: vi.fn(), updateMany: vi.fn() },
     $transaction: vi.fn(),
@@ -11,6 +17,8 @@ const { prismaMock, transactionMock, lockUserBalanceUpdatesMock } = vi.hoisted((
     pendingTransaction: { create: vi.fn(), updateMany: vi.fn() },
   },
   lockUserBalanceUpdatesMock: vi.fn(),
+  readDescriptionMock: vi.fn(),
+  writeDescriptionMock: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({ default: prismaMock }));
@@ -20,6 +28,8 @@ vi.mock("@/lib/lockUserBalanceUpdates", () => ({
 vi.mock("@/lib/crypto", () => ({
   readAmount: vi.fn(async (amount: string) => (amount === "balance" ? 100 : 25)),
   writeAmount: vi.fn(async (amount: number) => String(amount)),
+  readDescription: readDescriptionMock,
+  writeDescription: writeDescriptionMock,
 }));
 
 import { processRecurringTransactions } from "./processRecurringTransactions";
@@ -131,6 +141,11 @@ describe("processRecurringTransactions", () => {
         data: expect.objectContaining({ status: "FAILED", leaseToken: null }),
       }),
     );
+    expect(transactionMock.transaction.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({ description: "Coffee" }),
+    });
+    expect(writeDescriptionMock).not.toHaveBeenCalled();
+    expect(readDescriptionMock).not.toHaveBeenCalled();
   });
 
   it("skips a job another overlapping cron invocation already claimed", async () => {
