@@ -17,9 +17,18 @@ describe("FeatureGrid", () => {
 
     expect(screen.getByText("Free & Open Source. Forever.")).toBeInTheDocument();
     expect(screen.getByText("Finance, But Fun")).toBeInTheDocument();
-    expect(screen.getByText("Your Amounts Stay Yours")).toBeInTheDocument();
+    expect(screen.getByText("Encryption at Rest")).toBeInTheDocument();
     expect(screen.getByText("You're In Control")).toBeInTheDocument();
     expect(screen.getByText("Recurring Transactions")).toBeInTheDocument();
     expect(screen.getByText("Shareable Achievements")).toBeInTheDocument();
+  });
+
+  it("describes shared-key encryption for transaction amounts and descriptions", () => {
+    render(<FeatureGrid />);
+
+    expect(
+      screen.getByText(/Transaction amounts and descriptions are encrypted at rest/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/not end-to-end encryption/)).toBeInTheDocument();
   });
 });
