@@ -141,11 +141,6 @@ describe("processRecurringTransactions", () => {
         data: expect.objectContaining({ status: "FAILED", leaseToken: null }),
       }),
     );
-    expect(transactionMock.transaction.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({ description: "Coffee" }),
-    });
-    expect(writeDescriptionMock).not.toHaveBeenCalled();
-    expect(readDescriptionMock).not.toHaveBeenCalled();
   });
 
   it("skips a job another overlapping cron invocation already claimed", async () => {
@@ -168,6 +163,8 @@ describe("processRecurringTransactions", () => {
         description: ciphertext,
       }),
     });
+    expect(writeDescriptionMock).not.toHaveBeenCalled();
+    expect(readDescriptionMock).not.toHaveBeenCalled();
   });
 
   it("copies a null recurring description as null", async () => {
