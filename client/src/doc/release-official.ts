@@ -1,5 +1,20 @@
 const release_official = [
   {
+    version: "v1.2.5",
+    date: "Dec 18, 2026",
+    tag: "official",
+    changes: [
+      {
+        type: "feature",
+        text: "Enhanced data security by encrypting transaction and budget descriptions to help protect your personal financial information. 🚀",
+      },
+      {
+        type: "update",
+        text: "Continued improving Zemonie's overall quality, reliability, and stability through ongoing maintenance and behind-the-scenes improvements.",
+      },
+    ],
+  },
+  {
     version: "v1.2.4",
     date: "Dec 10, 2026",
     tag: "official",
