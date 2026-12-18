@@ -199,7 +199,7 @@ describe("budget timezone handling", () => {
     expect(result.budgets[0].spentAmount).toBe(50);
   });
 
-  it("descrypts budget transaction descriptions and preserves null", async () => {
+  it("decrypts budget transaction descriptions and preserves null", async () => {
     readDescriptionMock.mockImplementation(async (value) =>
       value === "cipher-lunch" ? "Lunch" : value,
     );
