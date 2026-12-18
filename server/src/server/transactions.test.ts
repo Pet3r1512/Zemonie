@@ -364,4 +364,23 @@ describe("transactionsRouter", () => {
     expect(readDescriptionMock).toHaveBeenNthCalledWith(2, null);
     expect(result.transactions.map((tx) => tx.description)).toEqual(["coffee", null]);
   });
+
+  it("decrypts descriptions in latest income and expense responses", async () => {
+    readDescriptionMock.mockImplementation(async (value) =>
+      value === "cipher-salary" ? "Salary" : "Dinner",
+    );
+
+    prismaMock.transaction.findMany.mockImplementation(async ({ where }) =>
+      where.category.type === "INCOME"
+        ? [{ id: "income-1", amount: "encrypted", description: "cipher-salary" }]
+        : [{ id: "expense-1", amount: "encrypted", description: "cipher-dinner" }],
+    );
+
+    const result = await caller().getLatestIncomeAndExpenses();
+
+    expect(result.latestExpense?.description).toBe("Dinner");
+    expect(result.latestIncome?.description).toBe("Salary");
+    expect(readDescriptionMock).toHaveBeenNthCalledWith(1, "cipher-salary");
+    expect(readDescriptionMock).toHaveBeenNthCalledWith(2, "cipher-dinner");
+  });
 });
