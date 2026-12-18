@@ -329,4 +329,39 @@ describe("transactionsRouter", () => {
       prismaMock.balance.findUnique.mock.invocationCallOrder[0],
     );
   });
+
+  it("decrypts transaction descriptions in list responses and preserves null", async () => {
+    readDescriptionMock.mockImplementation(async (value) => {
+      return value === "cipher-coffee" ? "coffee" : value;
+    });
+    prismaMock.transaction.findMany.mockResolvedValue([
+      {
+        id: "transaction-1",
+        userId: "user-1",
+        categoryId: 1,
+        amount: "encrypted-amount",
+        currency: "AUD",
+        description: "cipher-coffee",
+        parentTransactionId: null,
+        createdAt: new Date("2026-12-01T00:00:00.000Z"),
+      },
+      {
+        id: "transaction-2",
+        userId: "user-1",
+        categoryId: 1,
+        amount: "encrypted-amount",
+        currency: "AUD",
+        description: null,
+        parentTransactionId: null,
+        createdAt: new Date("2026-11-30T00:00:00.000Z"),
+      },
+    ]);
+    prismaMock.transaction.count.mockResolvedValue(2);
+
+    const result = await caller().getTransactions({ page: 1 });
+
+    expect(readDescriptionMock).toHaveBeenNthCalledWith(1, "cipher-coffee");
+    expect(readDescriptionMock).toHaveBeenNthCalledWith(2, null);
+    expect(result.transactions.map((tx) => tx.description)).toEqual(["coffee", null]);
+  });
 });
