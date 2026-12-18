@@ -6,7 +6,7 @@ const release_official = [
     changes: [
       {
         type: "feature",
-        text: "Enhanced data security by encrypting transaction and budget descriptions to help protect your personal financial information. 🚀",
+        text: "Enhanced data security by encrypting transaction descriptions at rest to help protect your personal financial information. 🚀",
       },
       {
         type: "update",
