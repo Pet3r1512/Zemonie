@@ -28,8 +28,12 @@ timeline with you before any public announcement.
 
 ## Security features in Zemonie
 
-- All monetary amounts (transactions, balances, budgets) are encrypted at rest
-  with AES-256-GCM (`server/src/lib/crypto.ts`).
+- All monetary amounts (transactions, balances, budgets) and transaction
+  descriptions are encrypted at rest with AES-256-GCM
+  (`server/src/lib/crypto.ts`).
+- Zemonie manages a shared encryption key on the server. The server can
+  decrypt this data for normal application behavior, such as analytics and
+  displaying transactions; this is encryption at rest, not end-to-end encryption.
 - Session-based auth via Better-Auth with email verification and password reset.
 - Input validation on all tRPC procedures with Zod.
 - Secrets (encryption keys, DB URLs) are never committed — `.env`,

@@ -51,7 +51,7 @@ const faqs = [
   {
     question: "How are users transactions being stored?",
     answer:
-      "Every transaction you enter is stored securely on our servers. All monetary amounts are encrypted at rest using AES-GCM before they are written to the database. The encryption keys are held by Zemonie on our servers, so our systems can read amounts to calculate your totals and charts. Your authentication is handled by Better-Auth, and your session data is kept safe with encrypted cookies.",
+      "Every transaction you enter is stored securely on our servers. All monetary amounts and transaction descriptions are encrypted at rest using AES-GCM before they are written to the database. The shared encryption key is held by Zemonie on our servers, so our systems can decrypt this data for normal features, such as calculating totals and displaying your transactions. This is encryption at rest, not end-to-end encryption. Your authentication is handled by Better-Auth, and your session data is kept safe with encrypted cookies.",
   },
   {
     question: "Can I delete my account and data?",
