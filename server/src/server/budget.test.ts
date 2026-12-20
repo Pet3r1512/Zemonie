@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { prismaMock, authMock } = vi.hoisted(() => ({
+const { prismaMock, authMock, readDescriptionMock } = vi.hoisted(() => ({
   prismaMock: {
     budget: {
       create: vi.fn(),
@@ -20,6 +20,7 @@ const { prismaMock, authMock } = vi.hoisted(() => ({
   authMock: {
     api: { getSession: vi.fn() },
   },
+  readDescriptionMock: vi.fn(async (value: string | null) => value),
 }));
 
 vi.mock("@/lib/prisma", () => ({ default: prismaMock }));
@@ -27,7 +28,7 @@ vi.mock("@/lib/auth", () => ({ auth: authMock }));
 vi.mock("@/lib/crypto", () => ({
   readAmount: vi.fn(async (value: string) => Number(value)),
   writeAmount: vi.fn(async (value: number) => String(value)),
-  readDescription: vi.fn(async (value: string | null) => value),
+  readDescription: readDescriptionMock,
 }));
 
 import { budgetRouter } from "./budget";
@@ -196,5 +197,33 @@ describe("budget timezone handling", () => {
     ]);
     // The current-month aggregation is still based on the Los Angeles month.
     expect(result.budgets[0].spentAmount).toBe(50);
+  });
+
+  it("decrypts budget transaction descriptions and preserves null", async () => {
+    readDescriptionMock.mockImplementation(async (value) =>
+      value === "cipher-lunch" ? "Lunch" : value,
+    );
+
+    prismaMock.budget.findMany.mockResolvedValue([
+      {
+        id: "budget-1",
+        userId: "user-1",
+        amount: "500",
+        currency: "AUD",
+        startDate: new Date("2026-12-01T00:00:00.000Z"),
+        endDate: new Date("2026-12-31T23:59:59.999Z"),
+      },
+    ]);
+
+    prismaMock.transaction.findMany.mockResolvedValue([
+      { id: "tx-1", categoryId: 10, amount: "25", description: "cipher-lunch" },
+      { id: "tx-2", categoryId: 10, amount: "10", description: null },
+    ]);
+
+    const result = await caller().getBudgets({ timeZone: "UTC" });
+
+    expect(readDescriptionMock).toHaveBeenCalledWith("cipher-lunch");
+    expect(readDescriptionMock).toHaveBeenCalledWith(null);
+    expect(result.transactions.map((tx) => tx.description)).toEqual(["Lunch", null]);
   });
 });

@@ -17,9 +17,9 @@ const cards = [
   {
     icon: ShieldCheck,
     label: "Privacy First",
-    title: "Your Amounts Stay Yours",
+    title: "Encryption at Rest",
     description:
-      "Every transaction amount is encrypted at rest (AES-GCM). Keys are held by Zemonie, so amounts are not hidden from our systems.",
+      "Transaction amounts and descriptions are encrypted at rest (AES-GCM). Zemonie holds the shared encryption key on our servers and can decrypt this data for normal app features; it is not end-to-end encryption.",
   },
   {
     icon: Wallet,

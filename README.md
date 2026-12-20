@@ -57,7 +57,8 @@ In its initial release, Zemonie offers a simple platform where users can easily 
 
 ### Security
 
-- All financial amounts (transactions, budgets, balances) are encrypted at rest with AES-256-GCM
+- All financial amounts (transactions, budgets, balances) and transaction descriptions are encrypted at rest with AES-256-GCM
+- Zemonie manages a shared encryption key on the server. The server can decrypt this data for normal application behavior; this is not end-to-end encryption
 - Email verification
 - Password reset via email link
 - Password update in user's profile
@@ -206,7 +207,7 @@ Zemonie/
 - [x] Budgets (monthly, recurring, progress tracking)
 - [x] Dashboard analytics & charts
 - [x] Multi-currency support (AUD, USD, VND)
-- [x] Encrypted financial data at rest
+- [x] Encrypted financial amounts and transaction descriptions at rest
 - [ ] Multiple money sources (bank accounts, digital wallets...)
 - [ ] Group expense sharing for outings
 - [ ] Savings goal categories (tuition, family savings, etc.)
@@ -254,7 +255,7 @@ Loaded via `env_file`. Compose overrides some values for local container usage.
 | `BETTER_AUTH_URL`                   | Auth base URL       | Overridden to `http://localhost:9999` by compose.                                                                                                                                     |
 | `DEV_DATABASE_URL` / `DATABASE_URL` | Database connection | `prisma.ts` prefers `DEV_DATABASE_URL` when `NODE_ENV=development`. Use `host.docker.internal` if pointing to a local Postgres instance.                                              |
 | `BETTER_AUTH_SECRET`                | Auth secret         | Required.                                                                                                                                                                             |
-| `ENCRYPTION_KEY`                    | Encryption key      | Required to encrypt/decrypt monetary amounts.                                                                                                                                         |
+| `ENCRYPTION_KEY`                    | Encryption key      | Required shared server key to encrypt/decrypt monetary amounts and transaction descriptions at rest.                                                                                  |
 | `BREVO_API`                         | Brevo API key       | Required for transactional emails.                                                                                                                                                    |
 | `TRUSTED_ORIGINS`                   | Allowed origins     | In dev the server is permissive, but keep it set.                                                                                                                                     |
 | `TURNSTILE_SECRET`                  | Turnstile secret    | Cloudflare Turnstile secret for the captcha on sign-up, sign-in and forgot-password. Required in production; in development the server falls back to Cloudflare's public test secret. |
@@ -266,13 +267,13 @@ Loaded via `env_file`. Compose overrides some values for local container usage.
 
 `server/scripts/backfill-encrypt.ts` is a manual migration for legacy plaintext amounts and transaction descriptions. It is not run by application startup or deployment.
 
-Before running it, back up the target database and pause transaction writes and recurring cron jobs. The command must receive the target environment's `DATABASE_URL` and the exact same base64-encoded 32-byte `ENCRYPTION_KEY` used by that environment's server. Using another environment's key will prevent existing ciphertext from authenticating.
+Before running it, create and verify a secure backup of the target database, route all API reads and writes away from the old server, and pause recurring cron jobs. Keep old readers offline throughout the migration so they cannot expose ciphertext, and prevent concurrent plaintext writes from being missed by the backfill. The command must receive the target environment's `DATABASE_URL` and the exact same base64-encoded 32-byte `ENCRYPTION_KEY` used by that environment's server. Using another environment's key will prevent existing ciphertext from authenticating.
 
 ```bash
 pnpm --dir server exec dotenv -e .env -- tsx scripts/backfill-encrypt.ts
 ```
 
-Use the target environment's approved secret-loading mechanism instead of committing credentials. The description backfill skips ciphertext that authenticates successfully and stops on an encrypted envelope that fails authentication. After the backfill, deploy the corresponding server changes and verify reads and writes before resuming traffic. Do not run the script against staging or production without explicit approval.
+Use the target environment's approved secret-loading mechanism instead of committing credentials. The description backfill skips ciphertext that authenticates successfully and stops on an encrypted envelope that fails authentication. After the backfill, deploy the decryption-capable server changes and verify reads and writes before resuming traffic and recurring cron jobs. Do not run the script against staging or production without explicit approval. If verification fails, keep traffic and cron paused and do not run pre-migration server readers against encrypted data; restore the verified backup if required.
 
 #### Login lockout (KV)
 
