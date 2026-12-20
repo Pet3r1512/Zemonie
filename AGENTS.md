@@ -113,7 +113,7 @@ Read `PROJECT_STRUCTURE.md` for a full map of the codebase before making changes
   `pnpm --dir client exec playwright test --project=chromium`. CI runs them on a
   schedule, manual dispatch, the `e2e` PR label, or PRs that touch `client/**` /
   `server/**` (same-repo PRs only).
-- **Browser/Storybook tests:** `client/vitest.workspace.ts` defines Storybook browser
+- **Browser/Storybook tests:** `client/vitest.config.ts` defines Storybook browser
   projects (`chromium`, `firefox`, `webkit`) via Playwright + `@storybook/addon-vitest`.
   CI runs these against a running Storybook (`STORYBOOK_URL`).
 - **Mocking conventions:** use `vi.mock(...)` for API client functions, `sonner` (`toast`),
