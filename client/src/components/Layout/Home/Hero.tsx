@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, type Variants } from "motion/react";
+import ReviewSummaryBadge from "@/components/Reviews/ReviewSummaryBadge";
 import { useReleaseBannerVisible } from "@/hooks/useReleaseBanner";
 import { cn } from "@/lib/utils";
 
@@ -92,6 +93,15 @@ function HeroCopy() {
         >
           Learn More
         </Link>
+      </motion.div>
+      <motion.div
+        className="mt-10 flex justify-center"
+        variants={{
+          hidden: { opacity: 0, y: 12 },
+          show: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.76, ease: EASE } },
+        }}
+      >
+        <ReviewSummaryBadge />
       </motion.div>
     </div>
   );
