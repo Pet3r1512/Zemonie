@@ -66,7 +66,7 @@ export default function BudgetChildTransactions({
           <ReceiptText className="size-4" aria-hidden="true" />
         </Button>
       </DrawerTrigger>
-      <DrawerContent className="h-[90dvh] max-h-[90dvh] overflow-hidden p-1.5 lg:w-[25vw] lg:max-w-none">
+      <DrawerContent className="overflow-hidden p-1.5 lg:w-[25vw] lg:max-w-none">
         <DrawerHeader className="shrink-0 text-left">
           <div className="flex items-center gap-2">
             <div className="space-y-2.5">
