@@ -95,6 +95,8 @@ model Category {
 model Transaction {
   id          String            @id @default(cuid())
   userId      String
+  cardId      String
+  card        Card              @relation(fields: [cardId], references: [id])
   categoryId  Int?
   amount      String
   currency    SupportedCurrency @default(AUD)
@@ -106,11 +108,21 @@ model Transaction {
   pendingTransactions PendingTransaction[]
   description String?
   createdAt   DateTime          @default(now())
+
+  transferGroupId String?
+  transferType TransferType?
+
   user        User              @relation(fields: [userId], references: [id])
   category    Category?         @relation(fields: [categoryId], references: [id])
   @@index([userId, createdAt])
   @@index([userId, categoryId])
-  cards Card[]
+  @@index([cardId])
+  @@index([transferGroupId])
+}
+
+enum TransferType {
+  OUT
+  IN
 }
 
 enum CategoryType {
