@@ -117,6 +117,7 @@ src/
 | `Layout/Logo.tsx`                    | Zemonie logo component                                                                                                      |
 | `Layout/Page.tsx`                    | Generic page wrapper (`content` prop: theme-aware bg + starfield; default light wrapper)                                    |
 | `Layout/Starfield.tsx`               | Shared starfield canvas (`CanvasLayer`, seeded stars) used by Hero and content pages                                        |
+| `Reviews/`                           | Star ratings, curated public review cards, summary badge, and authenticated create/edit/delete review dialog                |
 | `ui/`                                | shadcn/ui primitives (button, dialog, select, table, sidebar, etc.)                                                         |
 | `svg/GoogleSVG.tsx`                  | Google logo SVG                                                                                                             |
 
@@ -228,18 +229,19 @@ src/
 
 #### `src/server/` — tRPC Routers
 
-| File              | Procedures                                            |
-| ----------------- | ----------------------------------------------------- |
-| `tRPC.ts`         | tRPC initialization (router, publicProcedure)         |
-| `context.ts`      | tRPC context (request, response, auth)                |
-| `server.ts`       | tRPC fetch handler with CORS                          |
-| `_index.ts`       | Root router (merges all sub-routers)                  |
-| `transactions.ts` | getTransactions, addTransaction, summaries            |
-| `balance.ts`      | createDefaultBalance, getCurrentBalance               |
-| `categories.ts`   | seedDefaultCategories (auth), getGlobalCategories     |
-| `analytics.ts`    | highestIncomeOfMonth, incomeGrowth, expense analytics |
-| `budget.ts`       | Recurring budget create/get/delete                    |
-| `user.ts`         | setup (avatar, currency, balance)                     |
+| File              | Procedures                                                              |
+| ----------------- | ----------------------------------------------------------------------- |
+| `tRPC.ts`         | tRPC initialization (router, publicProcedure)                           |
+| `context.ts`      | tRPC context (request, response, auth)                                  |
+| `server.ts`       | tRPC fetch handler with CORS                                            |
+| `_index.ts`       | Root router (merges all sub-routers)                                    |
+| `transactions.ts` | getTransactions, addTransaction, summaries                              |
+| `balance.ts`      | createDefaultBalance, getCurrentBalance                                 |
+| `categories.ts`   | seedDefaultCategories (auth), getGlobalCategories                       |
+| `analytics.ts`    | highestIncomeOfMonth, incomeGrowth, expense analytics                   |
+| `budget.ts`       | Recurring budget create/get/delete                                      |
+| `user.ts`         | setup (avatar, currency, balance)                                       |
+| `reviews.ts`      | Public rating/feedback reads; authenticated review create/update/delete |
 
 #### `src/lib/` — Core Modules
 
@@ -263,6 +265,7 @@ src/
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | **User**               | id, name, email, emailVerified, image, createdAt                                                                             |
 | **User_Preferences**   | id, userId (unique), currency, avatar, theme, isSetupDone                                                                    |
+| **AppReview**          | id, userId, rating, feedback, showFeedback, isAnonymous, createdAt, updatedAt                                                |
 | **Session**            | id, expiresAt, token, userId, ipAddress, userAgent                                                                           |
 | **Account**            | id, accountId, providerId, userId, accessToken, refreshToken, scope, password                                                |
 | **Verification**       | id, identifier, value, expiresAt                                                                                             |
@@ -277,19 +280,20 @@ Enums: `CategoryType` (INCOME, EXPENSE), `SupportedCurrency` (USD, AUD, VND), `B
 
 ### Migrations (`prisma/migrations/`)
 
-| Migration                                          | Purpose                                      |
-| -------------------------------------------------- | -------------------------------------------- |
-| `0001_init`                                        | Initial schema                               |
-| `20260527000000_add_indexes`                       | Composite indexes for query performance      |
-| `20260527054805_create_user_preferences`           | Extract preferences from User into own table |
-| `20260527054900_remove_is_setup_done_from_user`    | Cleanup migrated field                       |
-| `20260621001019_add_budgets`                       | Recurring budget model                       |
-| `20260624085803_add_pending_budgets`               | Pending budget job queue                     |
-| `20260628000000_encrypt_amount_fields`             | AES-GCM encryption of amount fields          |
-| `20260630085807_add_pending_transactions`          | Pending transaction job queue                |
-| `20260630093733_add_transaction_recurrence_fields` | Transaction recurrence fields                |
-| `20261130000000_add_recurring_job_leases`          | Processing leases for recurring jobs         |
-| `20261130150000_add_recurring_job_lease_tokens`    | Attempt-specific lease tokens                |
+| Migration                                          | Purpose                                            |
+| -------------------------------------------------- | -------------------------------------------------- |
+| `0001_init`                                        | Initial schema                                     |
+| `20260527000000_add_indexes`                       | Composite indexes for query performance            |
+| `20260527054805_create_user_preferences`           | Extract preferences from User into own table       |
+| `20260527054900_remove_is_setup_done_from_user`    | Cleanup migrated field                             |
+| `20260621001019_add_budgets`                       | Recurring budget model                             |
+| `20260624085803_add_pending_budgets`               | Pending budget job queue                           |
+| `20260628000000_encrypt_amount_fields`             | AES-GCM encryption of amount fields                |
+| `20260630085807_add_pending_transactions`          | Pending transaction job queue                      |
+| `20260630093733_add_transaction_recurrence_fields` | Transaction recurrence fields                      |
+| `20261130000000_add_recurring_job_leases`          | Processing leases for recurring jobs               |
+| `20261130150000_add_recurring_job_lease_tokens`    | Attempt-specific lease tokens                      |
+| `20261220000000_add_app_reviews`                   | Five-star app reviews and optional public feedback |
 
 ---
 
