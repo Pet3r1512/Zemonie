@@ -1,5 +1,28 @@
 const release_official = [
   {
+    version: "v1.2.6",
+    date: "Dec 21, 2026",
+    tag: "official",
+    changes: [
+      {
+        type: "update",
+        text: "Increased the size of the budget breakdown panel, making it easier to review budget details.",
+      },
+      {
+        type: "update",
+        text: "Improved the mobile experience by making transaction details easier to view with a larger detail window.",
+      },
+      {
+        type: "update",
+        text: "Updated app dependencies to improve security, compatibility, and overall reliability.",
+      },
+      {
+        type: "fix",
+        text: "Resolved various issues and made behind-the-scenes improvements to keep Zemonie running smoothly and reliably.",
+      },
+    ],
+  },
+  {
     version: "v1.2.5",
     date: "Dec 18, 2026",
     tag: "official",
