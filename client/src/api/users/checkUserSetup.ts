@@ -10,9 +10,12 @@ export class SetupCheckError extends Error {
   }
 }
 
-export default async function checkUserSetup(): Promise<{ isSetupDone: boolean }> {
+export default async function checkUserSetup(
+  signal?: AbortSignal,
+): Promise<{ isSetupDone: boolean }> {
   const res = await fetch(`${SERVER_URL}/api/users/me`, {
     credentials: "include",
+    signal,
   });
 
   if (!res.ok) {

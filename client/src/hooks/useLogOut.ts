@@ -5,6 +5,16 @@ import { toast } from "sonner";
 
 const USER_SESSION_STORAGE_KEYS = ["isSetupDone", "currency", "globalCategories"] as const;
 
+function clearUserSessionStorage() {
+  for (const key of USER_SESSION_STORAGE_KEYS) {
+    try {
+      sessionStorage.removeItem(key);
+    } catch (err) {
+      console.error(`Failed to clear session storage key "${key}":`, err);
+    }
+  }
+}
+
 export function useLogout() {
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -19,9 +29,7 @@ export function useLogout() {
     }
 
     queryClient.clear();
-    for (const key of USER_SESSION_STORAGE_KEYS) {
-      sessionStorage.removeItem(key);
-    }
+    clearUserSessionStorage();
     await router.navigate({ to: "/auth/signin" });
   };
 

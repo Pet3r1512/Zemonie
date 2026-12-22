@@ -37,7 +37,7 @@ export default function SidebarFooter({ currUrl }: { currUrl: string }) {
           const isActive = !isLogout && currUrl === item.url;
 
           return (
-            <div key={item.title} onClick={item.title === "Log Out" ? logout : () => {}}>
+            <div key={item.title}>
               <SidebarMenuButton
                 asChild
                 className={cn(
@@ -49,10 +49,17 @@ export default function SidebarFooter({ currUrl }: { currUrl: string }) {
                       : "lg:hover:bg-gray-100 dark:lg:hover:bg-white/[0.06]",
                 )}
               >
-                <Link from="/" to={item.url} className="text-lg font-semibold">
-                  {item.icon}
-                  <span>{item.title}</span>
-                </Link>
+                {isLogout ? (
+                  <button type="button" onClick={logout} className="text-lg font-semibold">
+                    {item.icon}
+                    <span>{item.title}</span>
+                  </button>
+                ) : (
+                  <Link from="/" to={item.url} className="text-lg font-semibold">
+                    {item.icon}
+                    <span>{item.title}</span>
+                  </Link>
+                )}
               </SidebarMenuButton>
             </div>
           );

@@ -85,4 +85,34 @@ describe("useLogout", () => {
     expect(sessionStorage.getItem("isSetupDone")).toBe("true");
     expect(navigate).not.toHaveBeenCalled();
   });
+
+  it("continues clearing storage and navigating when one storage key fails", async () => {
+    logOutEmail.mockResolvedValue({ success: true });
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    const originalRemoveItem = Storage.prototype.removeItem;
+    const removeItem = vi.spyOn(Storage.prototype, "removeItem").mockImplementation(function (
+      this: Storage,
+      key: string,
+    ) {
+      if (key === "isSetupDone") throw new Error("storage blocked");
+      originalRemoveItem.call(this, key);
+    });
+    const { result } = renderLogout();
+
+    await act(async () => {
+      await result.current.logout();
+    });
+
+    expect(removeItem).toHaveBeenCalledTimes(3);
+    expect(consoleError).toHaveBeenCalledWith(
+      'Failed to clear session storage key "isSetupDone":',
+      expect.any(Error),
+    );
+    expect(sessionStorage.getItem("isSetupDone")).toBe("true");
+    expect(sessionStorage.getItem("currency")).toBeNull();
+    expect(sessionStorage.getItem("globalCategories")).toBeNull();
+    expect(queryClient.getQueryData(["balances", "getCurrentBalance"])).toBeUndefined();
+    expect(toastError).not.toHaveBeenCalled();
+    expect(navigate).toHaveBeenCalledWith({ to: "/auth/signin" });
+  });
 });
