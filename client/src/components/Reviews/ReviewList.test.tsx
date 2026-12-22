@@ -22,7 +22,9 @@ vi.mock("@/components/ui/avatar", () => ({
   Avatar: ({ children, ...props }: { children: ReactNode }) => <div {...props}>{children}</div>,
   AvatarImage: (props: { src?: string; alt?: string }) => <img {...props} />,
   AvatarFallback: ({ children, ...props }: { children: ReactNode }) => (
-    <div {...props}>{children}</div>
+    <div data-testid="avatar-fallback" {...props}>
+      {children}
+    </div>
   ),
 }));
 
@@ -74,9 +76,10 @@ describe("ReviewList", () => {
     expect(screen.getByText("Anonymous")).toBeInTheDocument();
     expect(screen.getByText("Private by design.")).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(2);
+    expect(screen.getAllByTestId("avatar-fallback")).toHaveLength(1);
   });
 
-  it("renders remote profile images when an author provides one", async () => {
+  it("renders remote profile images with a fallback when an author provides one", async () => {
     listPublicFeedback.mockResolvedValue([
       makeReview({ author: { displayName: "Ada", avatar: "https://example.com/ada.png" } }),
     ]);
@@ -86,6 +89,7 @@ describe("ReviewList", () => {
     await waitFor(() =>
       expect(container.querySelector("img")).toHaveAttribute("src", "https://example.com/ada.png"),
     );
+    expect(screen.getByTestId("avatar-fallback")).toBeInTheDocument();
   });
 
   it("hides the section without fetching when the curated list is empty", async () => {

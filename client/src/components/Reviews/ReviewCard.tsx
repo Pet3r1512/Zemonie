@@ -21,6 +21,11 @@ export default function ReviewCard({ review }: { review: PublicReview }) {
   const avatar = review.author?.avatar;
   const avatarId = avatar?.replace(/^avatar-/, "");
   const isRemoteAvatar = avatar?.startsWith("http://") || avatar?.startsWith("https://");
+  const avatarFallback = review.author ? (
+    <span className="text-xs font-semibold">{ShortenUserName(displayName)}</span>
+  ) : (
+    <UserRound className="size-4" aria-hidden="true" />
+  );
 
   return (
     <article
@@ -34,19 +39,17 @@ export default function ReviewCard({ review }: { review: PublicReview }) {
       <div className="mt-5 flex items-center gap-3 border-t border-gray-100 pt-4 dark:border-white/8">
         <Avatar className="size-9 bg-gray-100 dark:bg-white/8">
           {isRemoteAvatar ? (
-            <AvatarImage src={avatar ?? undefined} alt="" />
+            <>
+              <AvatarImage src={avatar ?? undefined} alt="" />
+              <AvatarFallback>{avatarFallback}</AvatarFallback>
+            </>
           ) : avatarId ? (
             <svg viewBox="0 0 100 100" className="size-full" aria-hidden="true">
               <use href={`#avatar-${avatarId}`} />
             </svg>
-          ) : null}
-          <AvatarFallback>
-            {review.author ? (
-              <span className="text-xs font-semibold">{ShortenUserName(displayName)}</span>
-            ) : (
-              <UserRound className="size-4" aria-hidden="true" />
-            )}
-          </AvatarFallback>
+          ) : (
+            <AvatarFallback>{avatarFallback}</AvatarFallback>
+          )}
         </Avatar>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-gray-900 dark:text-white">

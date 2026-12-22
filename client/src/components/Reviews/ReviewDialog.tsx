@@ -9,7 +9,7 @@ import {
 import { authClient } from "@/lib/auth-client";
 import { trpc } from "@/lib/trpc";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
 import { formatReviewDate } from "./ReviewCard";
 import ReviewForm from "./ReviewForm";
 import StarRating from "./StarRating";
@@ -18,13 +18,16 @@ import type { OwnReview } from "./types";
 export default function ReviewDialog({
   open,
   onOpenChange,
+  returnFocusRef,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  returnFocusRef?: RefObject<HTMLButtonElement | null>;
 }) {
   const [editingReview, setEditingReview] = useState<OwnReview | null>(null);
   const session = authClient.useSession();
   const userId = session.data?.user.id;
+  const userKey = userId ?? "anonymous";
   const queryKey = trpc.reviews.getMine.queryKey();
   const query = useQuery({
     ...trpc.reviews.getMine.queryOptions(),
@@ -33,20 +36,34 @@ export default function ReviewDialog({
     enabled: open,
   });
 
+  useEffect(() => {
+    setEditingReview(null);
+  }, [userId]);
+
   const handleOpenChange = (nextOpen: boolean) => {
     if (!nextOpen) setEditingReview(null);
     onOpenChange(nextOpen);
   };
 
   const reviews = query.data?.reviews ?? [];
+  const activeEditingReview =
+    editingReview && reviews.some((review) => review.id === editingReview.id)
+      ? editingReview
+      : null;
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
+      <DialogContent
+        className="max-h-[90dvh] overflow-y-auto sm:max-w-lg"
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          returnFocusRef?.current?.focus();
+        }}
+      >
         <DialogHeader>
-          <DialogTitle>{editingReview ? "Edit your review" : "Review Zemonie"}</DialogTitle>
+          <DialogTitle>{activeEditingReview ? "Edit your review" : "Review Zemonie"}</DialogTitle>
           <DialogDescription>
-            {editingReview
+            {activeEditingReview
               ? "Update your rating, feedback, or public attribution."
               : "Share your experience with Zemonie."}
           </DialogDescription>
@@ -64,17 +81,17 @@ export default function ReviewDialog({
           </div>
         )}
 
-        {query.data && editingReview && (
+        {query.data && activeEditingReview && (
           <ReviewForm
-            key={editingReview.id}
-            review={editingReview}
+            key={`${userKey}-${activeEditingReview.id}`}
+            review={activeEditingReview}
             onSaved={() => handleOpenChange(false)}
           />
         )}
 
-        {query.data && !editingReview && (
+        {query.data && !activeEditingReview && (
           <>
-            <ReviewForm key="create-review" onSaved={() => handleOpenChange(false)} />
+            <ReviewForm key={`create-review-${userKey}`} onSaved={() => handleOpenChange(false)} />
 
             {reviews.length > 0 && (
               <section aria-labelledby="previous-reviews-heading" className="space-y-3">

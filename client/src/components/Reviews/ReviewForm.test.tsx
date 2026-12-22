@@ -127,6 +127,30 @@ describe("ReviewForm", () => {
     expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ["reviews", "mine"] });
   });
 
+  it("does not call onSaved for an earlier form after it unmounts", async () => {
+    const user = userEvent.setup();
+    let resolveCreate!: (value: unknown) => void;
+    createReview.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveCreate = resolve;
+        }),
+    );
+    const first = renderForm();
+
+    await user.click(screen.getByRole("radio", { name: "5 stars" }));
+    await user.click(screen.getByRole("button", { name: "Submit review" }));
+    await waitFor(() => expect(createReview).toHaveBeenCalled());
+    first.unmount();
+
+    const second = renderForm();
+    resolveCreate({ success: true });
+
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith("Thanks for your review!"));
+    expect(first.onSaved).not.toHaveBeenCalled();
+    expect(second.onSaved).not.toHaveBeenCalled();
+  });
+
   it("keeps the form available and shows an error when submission fails", async () => {
     const user = userEvent.setup();
     createReview.mockRejectedValueOnce(new Error("Server unavailable"));

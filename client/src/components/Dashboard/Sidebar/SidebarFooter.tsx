@@ -5,7 +5,7 @@ import { useLogout } from "@/hooks/useLogOut";
 import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { CircleUser, LogOut, Settings, Star } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const items = [
   {
@@ -36,6 +36,7 @@ export default function SidebarFooter({ currUrl }: { currUrl: string }) {
   const { logout } = useLogout();
   const currentUrl = useCurrentUrl().currUrl;
   const [reviewOpen, setReviewOpen] = useState(false);
+  const reviewButtonRef = useRef<HTMLButtonElement>(null);
 
   return (
     <>
@@ -62,7 +63,7 @@ export default function SidebarFooter({ currUrl }: { currUrl: string }) {
                   )}
                 >
                   {isReview ? (
-                    <button type="button" onClick={() => setReviewOpen(true)}>
+                    <button ref={reviewButtonRef} type="button" onClick={() => setReviewOpen(true)}>
                       {item.icon}
                       <span>{item.title}</span>
                     </button>
@@ -78,7 +79,11 @@ export default function SidebarFooter({ currUrl }: { currUrl: string }) {
           })}
         </div>
       </section>
-      <ReviewDialog open={reviewOpen} onOpenChange={setReviewOpen} />
+      <ReviewDialog
+        open={reviewOpen}
+        onOpenChange={setReviewOpen}
+        returnFocusRef={reviewButtonRef}
+      />
     </>
   );
 }

@@ -7,7 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { trpc } from "@/lib/trpc";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LoaderCircle } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import StarRating from "./StarRating";
@@ -28,7 +28,14 @@ export default function ReviewForm({
   onSaved: () => void;
 }) {
   const queryClient = useQueryClient();
+  const isActiveRef = useRef(true);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  useEffect(() => {
+    isActiveRef.current = true;
+    return () => {
+      isActiveRef.current = false;
+    };
+  }, []);
   const {
     control,
     register,
@@ -51,7 +58,7 @@ export default function ReviewForm({
       queryClient.invalidateQueries({ queryKey: trpc.reviews.getMine.queryKey() }),
     ]);
     toast.success(message);
-    onSaved();
+    if (isActiveRef.current) onSaved();
   };
   const createMutation = useMutation({
     ...trpc.reviews.create.mutationOptions(),

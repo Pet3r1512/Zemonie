@@ -135,4 +135,29 @@ describe("ReviewDialog", () => {
     expect(await screen.findByText("Create review form")).toBeInTheDocument();
     expect(getMine).toHaveBeenCalledTimes(2);
   });
+
+  it("resets edit mode when the signed-in user changes", async () => {
+    const user = userEvent.setup();
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    getMine.mockResolvedValueOnce({ reviews: [ownReview] }).mockResolvedValueOnce({ reviews: [] });
+    const view = render(
+      <QueryClientProvider client={queryClient}>
+        <ReviewDialog open onOpenChange={vi.fn()} />
+      </QueryClientProvider>,
+    );
+
+    await user.click(await screen.findByRole("button", { name: "Edit review review-1" }));
+    expect(await screen.findByText("Editing review-1")).toBeInTheDocument();
+
+    useSession.mockReturnValue({ data: { user: { id: "user-2" } } });
+    view.rerender(
+      <QueryClientProvider client={queryClient}>
+        <ReviewDialog open onOpenChange={vi.fn()} />
+      </QueryClientProvider>,
+    );
+
+    expect(await screen.findByText("Create review form")).toBeInTheDocument();
+    expect(screen.queryByText("Editing review-1")).not.toBeInTheDocument();
+    expect(screen.queryByText("Helpful and simple")).not.toBeInTheDocument();
+  });
 });
