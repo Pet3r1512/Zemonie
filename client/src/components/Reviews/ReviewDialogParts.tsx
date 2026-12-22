@@ -26,6 +26,7 @@ export function ReviewDialogBody({
   onRetry,
   activeEditingReview,
   userKey,
+  interactionKey,
   onSaved,
   reviews,
   onEdit,
@@ -37,6 +38,7 @@ export function ReviewDialogBody({
   onRetry: () => void;
   activeEditingReview: OwnReview | null;
   userKey: string;
+  interactionKey: number;
   onSaved: () => void;
   reviews: OwnReview[];
   onEdit: (review: OwnReview) => void;
@@ -61,7 +63,7 @@ export function ReviewDialogBody({
   if (activeEditingReview) {
     return (
       <ReviewForm
-        key={`${userKey}-${activeEditingReview.id}`}
+        key={`${userKey}-${interactionKey}-${activeEditingReview.id}`}
         review={activeEditingReview}
         onSaved={onSaved}
       />
@@ -70,7 +72,7 @@ export function ReviewDialogBody({
 
   return (
     <>
-      <ReviewForm key={`create-review-${userKey}`} onSaved={onSaved} />
+      <ReviewForm key={`create-review-${userKey}-${interactionKey}`} onSaved={onSaved} />
       <ReviewHistoryList reviews={reviews} onEdit={onEdit} />
     </>
   );

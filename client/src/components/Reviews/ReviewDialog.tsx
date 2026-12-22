@@ -12,7 +12,8 @@ export default function ReviewDialog({
   onOpenChange: (open: boolean) => void;
   returnFocusRef?: RefObject<HTMLButtonElement | null>;
 }) {
-  const { query, userKey, reviews, activeEditingReview, setEditingReview } = useReviewDialog(open);
+  const { query, userKey, reviews, activeEditingReview, setEditingReview, interactionKey } =
+    useReviewDialog(open);
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (!nextOpen) setEditingReview(null);
@@ -37,6 +38,7 @@ export default function ReviewDialog({
           onRetry={() => query.refetch()}
           activeEditingReview={activeEditingReview}
           userKey={userKey}
+          interactionKey={interactionKey}
           onSaved={() => handleOpenChange(false)}
           reviews={reviews}
           onEdit={setEditingReview}

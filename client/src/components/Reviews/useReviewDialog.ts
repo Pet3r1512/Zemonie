@@ -11,6 +11,14 @@ function getActiveEditingReview(editingReview: OwnReview | null, reviews: OwnRev
 
 export default function useReviewDialog(open: boolean) {
   const [editingReview, setEditingReview] = useState<OwnReview | null>(null);
+  const [interactionKey, setInteractionKey] = useState(0);
+  const [wasOpen, setWasOpen] = useState(open);
+
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setInteractionKey((key) => key + 1);
+  }
+
   const session = authClient.useSession();
   const userId = session.data?.user.id;
   const userKey = userId ?? "anonymous";
@@ -34,5 +42,6 @@ export default function useReviewDialog(open: boolean) {
     reviews,
     activeEditingReview: getActiveEditingReview(editingReview, reviews),
     setEditingReview,
+    interactionKey,
   };
 }

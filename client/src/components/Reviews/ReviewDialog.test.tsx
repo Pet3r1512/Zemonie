@@ -27,11 +27,19 @@ vi.mock("@/lib/auth-client", () => ({
   authClient: { useSession },
 }));
 
-vi.mock("./ReviewForm", () => ({
-  default: ({ review }: { review?: OwnReview }) => (
-    <div>{review ? `Editing ${review.id}` : "Create review form"}</div>
-  ),
-}));
+vi.mock("./ReviewForm", async () => {
+  const { useId } = await import("react");
+  return {
+    default: ({ review }: { review?: OwnReview }) => {
+      const instanceId = useId();
+      return (
+        <div data-testid="review-form" data-instance={instanceId}>
+          {review ? `Editing ${review.id}` : "Create review form"}
+        </div>
+      );
+    },
+  };
+});
 
 const ownReview: OwnReview = {
   id: "review-1",
@@ -218,5 +226,29 @@ describe("ReviewDialog", () => {
     expect(await screen.findByText("Create review form")).toBeInTheDocument();
     expect(screen.queryByText("Editing review-1")).not.toBeInTheDocument();
     expect(screen.queryByText("Helpful and simple")).not.toBeInTheDocument();
+  });
+
+  it("remounts the form when the dialog is closed and reopened", async () => {
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    getMine.mockResolvedValue({ reviews: [] });
+    const onOpenChange = vi.fn();
+    const ui = (isOpen: boolean) => (
+      <QueryClientProvider client={queryClient}>
+        <ReviewDialog open={isOpen} onOpenChange={onOpenChange} />
+      </QueryClientProvider>
+    );
+    const view = render(ui(true));
+
+    expect(await screen.findByText("Create review form")).toBeInTheDocument();
+    const firstInstance = screen.getByTestId("review-form").getAttribute("data-instance");
+
+    view.rerender(ui(false));
+    view.rerender(ui(true));
+
+    await waitFor(() =>
+      expect(screen.getByTestId("review-form").getAttribute("data-instance")).not.toBe(
+        firstInstance,
+      ),
+    );
   });
 });
