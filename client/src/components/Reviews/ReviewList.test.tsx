@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import ReviewList from "./ReviewList";
@@ -90,6 +90,20 @@ describe("ReviewList", () => {
       expect(container.querySelector("img")).toHaveAttribute("src", "https://example.com/ada.png"),
     );
     expect(screen.getByTestId("avatar-fallback")).toBeInTheDocument();
+  });
+
+  it("renders a rating, creation date, and fallback attribution for a blank author name", async () => {
+    const createdAt = "2026-12-01T12:00:00.000Z";
+    listPublicFeedback.mockResolvedValue([
+      makeReview({ createdAt, rating: 1, author: { displayName: "   ", avatar: null } }),
+    ]);
+    render(<ReviewList reviewIds={["review-1"]} />, { wrapper });
+
+    const article = await screen.findByRole("article", { name: "Review by User" });
+    const card = within(article);
+    expect(card.getByRole("img", { name: "1 out of 5 stars" })).toBeInTheDocument();
+    expect(article.querySelector("time")).toHaveAttribute("datetime", createdAt);
+    expect(card.getByTestId("avatar-fallback")).toBeInTheDocument();
   });
 
   it("hides the section without fetching when the curated list is empty", async () => {

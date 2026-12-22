@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useRef, useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import ReviewDialog from "./ReviewDialog";
 import type { OwnReview } from "./types";
@@ -54,6 +55,20 @@ function renderDialog(open = true) {
   return { ...result, rerenderOpen: (isOpen: boolean) => result.rerender(ui(isOpen)) };
 }
 
+function ReviewDialogLauncher() {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  return (
+    <>
+      <button ref={trigger} onClick={() => setOpen(true)}>
+        Open reviews
+      </button>
+      <ReviewDialog open={open} onOpenChange={setOpen} returnFocusRef={trigger} />
+    </>
+  );
+}
+
 describe("ReviewDialog", () => {
   beforeEach(() => {
     getMine.mockReset();
@@ -78,6 +93,50 @@ describe("ReviewDialog", () => {
 
     expect(await screen.findByText("Create review form")).toBeInTheDocument();
     expect(getMine).toHaveBeenCalledTimes(1);
+  });
+
+  it("lets users retry a failed review history request", async () => {
+    const user = userEvent.setup();
+    getMine.mockRejectedValueOnce(new Error("Request failed")).mockResolvedValueOnce({
+      reviews: [ownReview],
+    });
+    renderDialog();
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Could not load your reviews");
+    expect(screen.queryByText("Create review form")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Retry" }));
+
+    expect(await screen.findByText("Helpful and simple")).toBeInTheDocument();
+    expect(screen.getByText("Create review form")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(getMine).toHaveBeenCalledTimes(2);
+  });
+
+  it("returns focus to the launcher and clears edit mode when dismissed with Escape", async () => {
+    const user = userEvent.setup();
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    getMine.mockResolvedValue({ reviews: [ownReview] });
+    render(
+      <QueryClientProvider client={queryClient}>
+        <ReviewDialogLauncher />
+      </QueryClientProvider>,
+    );
+    const launcher = screen.getByRole("button", { name: "Open reviews" });
+
+    await user.click(launcher);
+    await user.click(await screen.findByRole("button", { name: "Edit review review-1" }));
+    expect(screen.getByRole("dialog", { name: "Edit your review" })).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(launcher).toHaveFocus());
+
+    await user.keyboard("{Enter}");
+
+    expect(await screen.findByText("Create review form")).toBeInTheDocument();
+    expect(screen.queryByText("Editing review-1")).not.toBeInTheDocument();
   });
 
   it("always shows create mode alongside previous reviews", async () => {

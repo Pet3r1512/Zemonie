@@ -137,6 +137,45 @@ describe("reviewsRouter", () => {
       expect(prismaMock.appReview.findMany).not.toHaveBeenCalled();
     });
 
+    it("accepts six IDs and omits unavailable reviews after normalizing IDs", async () => {
+      const createdAt = new Date("2026-12-19T10:00:00.000Z");
+      prismaMock.appReview.findMany.mockResolvedValue([
+        {
+          id: "review-2",
+          rating: 3,
+          feedback: "Easy to use",
+          isAnonymous: false,
+          createdAt,
+          user: { name: "  ", image: null },
+        },
+      ]);
+
+      await expect(
+        caller().listPublicFeedback(["missing", " review-2 ", "review-2", "a", "b", "c"]),
+      ).resolves.toEqual([
+        {
+          id: "review-2",
+          rating: 3,
+          feedback: "Easy to use",
+          createdAt: createdAt.toISOString(),
+          author: { displayName: "User", avatar: null },
+        },
+      ]);
+
+      expect(prismaMock.appReview.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({ id: { in: ["missing", "review-2", "a", "b", "c"] } }),
+        }),
+      );
+    });
+
+    it("rejects a whitespace-only curated ID before querying the database", async () => {
+      await expect(caller().listPublicFeedback(["review-1", "   "])).rejects.toMatchObject({
+        code: "BAD_REQUEST",
+      });
+      expect(prismaMock.appReview.findMany).not.toHaveBeenCalled();
+    });
+
     it("rejects more than six curated review IDs", async () => {
       const reviewIds = Array.from({ length: 7 }, (_, index) => `review-${index}`);
 
@@ -204,6 +243,13 @@ describe("reviewsRouter", () => {
   });
 
   describe("create", () => {
+    it("rejects unauthenticated requests before creating reviews", async () => {
+      authMock.api.getSession.mockResolvedValue(null);
+
+      await expect(caller().create({ rating: 5 })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+      expect(prismaMock.appReview.create).not.toHaveBeenCalled();
+    });
+
     it("trims feedback, applies defaults, and returns success", async () => {
       await expect(
         caller().create({ rating: 5, feedback: "  Great app  ", showFeedback: true }),
@@ -301,6 +347,45 @@ describe("reviewsRouter", () => {
       expect(prismaMock.appReview.update.mock.calls[0][0].data).not.toHaveProperty("updatedAt");
       expect(prismaMock.appReview.create).not.toHaveBeenCalled();
       expect(prismaMock.appReview.deleteMany).not.toHaveBeenCalled();
+    });
+
+    it("clears written feedback and public display when saving a rating-only edit", async () => {
+      prismaMock.appReview.findFirst.mockResolvedValue({ id: "review-1" });
+
+      await expect(
+        caller().updateMine({ reviewId: "review-1", rating: 5, feedback: "  " }),
+      ).resolves.toEqual({ success: true });
+      expect(prismaMock.appReview.update).toHaveBeenCalledWith({
+        where: { id: "review-1" },
+        data: { rating: 5, feedback: null, showFeedback: false, isAnonymous: false },
+      });
+    });
+
+    it.each([
+      ["an empty review ID", { reviewId: "", rating: 5 }],
+      ["a fractional rating", { reviewId: "review-1", rating: 4.5 }],
+      [
+        "written feedback without consent",
+        { reviewId: "review-1", rating: 5, feedback: "Written feedback", showFeedback: false },
+      ],
+      [
+        "feedback longer than 500 characters",
+        { reviewId: "review-1", rating: 5, feedback: "a".repeat(501), showFeedback: true },
+      ],
+    ])("rejects %s before accessing the database", async (_case, input) => {
+      await expect(caller().updateMine(input)).rejects.toMatchObject({ code: "BAD_REQUEST" });
+      expect(prismaMock.appReview.findFirst).not.toHaveBeenCalled();
+      expect(prismaMock.appReview.update).not.toHaveBeenCalled();
+    });
+
+    it("rejects unauthenticated requests before looking up a review to edit", async () => {
+      authMock.api.getSession.mockResolvedValue(null);
+
+      await expect(caller().updateMine({ reviewId: "review-1", rating: 5 })).rejects.toMatchObject({
+        code: "UNAUTHORIZED",
+      });
+      expect(prismaMock.appReview.findFirst).not.toHaveBeenCalled();
+      expect(prismaMock.appReview.update).not.toHaveBeenCalled();
     });
 
     it("rejects a review owned by another user", async () => {

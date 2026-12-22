@@ -193,6 +193,56 @@ describe("ReviewForm", () => {
     expect(createReview).not.toHaveBeenCalled();
   });
 
+  it("removes public feedback when an edit leaves only whitespace", async () => {
+    const user = userEvent.setup();
+    renderForm(ownReview);
+
+    await user.clear(screen.getByLabelText("Feedback (optional)"));
+    await user.type(screen.getByLabelText("Feedback (optional)"), "   ");
+    expect(screen.queryByRole("checkbox", { name: /consent/i })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Save review" }));
+
+    await waitFor(() =>
+      expect(updateReview).toHaveBeenCalledWith(
+        {
+          reviewId: ownReview.id,
+          rating: ownReview.rating,
+          feedback: undefined,
+          showFeedback: false,
+          isAnonymous: false,
+        },
+        expect.anything(),
+      ),
+    );
+  });
+
+  it("prevents another save or a delete while an update is pending", async () => {
+    const user = userEvent.setup();
+    let finishUpdate!: () => void;
+    updateReview.mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          finishUpdate = resolve;
+        }),
+    );
+    const { onSaved } = renderForm(ownReview);
+
+    await user.click(screen.getByRole("button", { name: "Save review" }));
+
+    const save = await screen.findByRole("button", { name: "Saving…" });
+    const remove = screen.getByRole("button", { name: "Delete review" });
+    expect(save).toBeDisabled();
+    expect(remove).toBeDisabled();
+    await user.click(save);
+    await user.click(remove);
+    expect(updateReview).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText("Delete this review permanently?")).not.toBeInTheDocument();
+    expect(onSaved).not.toHaveBeenCalled();
+
+    finishUpdate();
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+  });
+
   it("asks for confirmation before deleting and supports cancel", async () => {
     const user = userEvent.setup();
     renderForm(ownReview);
