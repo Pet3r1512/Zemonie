@@ -28,8 +28,7 @@ A Gen Z-focused money management app — monorepo with client (React SPA) and se
 | File                    | Purpose                                                                      |
 | ----------------------- | ---------------------------------------------------------------------------- |
 | `vite.config.ts`        | Vite config (TanStack Router plugin, React plugin, Cloudflare plugin, proxy) |
-| `vitest.config.ts`      | Vitest test runner config                                                    |
-| `vitest.workspace.ts`   | Vitest workspace (Chromium, Firefox, WebKit browser projects)                |
+| `vitest.config.ts`      | Vitest test runner config and browser projects (Chromium, Firefox, WebKit)   |
 | `wrangler.toml`         | Cloudflare Workers production deployment config                              |
 | `wrangler.staging.toml` | Cloudflare Workers staging deployment config                                 |
 | `tsconfig.app.json`     | TypeScript config for app source (`src/`)                                    |
@@ -319,12 +318,12 @@ Enums: `CategoryType` (INCOME, EXPENSE), `SupportedCurrency` (USD, AUD, VND), `B
 
 Tests are co-located with source as `*.test.ts` / `*.test.tsx`.
 
-| Suite                 | Location                     | Runner                                          |
-| --------------------- | ---------------------------- | ----------------------------------------------- |
-| Client component/unit | `client/src/**`              | Vitest + React Testing Library (jsdom)          |
-| Client E2E            | `client/e2e/`                | Playwright (`signin.spec.ts`, `signup.spec.ts`) |
-| Storybook browser     | `client/vitest.workspace.ts` | Playwright projects: Chromium, Firefox, WebKit  |
-| Server unit           | `server/src/**`              | Vitest (`environment: "node"`)                  |
+| Suite                 | Location                  | Runner                                          |
+| --------------------- | ------------------------- | ----------------------------------------------- |
+| Client component/unit | `client/src/**`           | Vitest + React Testing Library (jsdom)          |
+| Client E2E            | `client/e2e/`             | Playwright (`signin.spec.ts`, `signup.spec.ts`) |
+| Storybook browser     | `client/vitest.config.ts` | Playwright projects: Chromium, Firefox, WebKit  |
+| Server unit           | `server/src/**`           | Vitest (`environment: "node"`)                  |
 
 Commands: `pnpm --dir client test`, `pnpm --dir client coverage`,
 `pnpm --dir client exec playwright test`, `pnpm --dir server test`.
