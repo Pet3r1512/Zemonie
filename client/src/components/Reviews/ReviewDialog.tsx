@@ -1,18 +1,9 @@
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { authClient } from "@/lib/auth-client";
 import { trpc } from "@/lib/trpc";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState, type RefObject } from "react";
-import formatReviewDate from "./formatReviewDate";
-import ReviewForm from "./ReviewForm";
-import StarRating from "./StarRating";
+import { ReviewDialogBody, ReviewDialogHeader } from "./ReviewDialogParts";
 import type { OwnReview } from "./types";
 
 export default function ReviewDialog({
@@ -60,89 +51,19 @@ export default function ReviewDialog({
           returnFocusRef?.current?.focus();
         }}
       >
-        <DialogHeader>
-          <DialogTitle>{activeEditingReview ? "Edit your review" : "Review Zemonie"}</DialogTitle>
-          <DialogDescription>
-            {activeEditingReview
-              ? "Update your rating, feedback, or public attribution."
-              : "Share your experience with Zemonie."}
-          </DialogDescription>
-        </DialogHeader>
-
-        {(query.isLoading || query.isFetching) && !query.data && (
-          <p role="status">Loading your reviews…</p>
-        )}
-        {query.isError && !query.isFetching && (
-          <div role="alert" className="space-y-3 text-sm">
-            <p>Could not load your reviews. Please try again.</p>
-            <Button type="button" variant="outline" onClick={() => query.refetch()}>
-              Retry
-            </Button>
-          </div>
-        )}
-
-        {query.data && activeEditingReview && (
-          <ReviewForm
-            key={`${userKey}-${activeEditingReview.id}`}
-            review={activeEditingReview}
-            onSaved={() => handleOpenChange(false)}
-          />
-        )}
-
-        {query.data && !activeEditingReview && (
-          <>
-            <ReviewForm key={`create-review-${userKey}`} onSaved={() => handleOpenChange(false)} />
-
-            {reviews.length > 0 && (
-              <section aria-labelledby="previous-reviews-heading" className="space-y-3">
-                <h3 id="previous-reviews-heading" className="text-sm font-semibold">
-                  Your previous reviews
-                </h3>
-                <div className="space-y-3">
-                  {reviews.map((review) => (
-                    <article
-                      key={review.id}
-                      className="rounded-lg border border-gray-200 p-3 dark:border-white/12"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <StarRating value={review.rating} readOnly />
-                          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                            <time dateTime={review.createdAt}>
-                              {formatReviewDate(review.createdAt)}
-                            </time>
-                            {review.updatedAt !== review.createdAt && (
-                              <span>
-                                {" · "}Edited{" "}
-                                <time dateTime={review.updatedAt}>
-                                  {formatReviewDate(review.updatedAt)}
-                                </time>
-                              </span>
-                            )}
-                          </p>
-                        </div>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          aria-label={`Edit review ${review.id}`}
-                          onClick={() => setEditingReview(review)}
-                        >
-                          Edit
-                        </Button>
-                      </div>
-                      {review.feedback && (
-                        <p className="mt-3 whitespace-pre-wrap text-sm text-gray-700 dark:text-gray-300">
-                          {review.feedback}
-                        </p>
-                      )}
-                    </article>
-                  ))}
-                </div>
-              </section>
-            )}
-          </>
-        )}
+        <ReviewDialogHeader isEditing={Boolean(activeEditingReview)} />
+        <ReviewDialogBody
+          hasData={Boolean(query.data)}
+          isLoading={query.isLoading}
+          isFetching={query.isFetching}
+          isError={query.isError}
+          onRetry={() => query.refetch()}
+          activeEditingReview={activeEditingReview}
+          userKey={userKey}
+          onSaved={() => handleOpenChange(false)}
+          reviews={reviews}
+          onEdit={setEditingReview}
+        />
       </DialogContent>
     </Dialog>
   );
