@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -28,5 +28,30 @@ describe("SidebarFooter", () => {
     await user.click(screen.getByRole("button", { name: "Log Out" }));
 
     expect(logout).toHaveBeenCalledOnce();
+  });
+
+  it("allows keyboard logout without submitting a containing form", async () => {
+    const user = userEvent.setup();
+    const submit = vi.fn((event: FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={submit}>
+        <SidebarFooter currUrl="/dashboard" />
+      </form>,
+    );
+
+    screen.getByRole("button", { name: "Log Out" }).focus();
+    await user.keyboard("{Enter}");
+
+    expect(logout).toHaveBeenCalledOnce();
+    expect(submit).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["Settings", "/dashboard/settings"],
+    ["Profile", "/dashboard/profile"],
+  ])("keeps %s as a navigation link", (label, href) => {
+    render(<SidebarFooter currUrl="/dashboard" />);
+
+    expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
   });
 });

@@ -21,7 +21,7 @@ describe("useLogout", () => {
   let queryClient: QueryClient;
 
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
     sessionStorage.clear();
     queryClient = new QueryClient();
     queryClient.setQueryData(["auth", "session"], { user: { id: "user-1" } });
@@ -66,6 +66,37 @@ describe("useLogout", () => {
     expect(sessionStorage.getItem("globalCategories")).toBeNull();
     expect(toastError).not.toHaveBeenCalled();
     expect(navigate).toHaveBeenCalledWith({ to: "/auth/signin" });
+  });
+
+  it("waits for sign-out and clears user data before redirecting", async () => {
+    let confirmSignOut!: () => void;
+    logOutEmail.mockReturnValue(
+      new Promise<void>((resolve) => {
+        confirmSignOut = resolve;
+      }),
+    );
+    sessionStorage.setItem("unrelated", "keep");
+    navigate.mockImplementation(() => {
+      expect(queryClient.getQueryCache().getAll()).toHaveLength(0);
+      expect(sessionStorage.getItem("isSetupDone")).toBeNull();
+      expect(sessionStorage.getItem("currency")).toBeNull();
+      expect(sessionStorage.getItem("globalCategories")).toBeNull();
+      expect(sessionStorage.getItem("unrelated")).toBe("keep");
+    });
+    const { result } = renderLogout();
+
+    await act(async () => {
+      const logout = result.current.logout();
+
+      expect(queryClient.getQueryData(["balances", "getCurrentBalance"])).toEqual({ balance: 100 });
+      expect(sessionStorage.getItem("currency")).toBe("AUD");
+      expect(navigate).not.toHaveBeenCalled();
+
+      confirmSignOut();
+      await logout;
+    });
+
+    expect(navigate).toHaveBeenCalledExactlyOnceWith({ to: "/auth/signin" });
   });
 
   it("keeps the user signed in and shows an error when the logout request fails", async () => {
