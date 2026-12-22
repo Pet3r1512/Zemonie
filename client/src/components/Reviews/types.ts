@@ -18,3 +18,10 @@ export type OwnReview = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type ReviewFormValues = {
+  rating: number;
+  feedback: string;
+  showFeedback: boolean;
+  isAnonymous: boolean;
+};

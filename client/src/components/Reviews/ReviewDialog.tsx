@@ -10,7 +10,7 @@ import { authClient } from "@/lib/auth-client";
 import { trpc } from "@/lib/trpc";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState, type RefObject } from "react";
-import { formatReviewDate } from "./ReviewCard";
+import formatReviewDate from "./formatReviewDate";
 import ReviewForm from "./ReviewForm";
 import StarRating from "./StarRating";
 import type { OwnReview } from "./types";

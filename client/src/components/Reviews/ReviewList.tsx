@@ -1,10 +1,8 @@
 import AvatarSprites from "@/components/Dashboard/Setup/AvatarSprites";
 import { trpc } from "@/lib/trpc";
 import { useQuery } from "@tanstack/react-query";
+import { FEATURED_REVIEW_IDS } from "./constants";
 import ReviewCard from "./ReviewCard";
-
-// Paste curated AppReview IDs here; an empty list hides the section.
-export const FEATURED_REVIEW_IDS: string[] = [];
 
 export default function ReviewList({
   reviewIds = FEATURED_REVIEW_IDS,

@@ -1,18 +1,9 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import ShortenUserName from "@/helpers/shortenUserName";
 import { UserRound } from "lucide-react";
+import formatReviewDate from "./formatReviewDate";
 import StarRating from "./StarRating";
 import type { PublicReview } from "./types";
-
-const dateFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-});
-
-export function formatReviewDate(date: string) {
-  return dateFormatter.format(new Date(date));
-}
 
 export default function ReviewCard({ review }: { review: PublicReview }) {
   const displayName = review.author
