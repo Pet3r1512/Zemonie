@@ -95,8 +95,8 @@ model Category {
 model Transaction {
   id                  String               @id @default(cuid())
   userId              String
-  cardId              String
-  card                Card                 @relation(fields: [cardId], references: [id])
+  cardId              String?
+  card                Card?                @relation(fields: [cardId], references: [id])
   categoryId          Int?
   amount              String
   currency            SupportedCurrency    @default(AUD)
