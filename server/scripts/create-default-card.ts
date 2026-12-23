@@ -1,8 +1,17 @@
 import { PrismaNeon } from "@prisma/adapter-neon";
-import { PrismaClient } from "@prisma/client";
+import {
+  PrismaClient,
+  type CategoryType,
+  type TransferType,
+  type TransactionType,
+} from "@prisma/client";
+import { readAmount, writeAmount } from "@/lib/crypto";
 import { pathToFileURL } from "node:url";
 
-const defaultCardId = (userId: string) => `default-card-${userId}`;
+const DEFAULT_CARD_ID_PREFIX = "default-card-";
+const defaultCardId = (userId: string) => `${DEFAULT_CARD_ID_PREFIX}${userId}`;
+const openingBalanceId = (userId: string) => `opening-balance-${userId}`;
+const BALANCE_TOLERANCE = 1e-8;
 
 const DEFAULT_CARD = {
   name: "Default card",
@@ -17,7 +26,39 @@ export type MigrationSummary = {
   usersProcessed: number;
   cardsCreated: number;
   transactionsAssigned: number;
+  openingBalancesCreated: number;
 };
+
+type BalanceTransaction = {
+  id: string;
+  amount: string;
+  type: TransactionType;
+  transferType: TransferType | null;
+  category: { type: CategoryType } | null;
+};
+
+function signedTransactionAmount(transaction: BalanceTransaction, amount: number) {
+  if (transaction.type === "OPENING_BALANCE") return amount;
+
+  if (transaction.type === "TRANSFER") {
+    if (transaction.transferType === "IN") return amount;
+    if (transaction.transferType === "OUT") return -amount;
+    throw new Error(`Transaction ${transaction.id} has an invalid transfer type`);
+  }
+
+  return transaction.category?.type === "INCOME" ? amount : -amount;
+}
+
+async function calculateRepresentedBalance(transactions: BalanceTransaction[]) {
+  let total = 0;
+
+  for (const transaction of transactions) {
+    const amount = await readAmount(transaction.amount);
+    total += signedTransactionAmount(transaction, amount);
+  }
+
+  return total;
+}
 
 async function assertEveryUserHasActiveMainCard(prisma: PrismaClient) {
   const usersWithoutActiveMain = await prisma.user.count({
@@ -157,6 +198,75 @@ export async function migrateExistingUsersToDefaultCards(
     transactionsAssigned += result.count;
   }
 
+  const defaultCards = await prisma.card.findMany({
+    where: {
+      id: { startsWith: DEFAULT_CARD_ID_PREFIX },
+    },
+    select: {
+      id: true,
+      userId: true,
+      currency: true,
+      user: {
+        select: {
+          createdAt: true,
+          balances: {
+            select: { amount: true },
+            take: 1,
+          },
+        },
+      },
+    },
+  });
+
+  let openingBalancesCreated = 0;
+
+  for (const card of defaultCards) {
+    if (card.id !== defaultCardId(card.userId)) continue;
+
+    const balance = card.user.balances[0];
+    if (!balance) continue;
+
+    const storedBalance = await readAmount(balance.amount);
+
+    const transactions = await prisma.transaction.findMany({
+      where: { userId: card.userId },
+      select: {
+        id: true,
+        amount: true,
+        type: true,
+        transferType: true,
+        category: { select: { type: true } },
+      },
+    });
+
+    const representedBalance = await calculateRepresentedBalance(transactions);
+    const residual = storedBalance - representedBalance;
+
+    if (Math.abs(residual) < BALANCE_TOLERANCE) continue;
+
+    await prisma.transaction.upsert({
+      where: { id: openingBalanceId(card.userId) },
+      update: {
+        cardId: card.id,
+        currency: card.currency,
+        amount: await writeAmount(residual),
+      },
+      create: {
+        id: openingBalanceId(card.userId),
+        userId: card.userId,
+        cardId: card.id,
+        categoryId: null,
+        amount: await writeAmount(residual),
+        currency: card.currency,
+        type: "OPENING_BALANCE",
+        description: null,
+        createdAt: card.user.createdAt,
+      },
+    });
+
+    openingBalancesCreated++;
+  }
+
   await assertEveryUserHasActiveMainCard(prisma);
   await assertNoCrossUserCardAssignments(prisma);
 
@@ -174,6 +284,7 @@ export async function migrateExistingUsersToDefaultCards(
     usersProcessed: users.length,
     cardsCreated,
     transactionsAssigned,
+    openingBalancesCreated,
   };
 }
 
@@ -181,6 +292,10 @@ async function main() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     throw new Error("DATABASE_URL is not defined");
+  }
+
+  if (!process.env.ENCRYPTION_KEY) {
+    throw new Error("ENCRYPTION_KEY is not defined");
   }
 
   const prisma = new PrismaClient({
@@ -191,7 +306,7 @@ async function main() {
     console.log("Starting create default cards...");
     const summary = await migrateExistingUsersToDefaultCards(prisma);
     console.log(
-      `Done. Checked ${summary.usersProcessed} user(s), created ${summary.cardsCreated} default card(s), assigned ${summary.transactionsAssigned} transaction(s).`,
+      `Done. Checked ${summary.usersProcessed} user(s), created ${summary.cardsCreated} default card(s), assigned ${summary.transactionsAssigned} transaction(s), created ${summary.openingBalancesCreated} opening balance(s).`,
     );
   } finally {
     await prisma.$disconnect();
