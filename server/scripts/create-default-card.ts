@@ -38,6 +38,21 @@ async function assertEveryUserHasActiveMainCard(prisma: PrismaClient) {
   }
 }
 
+async function assertNoCrossUserCardAssignments(prisma: PrismaClient) {
+  const [result] = await prisma.$queryRaw<{ hasMismatch: boolean }[]>`
+    SELECT EXISTS (
+      SELECT 1
+      FROM "Transaction" t
+      JOIN "Card" c ON c.id = t."cardId"
+      WHERE t."userId" <> c."userId"
+    ) AS "hasMismatch"
+  `;
+
+  if (result?.hasMismatch) {
+    throw new Error("Found transaction(s) assigned to another user's card");
+  }
+}
+
 export async function migrateExistingUsersToDefaultCards(
   prisma: PrismaClient,
 ): Promise<MigrationSummary> {
@@ -140,22 +155,6 @@ export async function migrateExistingUsersToDefaultCards(
     });
 
     transactionsAssigned += result.count;
-  }
-
-  // oxlint-disable-next-line unicorn/consistent-function-scoping no-shadow
-  async function assertNoCrossUserCardAssignments(prisma: PrismaClient) {
-    const [result] = await prisma.$queryRaw<{ hasMismatch: boolean }[]>`
-    SELECT EXISTS (
-      SELECT 1
-      FROM "Transaction" t
-      JOIN "Card" c ON c.id = t."cardId"
-      WHERE t."userId" <> c."userId"
-    ) AS "hasMismatch"
-  `;
-
-    if (result?.hasMismatch) {
-      throw new Error("Found transaction(s) assigned to another user's card");
-    }
   }
 
   await assertEveryUserHasActiveMainCard(prisma);
