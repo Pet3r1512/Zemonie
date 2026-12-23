@@ -16,6 +16,7 @@ const DEFAULT_CARD = {
 export type MigrationSummary = {
   usersProcessed: number;
   cardsCreated: number;
+  transactionsAssigned: number;
 };
 
 async function assertEveryUserHasActiveMainCard(prisma: PrismaClient) {
@@ -57,28 +58,6 @@ export async function migrateExistingUsersToDefaultCards(
     },
   });
 
-  if (users.length === 0) {
-    await assertEveryUserHasActiveMainCard(prisma);
-    return { usersProcessed: 0, cardsCreated: 0 };
-  }
-
-  const cards = users.map((user) => ({
-    id: defaultCardId(user.id),
-    userId: user.id,
-    name: DEFAULT_CARD.name,
-    description: DEFAULT_CARD.description,
-    color: DEFAULT_CARD.color,
-    currency: user.balances[0]?.currency ?? user.userPreferences[0]?.currency ?? "AUD",
-    isMain: DEFAULT_CARD.isMain,
-    isArchived: DEFAULT_CARD.isArchived,
-    archivedAt: DEFAULT_CARD.archivedAt,
-  }));
-
-  await prisma.card.createMany({
-    data: cards,
-    skipDuplicates: true,
-  });
-
   let cardsCreated = 0;
 
   for (const user of users) {
@@ -114,11 +93,66 @@ export async function migrateExistingUsersToDefaultCards(
     });
   }
 
+  const usersWithUnassignedTransactions = await prisma.user.findMany({
+    where: {
+      transactions: {
+        some: {
+          cardId: null,
+        },
+      },
+    },
+    select: {
+      id: true,
+    },
+  });
+
+  let transactionsAssigned = 0;
+
+  for (const user of usersWithUnassignedTransactions) {
+    const cardId = defaultCardId(user.id);
+
+    const defaultCard = await prisma.card.findUnique({
+      where: { id: cardId },
+      select: { id: true, userId: true },
+    });
+
+    if (!defaultCard) {
+      throw new Error(`User ${user.id} has unassigned transactions but no default card`);
+    }
+
+    if (defaultCard.userId !== user.id) {
+      throw new Error(`Default card ownership mismatch for user ${user.id}`);
+    }
+
+    const result = await prisma.transaction.updateMany({
+      where: {
+        userId: user.id,
+        cardId: null,
+      },
+      data: {
+        cardId,
+      },
+    });
+
+    transactionsAssigned += result.count;
+  }
+
   await assertEveryUserHasActiveMainCard(prisma);
+
+  const unassignedCount = await prisma.transaction.count({
+    where: {
+      cardId: null,
+    },
+  });
+
+  if (unassignedCount > 0) {
+    throw new Error(`${unassignedCount} transaction(s) still have no card`);
+  }
 
   return {
     usersProcessed: users.length,
     cardsCreated,
+    transactionsAssigned,
   };
 }
 
@@ -136,7 +170,7 @@ async function main() {
     console.log("Starting create default cards...");
     const summary = await migrateExistingUsersToDefaultCards(prisma);
     console.log(
-      `Done. Checked ${summary.usersProcessed} user(s), created ${summary.cardsCreated} default card(s).`,
+      `Done. Checked ${summary.usersProcessed} user(s), created ${summary.cardsCreated} default card(s), assigned ${summary.transactionsAssigned} transaction(s).`,
     );
   } finally {
     await prisma.$disconnect();
