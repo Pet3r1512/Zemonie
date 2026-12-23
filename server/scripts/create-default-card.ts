@@ -70,8 +70,13 @@ export async function migrateExistingUsersToDefaultCards(
         },
         select: {
           id: true,
+          userId: true,
         },
       });
+
+      if (existing && existing.userId !== user.id) {
+        throw new Error(`Default card ownership mismatch for user ${user.id}`);
+      }
 
       await tx.card.upsert({
         where: { id: cardId },
