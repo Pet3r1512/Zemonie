@@ -108,7 +108,7 @@ model Transaction {
   pendingTransactions PendingTransaction[]
   description         String?
   createdAt           DateTime             @default(now())
-  type                TrasactionType       @default(STANDARD)
+  type                TransactionType       @default(STANDARD)
 
   transferGroupId String?
   transferType    TransferType?
@@ -127,7 +127,7 @@ model Transaction {
   @@index([userId, type])
 }
 
-enum TrasactionType {
+enum TransactionType {
   STANDARD
   OPENING_BALANCE
   TRANSFER
