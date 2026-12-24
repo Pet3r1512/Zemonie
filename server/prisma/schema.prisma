@@ -9,22 +9,23 @@ datasource db {
 }
 
 model User {
-  id              String             @id
-  name            String
-  email           String             @unique
-  emailVerified   Boolean
-  image           String?
-  createdAt       DateTime           @default(now())
-  updatedAt       DateTime           @updatedAt
-  transactions    Transaction[]
-  accounts        Account[]
-  sessions        Session[]
-  categories      Category[]
-  balances        Balance[]
-  budgets Budget[]
-  pendingBudgets PendingBudget[]
+  id                  String               @id
+  name                String
+  email               String               @unique
+  emailVerified       Boolean
+  image               String?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  transactions        Transaction[]
+  accounts            Account[]
+  sessions            Session[]
+  categories          Category[]
+  balances            Balance[]
+  budgets             Budget[]
+  pendingBudgets      PendingBudget[]
   pendingTransactions PendingTransaction[]
-  userPreferences User_Preferences[]
+  userPreferences     User_Preferences[]
+  cards               Card[]
 
   @@map("user")
 }
@@ -84,7 +85,7 @@ model Category {
   description  String?
   user         User?         @relation(fields: [userId], references: [id])
   transactions Transaction[]
-  budgets Budget[]
+  budgets      Budget[]
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 
@@ -92,23 +93,49 @@ model Category {
 }
 
 model Transaction {
-  id          String            @id @default(cuid())
-  userId      String
-  categoryId  Int?
-  amount      String
-  currency    SupportedCurrency @default(AUD)
-  isRecurring Boolean @default(false)
-  recurringDay Int?
+  id                  String               @id @default(cuid())
+  userId              String
+  cardId              String?
+  card                Card?                @relation(fields: [cardId], references: [id])
+  categoryId          Int?
+  amount              String
+  currency            SupportedCurrency    @default(AUD)
+  isRecurring         Boolean              @default(false)
+  recurringDay        Int?
   parentTransactionId String?
-  parentTransaction   Transaction?  @relation("TransactionRecurrence", fields: [parentTransactionId], references: [id])
-  childTransaction     Transaction[] @relation("TransactionRecurrence")
+  parentTransaction   Transaction?         @relation("TransactionRecurrence", fields: [parentTransactionId], references: [id])
+  childTransaction    Transaction[]        @relation("TransactionRecurrence")
   pendingTransactions PendingTransaction[]
-  description String?
-  createdAt   DateTime          @default(now())
-  user        User              @relation(fields: [userId], references: [id])
-  category    Category?         @relation(fields: [categoryId], references: [id])
+  description         String?
+  createdAt           DateTime             @default(now())
+  type                TransactionType       @default(STANDARD)
+
+  transferGroupId String?
+  transferType    TransferType?
+
+  transferPeerId String?      @unique
+  transferPeer   Transaction? @relation("TransferPair", fields: [transferPeerId], references: [id], onDelete: SetNull)
+  transferPeerOf Transaction? @relation("TransferPair")
+
+  user     User      @relation(fields: [userId], references: [id])
+  category Category? @relation(fields: [categoryId], references: [id])
+
   @@index([userId, createdAt])
   @@index([userId, categoryId])
+  @@index([transferGroupId])
+  @@index([cardId, createdAt])
+  @@index([userId, type])
+}
+
+enum TransactionType {
+  STANDARD
+  OPENING_BALANCE
+  TRANSFER
+}
+
+enum TransferType {
+  IN
+  OUT
 }
 
 enum CategoryType {
@@ -138,7 +165,7 @@ model User_Preferences {
   theme       String            @default("light")
   isSetupDone Boolean           @default(false)
   createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt @default(now())
+  updatedAt   DateTime          @default(now()) @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
@@ -153,28 +180,28 @@ enum BudgetDuration {
 }
 
 model Budget {
-  id String @id @default(cuid())
-  userId String
-  categoryId Int?
-  name String?
-  amount String
-  currency SupportedCurrency @default(AUD)
-  duration BudgetDuration @default(MONTH_1)
-  isRecurring Boolean @default(false)
-  isRollOver Boolean @default(false)
-  startDate DateTime
-  endDate DateTime
+  id          String            @id @default(cuid())
+  userId      String
+  categoryId  Int?
+  name        String?
+  amount      String
+  currency    SupportedCurrency @default(AUD)
+  duration    BudgetDuration    @default(MONTH_1)
+  isRecurring Boolean           @default(false)
+  isRollOver  Boolean           @default(false)
+  startDate   DateTime
+  endDate     DateTime
 
   parentBudgetId String?
-  parentBudget Budget? @relation("BudgetRecurrence", fields: [parentBudgetId], references: [id])
-  childBudget Budget[] @relation("BudgetRecurrence")
+  parentBudget   Budget?  @relation("BudgetRecurrence", fields: [parentBudgetId], references: [id])
+  childBudget    Budget[] @relation("BudgetRecurrence")
 
   pendingBudgets PendingBudget[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   category Category? @relation(fields: [categoryId], references: [id])
 
   @@index([userId])
@@ -190,20 +217,20 @@ enum PendingJobStatus {
 }
 
 model PendingBudget {
-  id String @id @default(cuid())
-  userId String
+  id       String @id @default(cuid())
+  userId   String
   budgetId String
 
   status PendingJobStatus @default(PENDING)
 
-  scheduledAt DateTime
-  processedAt DateTime?
-  failedAt DateTime?
-  failReason String?
+  scheduledAt  DateTime
+  processedAt  DateTime?
+  failedAt     DateTime?
+  failReason   String?
   processingAt DateTime?
-  leaseToken String?
+  leaseToken   String?
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   budget Budget @relation(fields: [budgetId], references: [id], onDelete: Cascade)
 
   @@index([status, scheduledAt])
@@ -211,22 +238,45 @@ model PendingBudget {
 }
 
 model PendingTransaction {
-  id String @id @default(cuid())
-  userId String
+  id            String @id @default(cuid())
+  userId        String
   transactionId String
 
   status PendingJobStatus @default(PENDING)
 
-  scheduledAt DateTime
-  processedAt DateTime?
-  failedAt DateTime?
-  failReason String?
+  scheduledAt  DateTime
+  processedAt  DateTime?
+  failedAt     DateTime?
+  failReason   String?
   processingAt DateTime?
-  leaseToken String?
+  leaseToken   String?
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   transaction Transaction @relation(fields: [transactionId], references: [id])
 
   @@index([status, scheduledAt])
   @@index([userId])
+}
+
+model Card {
+  id          String            @id @default(cuid())
+  userId      String
+  name        String
+  bankName    String?
+  description String?
+  color       String
+  currency    SupportedCurrency
+  isMain      Boolean           @default(false)
+
+  isArchived Boolean   @default(false)
+  archivedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  transactions Transaction[]
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, isArchived])
 }
