@@ -98,12 +98,12 @@ describe("Format Currency helper's tests: ", () => {
       vi.resetModules();
 
       const OriginalNumberFormat = Intl.NumberFormat;
-      const constructorSpy = vi
-        .spyOn(Intl, "NumberFormat")
-        .mockImplementation(
-          ((locales?: string | string[], options?: Intl.NumberFormatOptions) =>
-            new OriginalNumberFormat(locales, options)) as unknown as typeof Intl.NumberFormat,
-        );
+      const constructorSpy = vi.spyOn(Intl, "NumberFormat").mockImplementation(function (
+        locales?: string | string[],
+        options?: Intl.NumberFormatOptions,
+      ) {
+        return new OriginalNumberFormat(locales, options);
+      } as unknown as typeof Intl.NumberFormat);
 
       const { formatCurrency: freshFormatCurrency } = await import("./formatCurrency");
 

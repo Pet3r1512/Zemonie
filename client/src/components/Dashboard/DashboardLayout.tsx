@@ -50,8 +50,9 @@ export default function DashboardLayout({
 
   const setupQuery = useQuery({
     queryKey: ["userSetupStatus"],
-    queryFn: async () => {
-      const result = await checkUserSetup();
+    queryFn: async ({ signal }) => {
+      const result = await checkUserSetup(signal);
+      if (signal.aborted) throw new DOMException("Aborted", "AbortError");
       setCachedSetupStatus(result.isSetupDone);
       return result;
     },

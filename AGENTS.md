@@ -49,7 +49,7 @@ Read `PROJECT_STRUCTURE.md` for a full map of the codebase before making changes
   - urgent production fixes → `HOTFIX/...`
 - **Commit messages:** conventional prefixes (e.g. `fix:`, `feat:`, `doc:`, `add:`, `ops:`,
   `improvement:`, `style:`) followed by a short description (e.g. `fix: Email verify dialog UI`).
-  Release commits use `Release/vX.Y.Z`.
+  Release commits use `Release/vX.Y.Z`. Commits for changes cannot include TICKET-ID (e.g `fix: Wrong color (FIX-099)` is not allowed) and this rule does not work with squash merge commits.
 - **Pull requests:** target `master`, titled with the ticket ID
   (`#TICKET-ID: Description`, e.g. `#FIX-056: Email verify dialog UI`), and are
   squash-merged with the PR number appended (e.g. `#FEAT-069: Edit budget (#323)`).
@@ -113,7 +113,7 @@ Read `PROJECT_STRUCTURE.md` for a full map of the codebase before making changes
   `pnpm --dir client exec playwright test --project=chromium`. CI runs them on a
   schedule, manual dispatch, the `e2e` PR label, or PRs that touch `client/**` /
   `server/**` (same-repo PRs only).
-- **Browser/Storybook tests:** `client/vitest.workspace.ts` defines Storybook browser
+- **Browser/Storybook tests:** `client/vitest.config.ts` defines Storybook browser
   projects (`chromium`, `firefox`, `webkit`) via Playwright + `@storybook/addon-vitest`.
   CI runs these against a running Storybook (`STORYBOOK_URL`).
 - **Mocking conventions:** use `vi.mock(...)` for API client functions, `sonner` (`toast`),

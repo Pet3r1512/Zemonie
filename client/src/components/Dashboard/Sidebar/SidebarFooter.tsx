@@ -48,7 +48,7 @@ export default function SidebarFooter({ currUrl }: { currUrl: string }) {
             const isActive = !isLogout && !isReview && currUrl === item.url;
 
             return (
-              <div key={item.title} onClick={isLogout ? logout : undefined}>
+              <div key={item.title}>
                 <SidebarMenuButton
                   asChild
                   className={cn(
@@ -64,6 +64,11 @@ export default function SidebarFooter({ currUrl }: { currUrl: string }) {
                 >
                   {isReview ? (
                     <button ref={reviewButtonRef} type="button" onClick={() => setReviewOpen(true)}>
+                      {item.icon}
+                      <span>{item.title}</span>
+                    </button>
+                  ) : isLogout ? (
+                    <button type="button" onClick={logout} className="text-lg font-semibold">
                       {item.icon}
                       <span>{item.title}</span>
                     </button>
