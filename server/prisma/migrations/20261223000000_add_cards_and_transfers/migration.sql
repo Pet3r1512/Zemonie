@@ -1,5 +1,5 @@
 -- CreateEnum
-CREATE TYPE "TrasactionType" AS ENUM ('STANDARD', 'OPENING_BALANCE', 'TRANSFER');
+CREATE TYPE "TransactionType" AS ENUM ('STANDARD', 'OPENING_BALANCE', 'TRANSFER');
 
 -- CreateEnum
 CREATE TYPE "TransferType" AS ENUM ('IN', 'OUT');
@@ -26,7 +26,7 @@ CREATE TABLE "Card" (
 -- FEAT-095 backfills a default card per user and assigns every transaction to it;
 -- a follow-up migration then sets cardId NOT NULL.
 ALTER TABLE "Transaction" ADD COLUMN "cardId" TEXT;
-ALTER TABLE "Transaction" ADD COLUMN "type" "TrasactionType" NOT NULL DEFAULT 'STANDARD';
+ALTER TABLE "Transaction" ADD COLUMN "type" "TransactionType" NOT NULL DEFAULT 'STANDARD';
 ALTER TABLE "Transaction" ADD COLUMN "transferGroupId" TEXT;
 ALTER TABLE "Transaction" ADD COLUMN "transferType" "TransferType";
 ALTER TABLE "Transaction" ADD COLUMN "transferPeerId" TEXT;
