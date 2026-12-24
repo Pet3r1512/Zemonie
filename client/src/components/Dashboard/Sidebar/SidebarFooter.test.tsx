@@ -7,6 +7,10 @@ import SidebarFooter from "./SidebarFooter";
 const { logout } = vi.hoisted(() => ({ logout: vi.fn() }));
 
 vi.mock("@/hooks/useLogOut", () => ({ useLogout: () => ({ logout }) }));
+vi.mock("@/components/Reviews/ReviewDialog", () => ({
+  default: ({ open }: { open: boolean }) =>
+    open ? <div role="dialog" aria-label="Review Zemonie dialog" /> : null,
+}));
 vi.mock("@/hooks/useCurrentUrl", () => ({ useCurrentUrl: () => ({ currUrl: "/dashboard" }) }));
 vi.mock("@/components/ui/sidebar", () => ({
   SidebarMenuButton: ({ children }: { children?: ReactNode }) => <div>{children}</div>,

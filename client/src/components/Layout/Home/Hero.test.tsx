@@ -2,6 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import Hero from "./Hero";
 
+vi.mock("@/components/Reviews/ReviewSummaryBadge", () => ({
+  default: () => <div data-testid="review-summary" />,
+}));
+
 vi.mock("@tanstack/react-router", () => ({
   Link: ({
     to,
@@ -33,6 +37,7 @@ describe("Home hero", () => {
       "/auth/signup",
     );
     expect(screen.getByRole("link", { name: "Learn More" })).toHaveAttribute("href", "/features");
+    expect(screen.getByTestId("review-summary")).toBeInTheDocument();
   });
 
   it("does not render its own navigation (site Header provides it)", () => {

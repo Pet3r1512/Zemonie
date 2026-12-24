@@ -21,7 +21,7 @@ function RouteComponent() {
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary">
               Privacy Policy
             </h1>
-            <p className="text-gray-500 dark:text-gray-400 mt-2">Last updated: September 2026</p>
+            <p className="text-gray-500 dark:text-gray-400 mt-2">Last updated: December 2026</p>
           </div>
 
           <div className="rounded-2xl bg-white dark:bg-dark-bg shadow-2xl p-8 lg:p-10 space-y-8">
@@ -44,6 +44,13 @@ function RouteComponent() {
                 <li>
                   <strong>Session Data:</strong> Authentication session tokens managed by
                   Better-Auth to keep you logged in
+                </li>
+                <li>
+                  <strong>Review Data:</strong> Your rating and optional written feedback. If you
+                  consent to public display, your feedback may appear on the homepage with your
+                  shortened name and avatar. You can choose anonymous attribution instead or delete
+                  your reviews at any time. Do not include sensitive personal or financial
+                  information in reviews.
                 </li>
               </ul>
               <div className="mt-4 bg-red-50 dark:bg-red-950/20 border-l-4 border-red-500 rounded-r-xl p-4">
