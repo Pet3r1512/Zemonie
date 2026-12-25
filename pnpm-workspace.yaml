@@ -11,3 +11,8 @@ trustPolicyExclude:
   - semver@6.3.1
   - tailwind-merge@2.6.1
   - undici-types@6.21.0
+overrides: 
+  "seroval": "^1.6.8"
+  "tinypool": "^2.1.2"
+  "cross-spawn": "^7.1.1"
+  "shell-quote": "^1.9.0"
