@@ -10,6 +10,7 @@ const ENVIRONMENTS = {
       "https://staging.www.zemonie.site",
       "https://staging.zemonie.site",
       "http://localhost:5173",
+      "http://localhost:8080",
       "https://evil.example",
     ],
   },
@@ -19,11 +20,12 @@ const ENVIRONMENTS = {
       "https://www.zemonie.site",
       "https://zemonie.site",
       "http://localhost:5173",
+      "http://localhost:8080",
       "https://evil.example",
     ],
   },
   development: {
-    allowed: ["http://localhost:5173"],
+    allowed: ["http://localhost:5173", "http://localhost:8080"],
     rejected: [
       "https://www.zemonie.site",
       "https://zemonie.site",
