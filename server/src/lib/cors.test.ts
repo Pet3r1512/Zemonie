@@ -82,3 +82,35 @@ describe("unknown CORS environment", () => {
     expect(response.headers.get("Access-Control-Allow-Origin")).toBeNull();
   });
 });
+
+describe("request bindings", () => {
+  it("reads NODE_ENV from the request binding", async () => {
+    const app = new Hono<{ Bindings: { NODE_ENV?: string } }>();
+    app.use(
+      "*",
+      cors({
+        origin: (origin, c) => getCorsOrigin(origin, c.env.NODE_ENV),
+        credentials: true,
+      }),
+    );
+    app.get("/", (c) => c.text("ok"));
+
+    const stagingResponse = await app.fetch(
+      new Request("http://localhost/", {
+        headers: { Origin: "https://staging.zemonie.site" },
+      }),
+      { NODE_ENV: "staging" },
+    );
+    expect(stagingResponse.headers.get("Access-Control-Allow-Origin")).toBe(
+      "https://staging.zemonie.site",
+    );
+
+    const productionResponse = await app.fetch(
+      new Request("http://localhost/", {
+        headers: { Origin: "https://staging.zemonie.site" },
+      }),
+      { NODE_ENV: "production" },
+    );
+    expect(productionResponse.headers.get("Access-Control-Allow-Origin")).toBeNull();
+  });
+});

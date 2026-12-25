@@ -15,6 +15,9 @@ import { processRecurringTransactions } from "./lib/processRecurringTransactions
 import { getCorsOrigin } from "./lib/cors";
 
 type AppEnv = {
+  Bindings: {
+    NODE_ENV?: string;
+  };
   Variables: {
     user: typeof auth.$Infer.Session.user | null;
     session: typeof auth.$Infer.Session.session | null;
@@ -63,7 +66,7 @@ const app = new Hono<AppEnv>();
 app.use(
   "*",
   cors({
-    origin: (origin) => getCorsOrigin(origin, process.env.NODE_ENV),
+    origin: (origin, c) => getCorsOrigin(origin, c.env.NODE_ENV),
     credentials: true,
     allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowHeaders: ["Content-Type", "Authorization", "Cookie", "x-captcha-response"],
