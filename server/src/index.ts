@@ -12,6 +12,7 @@ import { auth, setLoginLimitStore } from "./lib/auth";
 import { processRecurringBudgets } from "./lib/processRecurringBudgets";
 import { createContext } from "./server/context";
 import { processRecurringTransactions } from "./lib/processRecurringTransactions";
+import { getCorsOrigin } from "./lib/cors";
 
 type AppEnv = {
   Variables: {
@@ -59,23 +60,10 @@ function getSentryOptions(env: Record<string, string | undefined>) {
 
 const app = new Hono<AppEnv>();
 
-const isDev = process.env.NODE_ENV === "development";
-
 app.use(
   "*",
   cors({
-    origin: (origin) => {
-      if (!origin) return "";
-      if (isDev) return origin;
-      const allowed = [
-        "https://www.zemonie.site",
-        "https://zemonie.site",
-        "https://staging.www.zemonie.site",
-        "https://staging.zemonie.site",
-        "http://localhost:5173",
-      ];
-      return allowed.includes(origin) ? origin : "";
-    },
+    origin: (origin) => getCorsOrigin(origin, process.env.NODE_ENV),
     credentials: true,
     allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowHeaders: ["Content-Type", "Authorization", "Cookie", "x-captcha-response"],

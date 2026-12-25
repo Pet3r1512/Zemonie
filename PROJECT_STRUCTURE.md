@@ -248,6 +248,7 @@ src/
 | ------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `auth.ts`                             | Better-Auth config (adapter, email/password, email verification, sessions)                  |
 | `brevo.ts`                            | Brevo transactional email client + rate-limiting wrapper                                    |
+| `cors.ts`                             | Environment-specific CORS allowed-origin checks                                             |
 | `login-lockout.ts`                    | Per-email sign-in lockout (3 fails: 3 min, 5: 10 min, 10: 24 h) stored in KV `LOGIN_LIMITS` |
 | `crypto.ts`                           | AES-256-GCM encryption/decryption for monetary amounts and transaction descriptions         |
 | `requireSignInAccount.ts`             | Return a specific account-not-found auth error                                              |
