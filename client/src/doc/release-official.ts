@@ -1,5 +1,20 @@
 const release_official = [
   {
+    version: "v1.2.7",
+    date: "Dec 28, 2026",
+    tag: "official",
+    changes: [
+      {
+        type: "feature",
+        text: "Added a review form, allowing users to share their feedback and help improve Zemonie.",
+      },
+      {
+        type: "update",
+        text: "Improved Zemonie's overall stability and reliability through behind-the-scenes enhancements.",
+      },
+    ],
+  },
+  {
     version: "v1.2.6",
     date: "Dec 21, 2026",
     tag: "official",
