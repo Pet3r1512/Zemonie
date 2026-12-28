@@ -19,6 +19,10 @@ In its initial release, Zemonie offers a simple platform where users can easily 
 
 ---
 
+<a href="https://www.buymeacoffee.com/zemonie" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+
+---
+
 ## Features
 
 ### Transactions
