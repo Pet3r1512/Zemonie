@@ -18,7 +18,7 @@
     "@libsql/client": "^0.17.3",
     "@neondatabase/serverless": "^1.1.0",
     "@prisma/adapter-libsql": "^7.8.0",
-    "@prisma/adapter-neon": "^7.8.0",
+    "@prisma/adapter-neon": "^7.10.1",
     "@prisma/client": "^7.8.0",
     "@prisma/client-runtime-utils": "^7.8.0",
     "@sentry/cloudflare": "^11.23.0",
