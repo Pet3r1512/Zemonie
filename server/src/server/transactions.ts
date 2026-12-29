@@ -234,7 +234,7 @@ export const transactionsRouter = router({
     .input(
       z.object({
         transactionId: z.string(),
-        categoryId: amountSchema,
+        categoryId: z.number().optional(),
         amount: amountSchema,
         currency: z.enum(SupportedCurrency).optional(),
         description: z.string().max(100).optional(),
