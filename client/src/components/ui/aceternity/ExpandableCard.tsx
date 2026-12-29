@@ -87,6 +87,8 @@ export function ExpandableCard({
   const isIncome =
     currCategory?.type.toString() === "INCOME" || currCategory?.type === CategoryType.INCOME;
 
+  const isOpeningBalance = transaction.type === "OPENING_BALANCE";
+
   const initialValues: Transaction = useMemo(
     () => ({
       categoryId: transaction.categoryId ?? (isIncome ? 1 : 8),
@@ -353,7 +355,7 @@ export function ExpandableCard({
                     Save Changes
                   </Button>
                 </>
-              ) : (
+              ) : !isOpeningBalance ? (
                 <Button
                   size="sm"
                   onClick={() => {
@@ -365,7 +367,7 @@ export function ExpandableCard({
                   <Pencil className="size-4" />
                   Edit
                 </Button>
-              )}
+              ) : null}
             </div>
           </m.div>
         )}
