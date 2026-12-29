@@ -11,6 +11,7 @@ const { prismaMock, transactionMock } = vi.hoisted(() => ({
     pendingTransaction: { deleteMany: vi.fn() },
     pendingBudget: { deleteMany: vi.fn() },
     category: { deleteMany: vi.fn() },
+    card: { deleteMany: vi.fn() },
     user: { delete: vi.fn() },
   },
 }));
@@ -32,6 +33,7 @@ describe("cleanupE2eAccounts", () => {
     transactionMock.pendingTransaction.deleteMany.mockResolvedValue({ count: 0 });
     transactionMock.pendingBudget.deleteMany.mockResolvedValue({ count: 0 });
     transactionMock.category.deleteMany.mockResolvedValue({ count: 0 });
+    transactionMock.card.deleteMany.mockResolvedValue({ count: 0 });
     transactionMock.user.delete.mockResolvedValue({});
   });
 
@@ -78,6 +80,12 @@ describe("cleanupE2eAccounts", () => {
     expect(transactionMock.category.deleteMany).toHaveBeenCalledWith({
       where: { userId: "e2e-user" },
     });
+    expect(transactionMock.card.deleteMany).toHaveBeenCalledWith({
+      where: { userId: "e2e-user" },
+    });
     expect(transactionMock.user.delete).toHaveBeenCalledWith({ where: { id: "e2e-user" } });
+    expect(transactionMock.card.deleteMany.mock.invocationCallOrder[0]).toBeLessThan(
+      transactionMock.user.delete.mock.invocationCallOrder[0],
+    );
   });
 });
