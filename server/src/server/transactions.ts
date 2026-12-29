@@ -7,6 +7,7 @@ import { readAmount, readDescription, writeAmount, writeDescription } from "@/li
 import lockUserBalanceUpdates from "@/lib/lockUserBalanceUpdates";
 import getNextRecurrenceDate from "@/helpers/getNextRecurrenceDate";
 import { DEFAULT_TIME_ZONE, getMonthRange, isValidTimeZone } from "@/helpers/serverTimeZone";
+import amountSchema from "@/lib/amountSchema";
 
 const timeZoneInput = z.string().refine(isValidTimeZone).default(DEFAULT_TIME_ZONE);
 
@@ -62,7 +63,7 @@ export const transactionsRouter = router({
     .input(
       z.object({
         categoryId: z.number().optional(),
-        amount: z.number().positive(),
+        amount: amountSchema,
         currency: z.enum(SupportedCurrency).optional(),
         description: z.string().max(100).optional(),
         isRecurring: z.boolean().optional(),
@@ -233,8 +234,8 @@ export const transactionsRouter = router({
     .input(
       z.object({
         transactionId: z.string(),
-        categoryId: z.number().optional(),
-        amount: z.number().positive(),
+        categoryId: amountSchema,
+        amount: amountSchema,
         currency: z.enum(SupportedCurrency).optional(),
         description: z.string().max(100).optional(),
         createdAt: z.string().max(32).optional(),
