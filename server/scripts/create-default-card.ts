@@ -6,6 +6,7 @@ import {
   type TransactionType,
 } from "@prisma/client";
 import { readAmount, writeAmount } from "@/lib/crypto";
+import lockUserBalanceUpdates from "@/lib/lockUserBalanceUpdates";
 import { pathToFileURL } from "node:url";
 
 const DEFAULT_CARD_ID_PREFIX = "default-card-";
@@ -209,10 +210,6 @@ export async function migrateExistingUsersToDefaultCards(
       user: {
         select: {
           createdAt: true,
-          balances: {
-            select: { amount: true },
-            take: 1,
-          },
         },
       },
     },
@@ -223,48 +220,74 @@ export async function migrateExistingUsersToDefaultCards(
   for (const card of defaultCards) {
     if (card.id !== defaultCardId(card.userId)) continue;
 
-    const balance = card.user.balances[0];
-    if (!balance) continue;
+    await prisma.$transaction(async (tx) => {
+      await lockUserBalanceUpdates(tx, card.userId);
 
-    const storedBalance = await readAmount(balance.amount);
+      const balance = await tx.balance.findUnique({
+        where: { userId: card.userId },
+        select: { amount: true },
+      });
+      if (!balance) return;
 
-    const transactions = await prisma.transaction.findMany({
-      where: { userId: card.userId },
-      select: {
-        id: true,
-        amount: true,
-        type: true,
-        transferType: true,
-        category: { select: { type: true } },
-      },
+      const storedBalance = await readAmount(balance.amount);
+
+      const transactions = await tx.transaction.findMany({
+        where: { userId: card.userId },
+        select: {
+          id: true,
+          amount: true,
+          type: true,
+          transferType: true,
+          category: { select: { type: true } },
+        },
+      });
+
+      const openingId = openingBalanceId(card.userId);
+      const existingOpening = transactions.find((transaction) => transaction.id === openingId);
+      const representedWithoutOpening = await calculateRepresentedBalance(
+        transactions.filter((transaction) => transaction.id !== openingId),
+      );
+      const desiredOpening = storedBalance - representedWithoutOpening;
+
+      if (existingOpening) {
+        const existingAmount = await readAmount(existingOpening.amount);
+        if (Math.abs(existingAmount - desiredOpening) < BALANCE_TOLERANCE) {
+          return;
+        }
+        if (Math.abs(desiredOpening) < BALANCE_TOLERANCE) {
+          await tx.transaction.delete({ where: { id: openingId } });
+          return;
+        }
+        await tx.transaction.update({
+          where: { id: openingId },
+          data: {
+            amount: await writeAmount(desiredOpening),
+            cardId: card.id,
+            currency: card.currency,
+          },
+        });
+        openingBalancesCreated++;
+        return;
+      }
+
+      if (Math.abs(desiredOpening) < BALANCE_TOLERANCE) return;
+
+      await tx.transaction.create({
+        data: {
+          id: openingId,
+          userId: card.userId,
+          cardId: card.id,
+          categoryId: null,
+          amount: await writeAmount(desiredOpening),
+          currency: card.currency,
+          type: "OPENING_BALANCE",
+          description: null,
+          createdAt: card.user.createdAt,
+        },
+      });
+
+      openingBalancesCreated++;
     });
-
-    const representedBalance = await calculateRepresentedBalance(transactions);
-    const residual = storedBalance - representedBalance;
-
-    if (Math.abs(residual) < BALANCE_TOLERANCE) continue;
-
-    await prisma.transaction.upsert({
-      where: { id: openingBalanceId(card.userId) },
-      update: {
-        cardId: card.id,
-        currency: card.currency,
-        amount: await writeAmount(residual),
-      },
-      create: {
-        id: openingBalanceId(card.userId),
-        userId: card.userId,
-        cardId: card.id,
-        categoryId: null,
-        amount: await writeAmount(residual),
-        currency: card.currency,
-        type: "OPENING_BALANCE",
-        description: null,
-        createdAt: card.user.createdAt,
-      },
-    });
-
-    openingBalancesCreated++;
   }
 
   await assertEveryUserHasActiveMainCard(prisma);
