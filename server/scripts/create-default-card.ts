@@ -1,13 +1,9 @@
 import { PrismaNeon } from "@prisma/adapter-neon";
-import {
-  PrismaClient,
-  type CategoryType,
-  type TransferType,
-  type TransactionType,
-} from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
 import { readAmount, writeAmount } from "@/lib/crypto";
 import lockUserBalanceUpdates from "@/lib/lockUserBalanceUpdates";
 import { pathToFileURL } from "node:url";
+import { BalanceTransaction } from "@/lib/types";
 
 const DEFAULT_CARD_ID_PREFIX = "default-card-";
 const defaultCardId = (userId: string) => `${DEFAULT_CARD_ID_PREFIX}${userId}`;
@@ -32,14 +28,6 @@ export type MigrationSummary = {
   cardsCreated: number;
   transactionsAssigned: number;
   openingBalancesCreated: number;
-};
-
-type BalanceTransaction = {
-  id: string;
-  amount: string;
-  type: TransactionType;
-  transferType: TransferType | null;
-  category: { type: CategoryType } | null;
 };
 
 function signedTransactionAmount(transaction: BalanceTransaction, amount: number) {
@@ -244,6 +232,7 @@ export async function migrateExistingUsersToDefaultCards(
             type: true,
             transferType: true,
             category: { select: { type: true } },
+            currency: true,
           },
         });
 
