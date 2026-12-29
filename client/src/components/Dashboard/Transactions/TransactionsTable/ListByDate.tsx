@@ -15,6 +15,7 @@ export type TransactionInfo = {
   createdAt: string;
   description: string;
   parentTransactionId?: string;
+  type?: string;
 };
 
 export default function ListByDate({

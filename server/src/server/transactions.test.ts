@@ -288,6 +288,27 @@ describe("transactionsRouter", () => {
     expect(prismaMock.transaction.update).not.toHaveBeenCalled();
   });
 
+  it("rejects editing an opening balance transaction", async () => {
+    prismaMock.transaction.findUnique.mockResolvedValue({
+      id: "transaction-1",
+      userId: "user-1",
+      categoryId: null,
+      amount: "amount",
+      type: "OPENING_BALANCE",
+      category: null,
+    });
+
+    await expect(
+      caller().updateTransaction({
+        transactionId: "transaction-1",
+        amount: 50,
+      }),
+    ).rejects.toMatchObject({ code: "BAD_REQUEST" });
+
+    expect(prismaMock.transaction.update).not.toHaveBeenCalled();
+    expect(prismaMock.balance.update).not.toHaveBeenCalled();
+  });
+
   it("locks the user's balance before adding a transaction", async () => {
     prismaMock.category.findFirst.mockResolvedValue({ type: "EXPENSE" });
     prismaMock.transaction.create.mockResolvedValue({ id: "transaction-2" });

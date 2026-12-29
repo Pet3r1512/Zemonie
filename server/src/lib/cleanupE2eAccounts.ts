@@ -55,6 +55,7 @@ export async function cleanupE2eAccounts() {
       }
 
       await tx.category.deleteMany({ where: { userId: user.id } });
+      await tx.card.deleteMany({ where: { userId: user.id } });
       await tx.user.delete({ where: { id: user.id } });
     });
   }

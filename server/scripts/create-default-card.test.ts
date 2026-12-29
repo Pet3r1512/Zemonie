@@ -1,6 +1,6 @@
 import type { PrismaClient } from "@prisma/client";
 import { readAmount, writeAmount } from "@/lib/crypto";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { migrateExistingUsersToDefaultCards } from "./create-default-card";
 
 type Currency = "AUD" | "USD" | "VND";
@@ -139,6 +139,33 @@ type TransactionUpsertArgs = {
   };
 };
 
+type TransactionCreateArgs = {
+  data: {
+    id: string;
+    userId: string;
+    cardId: string | null;
+    categoryId: number | null;
+    amount: string;
+    currency: Currency;
+    type: TransactionType;
+    description: string | null;
+    createdAt: Date;
+  };
+};
+
+type TransactionUpdateArgs = {
+  where: { id: string };
+  data: { amount?: string; cardId?: string; currency?: Currency };
+};
+
+type TransactionDeleteArgs = {
+  where: { id: string };
+};
+
+type BalanceFindUniqueArgs = {
+  where: { userId: string };
+};
+
 const DEFAULT_CREATED_AT = new Date("2025-01-01T00:00:00.000Z");
 const DEFAULT_TRANSACTION_AT = new Date("2025-06-01T00:00:00.000Z");
 
@@ -189,6 +216,19 @@ async function createFakePrisma(seed: Seed) {
   );
 
   const state: State = { users, cards, transactions };
+
+  const queryRawMock = vi.fn(async (query?: unknown) => {
+    const sql = Array.isArray(query) ? query.join("") : String(query ?? "");
+    if (sql.includes("FOR UPDATE")) {
+      return [];
+    }
+    const hasMismatch = transactions.some((transaction) => {
+      if (!transaction.cardId) return false;
+      const card = cards.find((candidate) => candidate.id === transaction.cardId);
+      return card !== undefined && card.userId !== transaction.userId;
+    });
+    return [{ hasMismatch }];
+  });
 
   const fake = {
     user: {
@@ -255,17 +295,51 @@ async function createFakePrisma(seed: Seed) {
               currency: card.currency,
               user: {
                 createdAt: user.createdAt,
-                balances: user.balances.slice(0, 1).map((balance) => ({
-                  amount: balance.amount,
-                })),
               },
             };
           });
       },
     },
+    balance: {
+      findUnique: async ({ where }: BalanceFindUniqueArgs) => {
+        const user = users.find((u) => u.id === where.userId);
+        if (!user || !user.balances[0]) return null;
+        return { amount: user.balances[0].amount };
+      },
+    },
     transaction: {
       findMany: async ({ where }: { where: { userId: string } }) => {
         return transactions.filter((transaction) => transaction.userId === where.userId);
+      },
+      create: async ({ data }: TransactionCreateArgs) => {
+        const transaction: TransactionRow = {
+          id: data.id,
+          userId: data.userId,
+          cardId: data.cardId,
+          categoryId: data.categoryId,
+          amount: data.amount,
+          currency: data.currency,
+          type: data.type,
+          transferType: null,
+          category: null,
+          description: data.description,
+          createdAt: data.createdAt,
+        };
+        transactions.push(transaction);
+        return transaction;
+      },
+      update: async ({ where, data }: TransactionUpdateArgs) => {
+        const index = transactions.findIndex((t) => t.id === where.id);
+        if (index === -1) throw new Error(`Transaction not found: ${where.id}`);
+        if (data.amount !== undefined) transactions[index].amount = data.amount;
+        if (data.cardId !== undefined) transactions[index].cardId = data.cardId;
+        if (data.currency !== undefined) transactions[index].currency = data.currency;
+        return transactions[index];
+      },
+      delete: async ({ where }: TransactionDeleteArgs) => {
+        const index = transactions.findIndex((t) => t.id === where.id);
+        if (index === -1) throw new Error(`Transaction not found: ${where.id}`);
+        return transactions.splice(index, 1)[0];
       },
       updateMany: async (args: TransactionUpdateManyArgs) => {
         let count = 0;
@@ -320,17 +394,10 @@ async function createFakePrisma(seed: Seed) {
         throw error;
       }
     },
-    $queryRaw: async () => {
-      const hasMismatch = transactions.some((transaction) => {
-        if (!transaction.cardId) return false;
-        const card = cards.find((candidate) => candidate.id === transaction.cardId);
-        return card !== undefined && card.userId !== transaction.userId;
-      });
-      return [{ hasMismatch }];
-    },
+    $queryRaw: queryRawMock,
   } as unknown as PrismaClient;
 
-  return { prisma: fake, state };
+  return { prisma: fake, state, queryRaw: queryRawMock };
 }
 
 async function representedBalance(transactions: TransactionRow[]) {
@@ -713,5 +780,70 @@ describe("migrateExistingUsersToDefaultCards", () => {
     await expect(migrateExistingUsersToDefaultCards(prisma)).rejects.toThrow(
       "1 user(s) do not have an active main card after migration",
     );
+  });
+
+  it("acquires the user balance lock before computing opening balances", async () => {
+    const { prisma, state, queryRaw } = await createFakePrisma({
+      users: [{ id: "user-1", balance: { amount: 100, currency: "AUD" } }],
+      transactions: [{ id: "tx-1", userId: "user-1", amount: 30, categoryType: "INCOME" }],
+    });
+
+    await migrateExistingUsersToDefaultCards(prisma);
+
+    const lockCall = queryRaw.mock.calls.find((call) =>
+      Array.isArray(call[0]) ? call[0].join("").includes("FOR UPDATE") : false,
+    );
+    expect(lockCall).toBeDefined();
+
+    const opening = state.transactions.find((tx) => tx.id === "opening-balance-user-1");
+    expect(opening).toBeDefined();
+    expect(await readAmount(opening!.amount)).toBe(70);
+  });
+
+  it("corrects opening balance on rerun when stored balance changes", async () => {
+    const { prisma, state } = await createFakePrisma({
+      users: [{ id: "user-1", balance: { amount: 100, currency: "AUD" } }],
+      transactions: [{ id: "tx-1", userId: "user-1", amount: 30, categoryType: "INCOME" }],
+    });
+
+    const first = await migrateExistingUsersToDefaultCards(prisma);
+    expect(first.openingBalancesCreated).toBe(1);
+
+    const openingId = "opening-balance-user-1";
+    let opening = state.transactions.find((tx) => tx.id === openingId);
+    expect(opening).toBeDefined();
+    expect(await readAmount(opening!.amount)).toBe(70);
+
+    const user = state.users.find((u) => u.id === "user-1");
+    user!.balances[0].amount = await writeAmount(200);
+
+    const second = await migrateExistingUsersToDefaultCards(prisma);
+    expect(second.openingBalancesCreated).toBe(1);
+
+    const updatedOpening = state.transactions.find((tx) => tx.id === openingId);
+    expect(await readAmount(updatedOpening!.amount)).toBe(170);
+  });
+
+  it("deletes stale opening balance on rerun when stored balance matches history", async () => {
+    const { prisma, state } = await createFakePrisma({
+      users: [{ id: "user-1", balance: { amount: 100, currency: "AUD" } }],
+      transactions: [{ id: "tx-1", userId: "user-1", amount: 30, categoryType: "INCOME" }],
+    });
+
+    const first = await migrateExistingUsersToDefaultCards(prisma);
+    expect(first.openingBalancesCreated).toBe(1);
+
+    const openingId = "opening-balance-user-1";
+    let opening = state.transactions.find((tx) => tx.id === openingId);
+    expect(opening).toBeDefined();
+    expect(await readAmount(opening!.amount)).toBe(70);
+
+    const user = state.users.find((u) => u.id === "user-1");
+    user!.balances[0].amount = await writeAmount(30);
+
+    await migrateExistingUsersToDefaultCards(prisma);
+
+    opening = state.transactions.find((tx) => tx.id === openingId);
+    expect(opening).toBeUndefined();
   });
 });

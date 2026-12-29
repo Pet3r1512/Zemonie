@@ -51,6 +51,7 @@ export const transactionsRouter = router({
             currency: tx.currency,
             description: await readDescription(tx.description),
             parentTransactionId: tx.parentTransactionId,
+            type: tx.type,
             createdAt: tx.createdAt.toISOString(),
           })),
         ),
@@ -251,6 +252,13 @@ export const transactionsRouter = router({
           include: { category: { select: { type: true } } },
         });
         if (!original) throw new TRPCError({ code: "NOT_FOUND" });
+
+        if (original.type === "OPENING_BALANCE") {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Opening balance transactions cannot be edited",
+          });
+        }
 
         const oldType = original.category?.type;
         const oldAmount = await readAmount(original.amount);
