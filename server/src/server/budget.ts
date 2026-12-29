@@ -9,6 +9,7 @@ import {
   getYearMonth,
   isValidTimeZone,
 } from "@/helpers/serverTimeZone";
+import amountSchema from "@/lib/amountSchema";
 
 export const budgetRouter = router({
   createBudget: authenticatedProcedure
@@ -16,7 +17,7 @@ export const budgetRouter = router({
       z.object({
         categoryId: z.number().optional(),
         budgetName: z.string().optional(),
-        amount: z.number(),
+        amount: amountSchema,
         isRecurring: z.boolean(),
         timeZone: z.string().refine(isValidTimeZone).default(DEFAULT_TIME_ZONE),
       }),
@@ -129,7 +130,7 @@ export const budgetRouter = router({
         id: z.string(),
         categoryId: z.number().optional(),
         budgetName: z.string().optional(),
-        amount: z.number(),
+        amount: amountSchema,
         isRecurring: z.boolean(),
         timeZone: z.string().refine(isValidTimeZone).default(DEFAULT_TIME_ZONE),
       }),
