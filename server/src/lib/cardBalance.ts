@@ -3,24 +3,25 @@ import { readAmount } from "./crypto";
 import lockUserBalanceUpdates from "./lockUserBalanceUpdates";
 import { TRPCError } from "@trpc/server";
 
+export type CurrencyBalance = {
+  currency: SupportedCurrency;
+  balance: number;
+};
+
 export async function calculateCardBalance(
   tx: Prisma.TransactionClient,
   cardId: string,
   userId: string,
-): Promise<{ balance: number; currency: SupportedCurrency }> {
+): Promise<{ balances: CurrencyBalance[] }> {
   await lockUserBalanceUpdates(tx, userId);
-  const currentCardCurrency = await tx.card.findFirst({
-    where: {
-      id: cardId,
-      userId,
-    },
-    select: {
-      currency: true,
-    },
+
+  const card = await tx.card.findFirst({
+    where: { id: cardId },
+    select: { id: true },
   });
 
-  if (!currentCardCurrency) {
-    throw new TRPCError({ code: "NOT_FOUND" });
+  if (!card) {
+    throw new TRPCError({ code: "NOT_FOUND", message: `Card ${cardId} not found` });
   }
 
   const transactions = await tx.transaction.findMany({
@@ -37,32 +38,27 @@ export async function calculateCardBalance(
     },
   });
 
-  let total: number = 0;
+  const balancesByCurrency = new Map<SupportedCurrency, number>();
+
   for (const transaction of transactions) {
-    if (transaction.currency === currentCardCurrency?.currency) {
-      if (transaction.type === "OPENING_BALANCE") {
-        total += await readAmount(transaction.amount);
-      }
-      if (transaction.type === "STANDARD") {
-        if (transaction.category?.type === "INCOME") {
-          total += await readAmount(transaction.amount);
-        } else {
-          total -= await readAmount(transaction.amount);
-        }
-      }
-      if (transaction.type === "TRANSFER" && transaction.transferType === "IN") {
-        total += await readAmount(transaction.amount);
-      }
-      if (transaction.type === "TRANSFER" && transaction.transferType === "OUT") {
-        total -= await readAmount(transaction.amount);
-      }
-    } else {
-      throw new Error("Cannot combine transactions with different currencies");
+    const amount = await readAmount(transaction.amount);
+    let signedAmount = amount;
+
+    if (transaction.type === "OPENING_BALANCE") {
+      signedAmount = amount;
+    } else if (transaction.type === "STANDARD") {
+      signedAmount = transaction.category?.type === "INCOME" ? amount : -amount;
+    } else if (transaction.type === "TRANSFER") {
+      signedAmount = transaction.transferType === "IN" ? amount : -amount;
     }
+
+    const current = balancesByCurrency.get(transaction.currency) ?? 0;
+    balancesByCurrency.set(transaction.currency, current + signedAmount);
   }
 
-  return {
-    balance: total,
-    currency: currentCardCurrency?.currency,
-  };
+  const balances: CurrencyBalance[] = Array.from(balancesByCurrency.entries()).map(
+    ([currency, balance]) => ({ currency, balance }),
+  );
+
+  return { balances };
 }
