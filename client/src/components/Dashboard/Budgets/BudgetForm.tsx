@@ -25,6 +25,7 @@ import { FormProvider, SubmitHandler, useForm, Controller } from "react-hook-for
 import { DialogDescription } from "@radix-ui/react-dialog";
 import { useMemo, useState } from "react";
 import { Switch } from "@/components/ui/switch";
+import { usePostHog } from "@posthog/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import createBudget from "@/api/dashboard/budget/createBudget";
 import getBudgets from "@/api/dashboard/budget/getBudgets";
@@ -42,6 +43,7 @@ export type BudgetFormData = {
 export function BudgetForm() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const queryClient = useQueryClient();
+  const posthog = usePostHog();
   const { data: userPreferences } = useUserPreferences();
   const methods = useForm<BudgetFormData>({
     defaultValues: {
@@ -62,7 +64,12 @@ export function BudgetForm() {
     onError: (error) => {
       toast.error(error.message);
     },
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
+      posthog?.capture("budget_created", {
+        category_id: variables.credentials.categoryId,
+        amount: variables.credentials.amount,
+        is_recurring: Boolean(variables.credentials.isRecurring),
+      });
       toast.success("New Budget Added!!!");
       queryClient.invalidateQueries({
         queryKey: ["budgets"],

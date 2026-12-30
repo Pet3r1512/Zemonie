@@ -2,6 +2,7 @@ import accountSetup from "@/api/users/accountSetup";
 import { Currency } from "@/api/users/createBalance";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { usePostHog } from "@posthog/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LoaderCircle } from "lucide-react";
 import { SubmitHandler, useForm } from "react-hook-form";
@@ -46,6 +47,7 @@ const currencyLists: {
 
 export default function AccountSetupForm({ className }: { className?: string }) {
   const queryClient = useQueryClient();
+  const posthog = usePostHog();
   const {
     register,
     handleSubmit,
@@ -68,7 +70,12 @@ export default function AccountSetupForm({ className }: { className?: string }) 
     mutationKey: ["isSetupDone"],
     mutationFn: (credentials: AccountSetupFormValues) => accountSetup(credentials),
 
-    onSuccess: async () => {
+    onSuccess: async (_data, variables) => {
+      posthog?.capture("account_setup_completed", {
+        currency: variables.currency,
+        avatar_id: variables.avatarId,
+      });
+      posthog?.logger.info("account setup completed", { currency: variables.currency });
       sessionStorage.setItem("isSetupDone", "true");
       await queryClient.invalidateQueries({ queryKey: ["preferences"] });
       await queryClient.invalidateQueries({ queryKey: ["userSetupStatus"] });

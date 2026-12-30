@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { ForgotPasswordFormType } from "@/lib/types/forgotpasswordform";
 import { cn } from "@/lib/utils";
 import { Label } from "@radix-ui/react-label";
+import { usePostHog } from "@posthog/react";
 import { useMutation } from "@tanstack/react-query";
 import { LoaderCircle, MailCheck } from "lucide-react";
 import { useRef, useState } from "react";
@@ -18,6 +19,7 @@ export default function ForgotPasswordForm({ className }: { className?: string }
   const [submitted, setSubmitted] = useState<boolean>(false);
   const captchaTokenRef = useRef<string | null>(null);
   const turnstileRef = useRef<TurnstileHandle>(null);
+  const posthog = usePostHog();
 
   const {
     register,
@@ -32,6 +34,7 @@ export default function ForgotPasswordForm({ className }: { className?: string }
       toast.error(error?.message || "Failed to send reset link");
     },
     onSuccess: () => {
+      posthog?.capture("password_reset_requested");
       setSubmitted(true);
     },
     onSettled: () => {

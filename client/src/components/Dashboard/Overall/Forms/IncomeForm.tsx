@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import localISOString from "@/helpers/localISOString";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
 import { trpc } from "@/lib/trpc";
+import { usePostHog } from "@posthog/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LoaderCircle } from "lucide-react";
 import { Controller, FormProvider, SubmitHandler, useForm } from "react-hook-form";
@@ -30,6 +31,7 @@ export function IncomeForm({ onClose }: { onClose: () => void }) {
   const methods = useForm<Transaction>();
   const { data } = useUserPreferences();
   const queryClient = useQueryClient();
+  const posthog = usePostHog();
 
   const {
     register,
@@ -45,7 +47,14 @@ export function IncomeForm({ onClose }: { onClose: () => void }) {
       console.error(error);
       toast.error(error?.message ?? "Failed to add income. Please try again.");
     },
-    onSuccess: async () => {
+    onSuccess: async (_data, variables) => {
+      posthog?.capture("income_added", {
+        amount: variables.amount,
+        currency: variables.currency,
+        category_id: variables.categoryId,
+        is_recurring: Boolean(variables.isRecurring),
+        has_description: Boolean(variables.description),
+      });
       toast.success("Add New Income Successfully");
 
       await queryClient.invalidateQueries({
