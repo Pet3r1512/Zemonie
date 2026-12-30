@@ -1,6 +1,7 @@
 import type { Prisma, SupportedCurrency } from "@prisma/client";
 import { readAmount } from "./crypto";
 import lockUserBalanceUpdates from "./lockUserBalanceUpdates";
+import { TRPCError } from "@trpc/server";
 
 export async function calculateCardBalance(
   tx: Prisma.TransactionClient,
@@ -19,7 +20,7 @@ export async function calculateCardBalance(
   });
 
   if (!currentCardCurrency) {
-    throw new Error(`Card ${cardId} not found`);
+    throw new TRPCError({ code: "NOT_FOUND" });
   }
 
   const transactions = await tx.transaction.findMany({
