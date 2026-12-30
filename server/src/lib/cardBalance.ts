@@ -11,6 +11,7 @@ export async function calculateCardBalance(
   const currentCardCurrency = await tx.card.findFirst({
     where: {
       id: cardId,
+      userId,
     },
     select: {
       currency: true,
