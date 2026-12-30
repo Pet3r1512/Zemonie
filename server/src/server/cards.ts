@@ -14,10 +14,10 @@ export const cardsRouter = router({
       const userId = ctx.userId;
       const { cardId } = input;
 
-      const { balance: amount, currency } = await prisma.$transaction(async (tx) => {
+      const { balances } = await prisma.$transaction(async (tx) => {
         return calculateCardBalance(tx, cardId, userId);
       });
 
-      return { status: "success", cardId, balance: amount, currency };
+      return { status: "success", cardId, balances };
     }),
 });
