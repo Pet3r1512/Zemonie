@@ -8,7 +8,16 @@ import { IncomeForm } from "./IncomeForm";
 
 const { mutationOptions, invalidateQueries, mutate } = vi.hoisted(() => ({
   mutationOptions: {} as {
-    onSuccess?: () => Promise<void>;
+    onSuccess?: (
+      _data: unknown,
+      variables: {
+        amount: number;
+        currency: string;
+        categoryId: number;
+        isRecurring?: boolean;
+        description?: string;
+      },
+    ) => Promise<void>;
     onError?: (error: Error) => void;
   },
   invalidateQueries: vi.fn(),
@@ -116,7 +125,12 @@ describe("transaction forms", () => {
   it("invalidates the income breakdown after a successful submission", async () => {
     render(<IncomeForm onClose={vi.fn()} />);
 
-    await mutationOptions.onSuccess?.();
+    await mutationOptions.onSuccess?.(undefined, {
+      amount: 100,
+      currency: "USD",
+      categoryId: 1,
+      isRecurring: false,
+    });
 
     expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ["incomeBreakdown"] });
   });

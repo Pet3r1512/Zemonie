@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { SignInFormType } from "@/lib/types/signinform";
 import { cn } from "@/lib/utils";
+import { usePostHog } from "@posthog/react";
 import { Label } from "@radix-ui/react-label";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
@@ -21,6 +22,7 @@ export default function SignInForm({ className }: { className?: string }) {
   const captchaTokenRef = useRef<string | null>(null);
   const turnstileRef = useRef<TurnstileHandle>(null);
   const router = useRouter();
+  const posthog = usePostHog();
 
   const {
     register,
@@ -32,9 +34,18 @@ export default function SignInForm({ className }: { className?: string }) {
     mutationKey: ["signin"],
     mutationFn: SignInEmail,
     onError: (error) => {
+      posthog?.logger.warn("email sign-in failed");
       toast.error(error?.message || "Sign in failed");
     },
-    onSuccess: async () => {
+    onSuccess: async (res) => {
+      if (res?.user?.id) {
+        posthog?.identify(res.user.id, {
+          email: res.user.email,
+          name: res.user.name,
+        });
+        posthog?.capture("user_signed_in", { method: "email" });
+        posthog?.logger.info("email sign-in succeeded", { method: "email" });
+      }
       router.navigate({ to: "/dashboard" });
     },
     onSettled: () => {

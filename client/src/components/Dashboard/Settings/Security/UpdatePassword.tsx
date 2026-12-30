@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { usePostHog } from "@posthog/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Eye, EyeOff, LoaderCircle, Save } from "lucide-react";
 import { useState } from "react";
@@ -22,6 +23,7 @@ export default function UpdatePassword() {
   const [hideNewConfirmPassword, setHideNewConfirmPassword] = useState<boolean>(true);
 
   const queryClient = useQueryClient();
+  const posthog = usePostHog();
 
   const {
     register,
@@ -38,6 +40,7 @@ export default function UpdatePassword() {
       return toast.error(error.message || "Something went wrong. Please try again.");
     },
     onSuccess: async () => {
+      posthog?.capture("password_changed");
       reset();
       setHideCurrentPassword(true);
       setHideNewPassword(true);

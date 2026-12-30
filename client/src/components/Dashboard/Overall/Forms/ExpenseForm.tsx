@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import localISOString from "@/helpers/localISOString";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
+import { usePostHog } from "@posthog/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LoaderCircle } from "lucide-react";
 import { Controller, FormProvider, SubmitHandler, useForm } from "react-hook-form";
@@ -21,6 +22,7 @@ import { trpc } from "@/lib/trpc";
 export function ExpenseForm({ onClose }: { onClose: () => void }) {
   const methods = useForm<Transaction>();
   const queryClient = useQueryClient();
+  const posthog = usePostHog();
   const { data } = useUserPreferences();
 
   const {
@@ -37,7 +39,14 @@ export function ExpenseForm({ onClose }: { onClose: () => void }) {
       console.error(error);
       toast.error(error?.message ?? "Failed to add expense. Please try again.");
     },
-    onSuccess: async () => {
+    onSuccess: async (_data, variables) => {
+      posthog?.capture("expense_added", {
+        amount: variables.amount,
+        currency: variables.currency,
+        category_id: variables.categoryId,
+        is_recurring: Boolean(variables.isRecurring),
+        has_description: Boolean(variables.description),
+      });
       toast.success("Add New Expense Successfully");
       await queryClient.invalidateQueries({
         queryKey: ["transactions"],

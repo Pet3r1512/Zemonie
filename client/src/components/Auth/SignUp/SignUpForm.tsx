@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SignUpFormType } from "@/lib/types/signupform";
 import { cn } from "@/lib/utils";
+import { usePostHog } from "@posthog/react";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useRouter } from "@tanstack/react-router";
 import { Eye, EyeOff, LoaderCircle } from "lucide-react";
@@ -25,6 +26,7 @@ export default function SignUpForm({ className }: { className?: string }) {
   const turnstileRef = useRef<TurnstileHandle>(null);
 
   const router = useRouter();
+  const posthog = usePostHog();
 
   const {
     register,
@@ -46,6 +48,14 @@ export default function SignUpForm({ className }: { className?: string }) {
       return toast.error(error.message || "Something went wrong. Please try again.");
     },
     onSuccess: (res) => {
+      if (res?.user?.id) {
+        posthog?.identify(res.user.id, {
+          email: res.user.email,
+          name: res.user.name,
+        });
+        posthog?.capture("user_signed_up", { method: "email" });
+        posthog?.logger.info("email sign-up succeeded", { method: "email" });
+      }
       toast.success(res.user.name + ", Everything is done! Navigating to dashboard.");
       return setTimeout(() => {
         router.navigate({ to: "/dashboard" });
