@@ -58,6 +58,15 @@ describe("ReviewForm", () => {
     vi.mocked(toast.error).mockClear();
   });
 
+  it("keeps feedback at the base font size on touch screens, including landscape", () => {
+    renderForm();
+
+    expect(screen.getByRole("textbox", { name: "Feedback (optional)" })).toHaveClass(
+      "text-base",
+      "md:pointer-fine:text-sm",
+    );
+  });
+
   it("requires a rating", async () => {
     const user = userEvent.setup();
     renderForm();

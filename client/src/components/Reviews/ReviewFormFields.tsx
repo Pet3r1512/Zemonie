@@ -53,7 +53,7 @@ export function ReviewFields() {
           maxLength={500}
           aria-invalid={!!errors.feedback}
           aria-describedby="review-feedback-disclosure"
-          className="w-full resize-none rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/12"
+          className="w-full resize-none rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:pointer-fine:text-sm dark:border-white/12"
           {...register("feedback", {
             maxLength: { value: 500, message: "Feedback must be 500 characters or fewer" },
           })}

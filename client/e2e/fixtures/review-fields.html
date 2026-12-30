@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review fields</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { createElement } from "react";
+      import { createRoot } from "react-dom/client";
+      import { FormProvider, useForm } from "react-hook-form";
+      import { ReviewFields } from "@/components/Reviews/ReviewFormFields";
+      import "@/index.css";
+
+      // Mount the actual fields and stylesheet without a signed-in dashboard.
+      function ReviewFixture() {
+        const form = useForm({
+          defaultValues: { rating: 0, feedback: "", showFeedback: false, isAnonymous: false },
+        });
+        return createElement(FormProvider, form, createElement(ReviewFields));
+      }
+
+      createRoot(document.getElementById("root")).render(createElement(ReviewFixture));
+    </script>
+  </body>
+</html>
