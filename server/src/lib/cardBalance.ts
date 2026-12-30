@@ -43,11 +43,12 @@ export async function calculateCardBalance(
       if (transaction.type === "OPENING_BALANCE") {
         total += await readAmount(transaction.amount);
       }
-      if (transaction.type === "STANDARD" && transaction.category?.type === "INCOME") {
-        total += await readAmount(transaction.amount);
-      }
-      if (transaction.type === "STANDARD" && transaction.category?.type === "EXPENSE") {
-        total -= await readAmount(transaction.amount);
+      if (transaction.type === "STANDARD") {
+        if (transaction.category?.type === "INCOME") {
+          total += await readAmount(transaction.amount);
+        } else {
+          total -= await readAmount(transaction.amount);
+        }
       }
       if (transaction.type === "TRANSFER" && transaction.transferType === "IN") {
         total += await readAmount(transaction.amount);
