@@ -5,7 +5,9 @@ import { cn } from "@/lib/utils";
 import { usePostHog } from "@posthog/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LoaderCircle } from "lucide-react";
-import { SubmitHandler, useForm } from "react-hook-form";
+import { SubmitHandler, useEffect, useForm, useState } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { i18n, LANGUAGE_STORAGE_KEY } from "@/locales/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "../../ui/card";
 import { Label } from "../../ui/label";
 import {
@@ -48,6 +50,18 @@ const currencyLists: {
 export default function AccountSetupForm({ className }: { className?: string }) {
   const queryClient = useQueryClient();
   const posthog = usePostHog();
+  const { t } = useTranslation();
+
+  const savedLanguage =
+    typeof localStorage !== "undefined" ? localStorage.getItem(LANGUAGE_STORAGE_KEY) : null;
+  const [language, setLanguage] = useState<string>(savedLanguage ?? i18n.language);
+
+  useEffect(() => {
+    i18n.changeLanguage(language);
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    }
+  }, [language]);
   const {
     register,
     handleSubmit,
@@ -100,49 +114,41 @@ export default function AccountSetupForm({ className }: { className?: string }) 
             </p>
           </div>
           <CardTitle className="text-xl lg:text-2xl text-primary-dark dark:text-primary">
-            Account Setup
+            {t("setup.accountSetup")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="grid gap-6">
-              {/* <div className="grid gap-3">
-                <Label htmlFor="language">Language</Label>
+              <div className="grid gap-3">
+                <Label htmlFor="language">{t("setup.language")}</Label>
                 <Select
-                  onValueChange={() => {
-                    // setValue("categoryId", +value);
+                  onValueChange={(value) => {
+                    setLanguage(value as string);
                   }}
-                  defaultValue="english"
+                  defaultValue={language}
                 >
-                  <SelectTrigger id="source" name="source" className="w-full">
+                  <SelectTrigger id="language" name="language" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="w-full">
                     <SelectGroup>
                       <SelectItem
-                        key="english"
+                        key="en"
                         className="lg:hover:bg-gray-100 dark:lg:hover:bg-white/[0.06]"
-                        value={"english"}
+                        value={"en"}
                       >
-                        English
+                        {t("setup.english")}
                       </SelectItem>
-                      <SelectItem
-                        key="vietnamese"
-                        className="lg:hover:bg-gray-200"
-                        value={"vietnamese"}
-                        disabled
-                      >
-                        <div>Vietnamese</div>
-                        <p className="absolute top-1.5 right-3 z-100 text-white rounded-2xl font-semibold text-xs bg-blue-400 px-1.5 py-0.5">
-                          Coming Soon
-                        </p>
+                      <SelectItem key="vi" className="lg:hover:bg-gray-200" value={"vi"}>
+                        {t("setup.vietnamese")}
                       </SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
-              </div> */}
+              </div>
               <div className="grid gap-3">
-                <Label htmlFor="currency">Currency</Label>
+                <Label htmlFor="currency">{t("setup.currency")}</Label>
                 <Select
                   onValueChange={(value) => {
                     setValue("currency", value as Currency, {
@@ -218,7 +224,7 @@ export default function AccountSetupForm({ className }: { className?: string }) 
                 </Select>
               </div> */}
               <div className="grid gap-3">
-                <Label htmlFor="avatarId">Avatar</Label>
+                <Label htmlFor="avatarId">{t("setup.avatar")}</Label>
                 <AvatarPicker
                   value={watch("avatarId")}
                   onChange={(avatar) => {
@@ -239,7 +245,11 @@ export default function AccountSetupForm({ className }: { className?: string }) 
                 type="submit"
                 className="w-full"
               >
-                {mutation.isPending ? <LoaderCircle className="animate-spin" /> : <p>Done</p>}
+                {mutation.isPending ? (
+                  <LoaderCircle className="animate-spin" />
+                ) : (
+                  <p>{t("setup.done")}</p>
+                )}
               </Button>
             </div>
           </form>
