@@ -7,6 +7,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 import "./index.css";
+import "./locales/i18n";
 
 import LoadingScreen from "./components/Layout/LoadingScreen";
 import { ErrorPage, NotFoundPage } from "./components/ui/ErrorPage";

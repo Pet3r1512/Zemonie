@@ -1,0 +1,87 @@
+{
+  "common": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "createAccount": "Create An Account",
+    "createNewAccount": "Create New Account",
+    "sendResetLink": "Send Reset Link",
+    "backToSignIn": "Back to Sign In",
+    "email": "Email",
+    "name": "Name",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "orContinueWith": "Or continue with",
+    "dontHaveAccount": "Don't have an account?",
+    "alreadyHaveAccount": "Already have an account?",
+    "rememberedPassword": "Remembered your password?",
+    "acceptTerms": "Accept",
+    "terms": "terms",
+    "and": "and",
+    "privacyPolicies": "privacy policies",
+    "agreeTerms": "By clicking this checkbox, you agree to the terms.",
+    "pleaseCompleteVerification": "Please complete the verification",
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "navigatingToDashboard": ", Everything is done! Navigating to dashboard."
+  },
+  "auth": {
+    "signIn": {
+      "welcomeBack": "Welcome back",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email address",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 8 characters long",
+      "forgotPassword": "Forgot your password?",
+      "signInFailed": "Sign in failed",
+      "emailSignInSucceeded": "email sign-in succeeded",
+      "emailSignInFailed": "email sign-in failed"
+    },
+    "signUp": {
+      "title": "Create An Account",
+      "description": "Sign up to get started with <strong>Zemonie</strong>",
+      "nameRequired": "Your name is required",
+      "nameTooShort": "Name is too short",
+      "nameInvalid": "Please enter a valid name using letters only",
+      "passwordMinChars": "Minimum 8 characters, at least one letter and one number",
+      "passwordsDoNotMatch": "The passwords do not match",
+      "termsRequired": "You must accept the terms and privacy policies",
+      "emailExists": "This Email Is Existed. Please Sign In or Use Another Email",
+      "signUpSucceeded": "email sign-up succeeded"
+    },
+    "forgotPassword": {
+      "title": "Forgot your password?",
+      "checkInbox": "Check your inbox",
+      "description": "If an account exists for that email, a password reset link is on its way. The link expires in 1 hour.",
+      "failedToSend": "Failed to send reset link"
+    }
+  },
+  "validation": {
+    "required": "{field} is required",
+    "invalidEmail": "Invalid email address",
+    "passwordMinLength": "Password must be at least 8 characters long",
+    "passwordsDoNotMatch": "The passwords do not match",
+    "termsRequired": "You must accept the terms and privacy policies"
+  },
+  "dashboard": {
+    "sidebar": {},
+    "header": {},
+    "overall": {},
+    "transactions": {},
+    "budgets": {},
+    "settings": {},
+    "profile": {},
+    "reviews": {}
+  },
+  "setup": {
+    "accountSetup": "Account Setup",
+    "language": "Language",
+    "currency": "Currency",
+    "avatar": "Avatar",
+    "done": "Done",
+    "english": "English",
+    "vietnamese": "Tiếng Việt",
+    "comingSoon": "Coming Soon",
+    "accountSetupCompleted": "account setup completed"
+  }
+}

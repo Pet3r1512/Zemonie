@@ -1,0 +1,87 @@
+{
+  "common": {
+    "signIn": "Đăng nhập",
+    "signUp": "Đăng ký",
+    "createAccount": "Tạo tài khoản",
+    "createNewAccount": "Tạo tài khoản mới",
+    "sendResetLink": "Gửi liên kết đặt lại mật khẩu",
+    "backToSignIn": "Quay lại Đăng nhập",
+    "email": "Email",
+    "name": "Họ tên",
+    "password": "Mật khẩu",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "orContinueWith": "Hoặc tiếp tục với",
+    "dontHaveAccount": "Chưa có tài khoản?",
+    "alreadyHaveAccount": "Đã có tài khoản?",
+    "rememberedPassword": "Nhớ lại mật khẩu?",
+    "acceptTerms": "Chấp nhận",
+    "terms": "điều khoản",
+    "and": "và",
+    "privacyPolicies": "chính sách bảo mật",
+    "agreeTerms": "Bằng cách nhấn vào ô này, bạn đồng ý với các điều khoản.",
+    "pleaseCompleteVerification": "Vui lòng hoàn tất xác thực",
+    "somethingWentWrong": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+    "navigatingToDashboard": ", tất cả xong! Đang điều hướng đến bảng điều khiển."
+  },
+  "auth": {
+    "signIn": {
+      "welcomeBack": "Chào mừng quay lại",
+      "emailRequired": "Email là bắt buộc",
+      "invalidEmail": "Địa chỉ email không hợp lệ",
+      "passwordRequired": "Mật khẩu là bắt buộc",
+      "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự",
+      "forgotPassword": "Quên mật khẩu?",
+      "signInFailed": "Đăng nhập thất bại",
+      "emailSignInSucceeded": "đăng nhập qua email thành công",
+      "emailSignInFailed": "đăng nhập qua email thất bại"
+    },
+    "signUp": {
+      "title": "Tạo tài khoản",
+      "description": "Đăng ký để bắt đầu sử dụng <strong>Zemonie</strong>",
+      "nameRequired": "Họ tên là bắt buộc",
+      "nameTooShort": "Tên quá ngắn",
+      "nameInvalid": "Vui lòng nhập tên hợp lệ chỉ sử dụng chữ cái",
+      "passwordMinChars": "Ít nhất 8 ký tự, bao gồm ít nhất một chữ cái và một số",
+      "passwordsDoNotMatch": "Mật khẩu không khớp",
+      "termsRequired": "Bạn phải chấp nhận điều khoản và chính sách bảo mật",
+      "emailExists": "Email này đã tồn tại. Vui lòng Đăng nhập hoặc Sử dụng email khác",
+      "signUpSucceeded": "đăng ký qua email thành công"
+    },
+    "forgotPassword": {
+      "title": "Quên mật khẩu?",
+      "checkInbox": "Kiểm tra hộp thư",
+      "description": "Nếu có tài khoản với email đó, liên kết đặt lại mật khẩu đang được gửi. Liên kết hết hạn sau 1 giờ.",
+      "failedToSend": "Gửi liên kết đặt lại mật khẩu thất bại"
+    }
+  },
+  "validation": {
+    "required": "{field} là bắt buộc",
+    "invalidEmail": "Địa chỉ email không hợp lệ",
+    "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự",
+    "passwordsDoNotMatch": "Mật khẩu không khớp",
+    "termsRequired": "Bạn phải chấp nhận điều khoản và chính sách bảo mật"
+  },
+  "dashboard": {
+    "sidebar": {},
+    "header": {},
+    "overall": {},
+    "transactions": {},
+    "budgets": {},
+    "settings": {},
+    "profile": {},
+    "reviews": {}
+  },
+  "setup": {
+    "accountSetup": "Thiết lập tài khoản",
+    "language": "Ngôn ngữ",
+    "currency": "Tiền tệ",
+    "avatar": "Hình đại diện",
+    "done": "Hoàn tất",
+    "english": "Tiếng Anh",
+    "vietnamese": "Tiếng Việt",
+    "comingSoon": "Sắp có",
+    "accountSetupCompleted": "thiết lập tài khoản hoàn tất"
+  }
+}

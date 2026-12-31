@@ -13,11 +13,13 @@ import { Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { useRef, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import FormErrorMessage from "../FormErrorMessage";
 import SignInViaGoogleBtn from "../SignInViaGoogleBtn";
 import TurnstileWidget, { TurnstileHandle } from "../Turnstile/TurnstileWidget";
 
 export default function SignInForm({ className }: { className?: string }) {
+  const { t } = useTranslation();
   const [hidePassword, setHidePassword] = useState<boolean>(true);
   const captchaTokenRef = useRef<string | null>(null);
   const turnstileRef = useRef<TurnstileHandle>(null);
@@ -35,7 +37,7 @@ export default function SignInForm({ className }: { className?: string }) {
     mutationFn: SignInEmail,
     onError: (error) => {
       posthog?.logger.warn("email sign-in failed");
-      toast.error(error?.message || "Sign in failed");
+      toast.error(error?.message || t("auth.signIn.signInFailed"));
     },
     onSuccess: async (res) => {
       if (res?.user?.id) {
@@ -65,7 +67,7 @@ export default function SignInForm({ className }: { className?: string }) {
   const onSubmit: SubmitHandler<SignInFormType> = async (credentials) => {
     const captchaToken = captchaTokenRef.current;
     if (!captchaToken) {
-      toast.error("Please complete the verification");
+      toast.error(t("common.pleaseCompleteVerification"));
       return;
     }
     mutation.mutate({ ...credentials, captchaToken });
@@ -79,28 +81,30 @@ export default function SignInForm({ className }: { className?: string }) {
       <Card className="dark:bg-dark-card shadow-2xl">
         <CardHeader className="text-center flex flex-col items-center gap-y-3">
           <Logo />
-          <CardTitle className="text-xl lg:text-2xl text-primary-dark">Welcome back</CardTitle>
+          <CardTitle className="text-xl lg:text-2xl text-primary-dark">
+            {t("auth.signIn.welcomeBack")}
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <form role="form" onSubmit={handleSubmit(onSubmit)}>
             <div className="grid gap-6">
               <SignInViaGoogleBtn />
               <p className="bg-card text-center text-muted-foreground relative z-10 px-2">
-                Or continue with
+                {t("common.orContinueWith")}
               </p>
               <div className="grid gap-6">
                 <div className="grid gap-3">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">{t("common.email")}</Label>
                   <Input
                     id="email"
                     type="email"
                     role="email-input"
                     placeholder="m@example.com"
                     {...register("email", {
-                      required: "Email is required",
+                      required: t("auth.signIn.emailRequired"),
                       pattern: {
                         value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                        message: "Invalid email address",
+                        message: t("auth.signIn.invalidEmail"),
                       },
                     })}
                   />
@@ -116,7 +120,7 @@ export default function SignInForm({ className }: { className?: string }) {
                       tabIndex={-1}
                       className="ml-auto text-sm underline-offset-4 hover:underline dark:text-gray-300"
                     >
-                      Forgot your password?
+                      {t("auth.signIn.forgotPassword")}
                     </a>
                   </div>
                   <div className="relative">
@@ -126,10 +130,10 @@ export default function SignInForm({ className }: { className?: string }) {
                       autoComplete="off"
                       type={hidePassword ? "password" : "text"}
                       {...register("password", {
-                        required: "Password is required",
+                        required: t("auth.signIn.passwordRequired"),
                         minLength: {
                           value: 8,
-                          message: "Password must be at least 8 characters long",
+                          message: t("auth.signIn.passwordMinLength"),
                         },
                       })}
                     />
@@ -163,14 +167,14 @@ export default function SignInForm({ className }: { className?: string }) {
                   {mutation.isPending ? (
                     <LoaderCircle data-testid="spinner" className="animate-spin" />
                   ) : (
-                    <p>Sign In</p>
+                    <p>{t("common.signIn")}</p>
                   )}
                 </Button>
               </div>
               <div role="signup-nav" className="text-center text-sm">
-                Don't have an account?{" "}
+                {t("common.dontHaveAccount")}{" "}
                 <a href="/auth/signup" className="underline underline-offset-4 font-semibold">
-                  Sign Up
+                  {t("common.signUp")}
                 </a>
               </div>
             </div>
