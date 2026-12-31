@@ -39,12 +39,17 @@
     },
     "signUp": {
       "title": "Create An Account",
-      "description": "Sign up to get started with <strong>Zemonie</strong>",
+      "description": "Sign up to get started with Zemonie",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email address",
       "nameRequired": "Your name is required",
       "nameTooShort": "Name is too short",
       "nameInvalid": "Please enter a valid name using letters only",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 8 characters long",
       "passwordMinChars": "Minimum 8 characters, at least one letter and one number",
       "passwordsDoNotMatch": "The passwords do not match",
+      "confirmPasswordRequired": "Confirm password is required",
       "termsRequired": "You must accept the terms and privacy policies",
       "emailExists": "This Email Is Existed. Please Sign In or Use Another Email",
       "signUpSucceeded": "email sign-up succeeded"

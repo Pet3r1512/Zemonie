@@ -39,12 +39,17 @@
     },
     "signUp": {
       "title": "Tạo tài khoản",
-      "description": "Đăng ký để bắt đầu sử dụng <strong>Zemonie</strong>",
+      "description": "Đăng ký để bắt đầu sử dụng Zemonie",
+      "emailRequired": "Email là bắt buộc",
+      "invalidEmail": "Địa chỉ email không hợp lệ",
       "nameRequired": "Họ tên là bắt buộc",
       "nameTooShort": "Tên quá ngắn",
       "nameInvalid": "Vui lòng nhập tên hợp lệ chỉ sử dụng chữ cái",
+      "passwordRequired": "Mật khẩu là bắt buộc",
+      "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự",
       "passwordMinChars": "Ít nhất 8 ký tự, bao gồm ít nhất một chữ cái và một số",
       "passwordsDoNotMatch": "Mật khẩu không khớp",
+      "confirmPasswordRequired": "Xác nhận mật khẩu là bắt buộc",
       "termsRequired": "Bạn phải chấp nhận điều khoản và chính sách bảo mật",
       "emailExists": "Email này đã tồn tại. Vui lòng Đăng nhập hoặc Sử dụng email khác",
       "signUpSucceeded": "đăng ký qua email thành công"
