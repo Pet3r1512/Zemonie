@@ -14,6 +14,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LoaderCircle } from "lucide-react";
 import { Controller, FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import IncomeSelect from "./Selectors/IncomeSelector";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ export function IncomeForm({ onClose }: { onClose: () => void }) {
   const { data } = useUserPreferences();
   const queryClient = useQueryClient();
   const posthog = usePostHog();
+  const { t } = useTranslation();
 
   const {
     register,
@@ -45,7 +47,7 @@ export function IncomeForm({ onClose }: { onClose: () => void }) {
     mutationFn: createNewTransaction,
     onError: (error) => {
       console.error(error);
-      toast.error(error?.message ?? "Failed to add income. Please try again.");
+      toast.error(error?.message ?? t("dashboard.forms.income.failedToAdd"));
     },
     onSuccess: async (_data, variables) => {
       posthog?.capture("income_added", {
@@ -55,7 +57,7 @@ export function IncomeForm({ onClose }: { onClose: () => void }) {
         is_recurring: Boolean(variables.isRecurring),
         has_description: Boolean(variables.description),
       });
-      toast.success("Add New Income Successfully");
+      toast.success(t("dashboard.forms.income.addedSuccessfully"));
 
       await queryClient.invalidateQueries({
         queryKey: ["transactions"],
@@ -98,14 +100,15 @@ export function IncomeForm({ onClose }: { onClose: () => void }) {
       <form onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup className="my-8">
           <Field>
-            <Label htmlFor="amount">Amount</Label>
+            <Label htmlFor="amount">{t("dashboard.forms.income.amount")}</Label>
             <Controller
               name="amount"
               control={methods.control}
               rules={{
-                required: "Amount is required",
-                min: { value: 0.01, message: "Amount must be greater than 0" },
-                validate: (v) => (v !== undefined && v > 0) || "Amount must be greater than 0",
+                required: t("dashboard.forms.income.amountRequired"),
+                min: { value: 0.01, message: t("dashboard.forms.income.amountGreaterThanZero") },
+                validate: (v) =>
+                  (v !== undefined && v > 0) || t("dashboard.forms.income.amountGreaterThanZero"),
               }}
               render={({ field }) => (
                 <AmountInput
@@ -125,17 +128,17 @@ export function IncomeForm({ onClose }: { onClose: () => void }) {
               <input
                 type="hidden"
                 {...register("categoryId", {
-                  required: "Please select an income source",
+                  required: t("dashboard.forms.income.selectIncomeSource"),
                 })}
               />
               <Field>
-                <Label htmlFor="source">Income Source</Label>
+                <Label htmlFor="source">{t("dashboard.forms.income.incomeSource")}</Label>
                 <IncomeSelect />
                 <FieldError className="text-red-500" errors={[errors.categoryId]} />
               </Field>
             </div>
             <div>
-              <Label>Recurred</Label>
+              <Label>{t("dashboard.forms.income.recurred")}</Label>
               <div className="mt-1.5 h-12 flex items-center justify-center">
                 <Controller
                   name="isRecurring"
@@ -155,7 +158,7 @@ export function IncomeForm({ onClose }: { onClose: () => void }) {
 
           <Field>
             <div className="flex items-center justify-between">
-              <Label htmlFor="desc">{"Description (optional)"}</Label>
+              <Label htmlFor="desc">{t("dashboard.forms.income.descriptionOptional")}</Label>
               <p
                 className={cn(
                   "text-sm",
@@ -172,19 +175,23 @@ export function IncomeForm({ onClose }: { onClose: () => void }) {
               {...register("description", {
                 maxLength: {
                   value: 25,
-                  message: "Max length is 25 characters",
+                  message: t("dashboard.forms.income.maxLength25"),
                 },
               })}
             />
           </Field>
           <Field>
-            <Label htmlFor="date">Date</Label>
+            <Label htmlFor="date">{t("dashboard.forms.income.date")}</Label>
             <DatePicker />
           </Field>
         </FieldGroup>
         <DialogFooter className="flex flex-row items-center justify-end gap-x-3.5">
           <Button type="submit" className="w-full">
-            {mutation.isPending ? <LoaderCircle className="animate-spin" /> : "Save Transaction"}
+            {mutation.isPending ? (
+              <LoaderCircle className="animate-spin" />
+            ) : (
+              <p>{t("dashboard.forms.income.saveTransaction")}</p>
+            )}
           </Button>
         </DialogFooter>
       </form>

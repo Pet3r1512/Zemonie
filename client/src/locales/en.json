@@ -77,7 +77,53 @@
     "budgets": {},
     "settings": {},
     "profile": {},
-    "reviews": {}
+    "reviews": {},
+    "forms": {
+      "income": {
+        "failedToAdd": "Failed to add income. Please try again.",
+        "addedSuccessfully": "Add New Income Successfully",
+        "amount": "Amount",
+        "amountRequired": "Amount is required",
+        "amountGreaterThanZero": "Amount must be greater than 0",
+        "selectIncomeSource": "Please select an income source",
+        "incomeSource": "Income Source",
+        "recurred": "Recurred",
+        "descriptionOptional": "Description (optional)",
+        "maxLength25": "Max length is 25 characters",
+        "date": "Date",
+        "saveTransaction": "Save Transaction"
+      },
+      "expense": {
+        "failedToAdd": "Failed to add expense. Please try again.",
+        "addedSuccessfully": "Add New Expense Successfully",
+        "amount": "Amount",
+        "amountRequired": "Amount is required",
+        "amountGreaterThanZero": "Amount must be greater than 0",
+        "selectExpenseCategory": "Please select an expense category",
+        "category": "Category",
+        "recurred": "Recurred",
+        "descriptionOptional": "Description (optional)",
+        "maxLength25": "Max length is 25 characters",
+        "date": "Date",
+        "saveTransaction": "Save Transaction"
+      },
+      "budget": {
+        "addedSuccessfully": "New Budget Added!!!",
+        "addBudget": "+ Add Budget",
+        "addBudgetDialog": "Add budget",
+        "category": "Category",
+        "budgetNameOptional": "Budget name (optional)",
+        "budgetNamePlaceholder": "e.g. Shopping",
+        "maxSpend": "Max Spend",
+        "amountRequired": "Amount is required",
+        "amountGreaterThanZero": "Amount must be greater than 0",
+        "repeatEveryMonth": "Repeat every month",
+        "autoCreateNextMonth": "Automatically creates next month's budget",
+        "budgetRunsCurrentMonth": "This budget runs for the current calendar month — {{monthRange}}",
+        "cancel": "Cancel",
+        "create": "Create"
+      }
+    }
   },
   "setup": {
     "accountSetup": "Account Setup",

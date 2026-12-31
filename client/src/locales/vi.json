@@ -77,7 +77,53 @@
     "budgets": {},
     "settings": {},
     "profile": {},
-    "reviews": {}
+    "reviews": {},
+    "forms": {
+      "income": {
+        "failedToAdd": "Thêm thu nhập thất bại. Vui lòng thử lại.",
+        "addedSuccessfully": "Thêm thu nhập mới thành công",
+        "amount": "Số tiền",
+        "amountRequired": "Số tiền là bắt buộc",
+        "amountGreaterThanZero": "Số tiền phải lớn hơn 0",
+        "selectIncomeSource": "Vui lòng chọn nguồn thu nhập",
+        "incomeSource": "Nguồn thu nhập",
+        "recurred": "Lặp lại",
+        "descriptionOptional": "Mô tả (tùy chọn)",
+        "maxLength25": "Độ dài tối đa là 25 ký tự",
+        "date": "Ngày",
+        "saveTransaction": "Lưu giao dịch"
+      },
+      "expense": {
+        "failedToAdd": "Thêm chi tiêu thất bại. Vui lòng thử lại.",
+        "addedSuccessfully": "Thêm chi tiêu mới thành công",
+        "amount": "Số tiền",
+        "amountRequired": "Số tiền là bắt buộc",
+        "amountGreaterThanZero": "Số tiền phải lớn hơn 0",
+        "selectExpenseCategory": "Vui lòng chọn danh mục chi tiêu",
+        "category": "Danh mục",
+        "recurred": "Lặp lại",
+        "descriptionOptional": "Mô tả (tùy chọn)",
+        "maxLength25": "Độ dài tối đa là 25 ký tự",
+        "date": "Ngày",
+        "saveTransaction": "Lưu giao dịch"
+      },
+      "budget": {
+        "addedSuccessfully": "Thêm ngân sách mới thành công!!!",
+        "addBudget": "+ Thêm ngân sách",
+        "addBudgetDialog": "Thêm ngân sách",
+        "category": "Danh mục",
+        "budgetNameOptional": "Tên ngân sách (tùy chọn)",
+        "budgetNamePlaceholder": "ví dụ: Mua sắm",
+        "maxSpend": "Giới hạn chi tiêu",
+        "amountRequired": "Số tiền là bắt buộc",
+        "amountGreaterThanZero": "Số tiền phải lớn hơn 0",
+        "repeatEveryMonth": "Lặp lại hàng tháng",
+        "autoCreateNextMonth": "Tự động tạo ngân sách tháng sau",
+        "budgetRunsCurrentMonth": "Ngân sách này chạy trong tháng toàn dương lịch hiện tại — {{monthRange}}",
+        "cancel": "Hủy",
+        "create": "Tạo"
+      }
+    }
   },
   "setup": {
     "accountSetup": "Thiết lập tài khoản",

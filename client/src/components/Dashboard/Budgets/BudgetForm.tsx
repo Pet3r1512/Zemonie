@@ -30,6 +30,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import createBudget from "@/api/dashboard/budget/createBudget";
 import getBudgets from "@/api/dashboard/budget/getBudgets";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import getCreatedBudgetCategory from "@/helpers/getCreatedBudgetCategory";
 import { getMonthDateRange } from "@/helpers/getCurrentMonthRange";
 
@@ -45,6 +46,7 @@ export function BudgetForm() {
   const queryClient = useQueryClient();
   const posthog = usePostHog();
   const { data: userPreferences } = useUserPreferences();
+  const { t } = useTranslation();
   const methods = useForm<BudgetFormData>({
     defaultValues: {
       isRecurring: false,
@@ -70,7 +72,7 @@ export function BudgetForm() {
         amount: variables.credentials.amount,
         is_recurring: Boolean(variables.credentials.isRecurring),
       });
-      toast.success("New Budget Added!!!");
+      toast.success(t("dashboard.forms.budget.addedSuccessfully"));
       queryClient.invalidateQueries({
         queryKey: ["budgets"],
       });
@@ -111,7 +113,7 @@ export function BudgetForm() {
           e.currentTarget.blur();
         }}
       >
-        <Button className="text-lg h-10.5">+ Add Budget</Button>
+        <Button className="text-lg h-10.5">{t("dashboard.forms.budget.addBudget")}</Button>
       </DialogTrigger>
       <DialogContent
         onInteractOutside={() => {}}
@@ -122,21 +124,21 @@ export function BudgetForm() {
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <DialogHeader>
-              <DialogTitle>Add budget</DialogTitle>
+              <DialogTitle>{t("dashboard.forms.budget.addBudgetDialog")}</DialogTitle>
             </DialogHeader>
             <DialogDescription className="sr-only"></DialogDescription>
             <FieldGroup className="my-8">
               <Field>
-                <Label htmlFor="source">Category</Label>
+                <Label htmlFor="source">{t("dashboard.forms.budget.category")}</Label>
                 <ExpenseSelect disabled={disabledCategories} />
                 <FieldError className="text-red-500" errors={[errors.categoryId]} />
               </Field>
               <Field className="mb-2">
-                <Label htmlFor="desc">{"Budget name (optional)"}</Label>
+                <Label htmlFor="desc">{t("dashboard.forms.budget.budgetNameOptional")}</Label>
                 <Input
                   id="desc"
                   type="text"
-                  placeholder="e.g. Shopping"
+                  placeholder={t("dashboard.forms.budget.budgetNamePlaceholder")}
                   {...register("budgetName", {
                     maxLength: {
                       value: 50,
@@ -146,14 +148,19 @@ export function BudgetForm() {
                 />
               </Field>
               <Field>
-                <Label htmlFor="amount">Max Spend</Label>
+                <Label htmlFor="amount">{t("dashboard.forms.budget.maxSpend")}</Label>
                 <Controller
                   name="amount"
                   control={methods.control}
                   rules={{
-                    required: "Amount is required",
-                    min: { value: 0.01, message: "Amount must be greater than 0" },
-                    validate: (v) => (v !== undefined && v > 0) || "Amount must be greater than 0",
+                    required: t("dashboard.forms.budget.amountRequired"),
+                    min: {
+                      value: 0.01,
+                      message: t("dashboard.forms.budget.amountGreaterThanZero"),
+                    },
+                    validate: (v) =>
+                      (v !== undefined && v > 0) ||
+                      t("dashboard.forms.budget.amountGreaterThanZero"),
                   }}
                   render={({ field }) => (
                     <AmountInput
@@ -175,9 +182,11 @@ export function BudgetForm() {
                 className="rounded-lg border border-gray-200 px-3 py-2 dark:border-white/12"
               >
                 <FieldContent>
-                  <FieldLabel htmlFor="isRecurring">Repeat every month</FieldLabel>
+                  <FieldLabel htmlFor="isRecurring">
+                    {t("dashboard.forms.budget.repeatEveryMonth")}
+                  </FieldLabel>
                   <FieldDescription>
-                    Automatically creates next month&apos;s budget
+                    {t("dashboard.forms.budget.autoCreateNextMonth")}
                   </FieldDescription>
                 </FieldContent>
                 <Controller
@@ -195,7 +204,7 @@ export function BudgetForm() {
               </Field>
               {watch("isRecurring") === true && (
                 <div className="rounded-lg bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900/50 px-3 py-2 text-sm text-orange-800 dark:text-orange-300">
-                  This budget runs for the current calendar month — {monthRange}
+                  {t("dashboard.forms.budget.budgetRunsCurrentMonth", { monthRange })}
                 </div>
               )}
             </FieldGroup>
@@ -205,10 +214,10 @@ export function BudgetForm() {
                   variant="outline"
                   className="text-red-500 dark:text-red-500 dark:hover:text-red-500"
                 >
-                  Cancel
+                  {t("dashboard.forms.budget.cancel")}
                 </Button>
               </DialogClose>
-              <Button type="submit">Create</Button>
+              <Button type="submit">{t("dashboard.forms.budget.create")}</Button>
             </DialogFooter>
           </form>
         </FormProvider>

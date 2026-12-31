@@ -13,6 +13,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LoaderCircle } from "lucide-react";
 import { Controller, FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { Transaction } from "./IncomeForm";
 import ExpenseSelect from "./Selectors/ExpenseSelector";
 import { Switch } from "@/components/ui/switch";
@@ -24,6 +25,7 @@ export function ExpenseForm({ onClose }: { onClose: () => void }) {
   const queryClient = useQueryClient();
   const posthog = usePostHog();
   const { data } = useUserPreferences();
+  const { t } = useTranslation();
 
   const {
     register,
@@ -37,7 +39,7 @@ export function ExpenseForm({ onClose }: { onClose: () => void }) {
     mutationFn: createNewTransaction,
     onError: (error) => {
       console.error(error);
-      toast.error(error?.message ?? "Failed to add expense. Please try again.");
+      toast.error(error?.message ?? t("dashboard.forms.expense.failedToAdd"));
     },
     onSuccess: async (_data, variables) => {
       posthog?.capture("expense_added", {
@@ -47,7 +49,7 @@ export function ExpenseForm({ onClose }: { onClose: () => void }) {
         is_recurring: Boolean(variables.isRecurring),
         has_description: Boolean(variables.description),
       });
-      toast.success("Add New Expense Successfully");
+      toast.success(t("dashboard.forms.expense.addedSuccessfully"));
       await queryClient.invalidateQueries({
         queryKey: ["transactions"],
       });
@@ -95,14 +97,15 @@ export function ExpenseForm({ onClose }: { onClose: () => void }) {
       <form onSubmit={handleSubmit(onSubmit)}>
         <FieldGroup className="my-8">
           <Field>
-            <Label htmlFor="amount">Amount</Label>
+            <Label htmlFor="amount">{t("dashboard.forms.expense.amount")}</Label>
             <Controller
               name="amount"
               control={methods.control}
               rules={{
-                required: "Amount is required",
-                min: { value: 0.01, message: "Amount must be greater than 0" },
-                validate: (v) => (v !== undefined && v > 0) || "Amount must be greater than 0",
+                required: t("dashboard.forms.expense.amountRequired"),
+                min: { value: 0.01, message: t("dashboard.forms.expense.amountGreaterThanZero") },
+                validate: (v) =>
+                  (v !== undefined && v > 0) || t("dashboard.forms.expense.amountGreaterThanZero"),
               }}
               render={({ field }) => (
                 <AmountInput
@@ -122,17 +125,17 @@ export function ExpenseForm({ onClose }: { onClose: () => void }) {
               <input
                 type="hidden"
                 {...register("categoryId", {
-                  required: "Please select an expense category",
+                  required: t("dashboard.forms.expense.selectExpenseCategory"),
                 })}
               />
               <Field>
-                <Label htmlFor="source">Category</Label>
+                <Label htmlFor="source">{t("dashboard.forms.expense.category")}</Label>
                 <ExpenseSelect />
                 <FieldError className="text-red-500" errors={[errors.categoryId]} />
               </Field>
             </div>
             <div>
-              <Label>Recurred</Label>
+              <Label>{t("dashboard.forms.expense.recurred")}</Label>
               <div className="mt-1.5 h-12 flex items-center justify-center">
                 <Controller
                   name="isRecurring"
@@ -152,7 +155,7 @@ export function ExpenseForm({ onClose }: { onClose: () => void }) {
 
           <Field>
             <div className="flex items-center justify-between">
-              <Label htmlFor="desc">{"Description (optional)"}</Label>
+              <Label htmlFor="desc">{t("dashboard.forms.expense.descriptionOptional")}</Label>
               <p
                 className={cn(
                   "text-sm",
@@ -169,19 +172,23 @@ export function ExpenseForm({ onClose }: { onClose: () => void }) {
               {...register("description", {
                 maxLength: {
                   value: 25,
-                  message: "Max length is 25 characters",
+                  message: t("dashboard.forms.expense.maxLength25"),
                 },
               })}
             />
           </Field>
           <Field>
-            <Label htmlFor="date">Date</Label>
+            <Label htmlFor="date">{t("dashboard.forms.expense.date")}</Label>
             <DatePicker />
           </Field>
         </FieldGroup>
         <DialogFooter className="flex flex-row items-center justify-end gap-x-3.5">
           <Button type="submit" className="w-full">
-            {mutation.isPending ? <LoaderCircle className="animate-spin" /> : "Save Transaction"}
+            {mutation.isPending ? (
+              <LoaderCircle className="animate-spin" />
+            ) : (
+              <p>{t("dashboard.forms.expense.saveTransaction")}</p>
+            )}
           </Button>
         </DialogFooter>
       </form>
