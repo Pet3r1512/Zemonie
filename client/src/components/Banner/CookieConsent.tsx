@@ -2,9 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { Cookie } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCookieConsent } from "../../hooks/useCookieConsent";
+import { useTranslation } from "react-i18next";
 
 export default function CookieConsent() {
   const { visible, accept } = useCookieConsent();
+  const { t } = useTranslation();
 
   if (!visible) return null;
 
@@ -19,10 +21,9 @@ export default function CookieConsent() {
             <Cookie className="size-4.5" aria-hidden="true" />
           </span>
           <p className="text-sm text-gray-600 dark:text-gray-300">
-            We use essential cookies to keep you signed in and secure. Zemonie doesn&apos;t use
-            tracking or advertising cookies.{" "}
+            {t("cookie.notice")}{" "}
             <Link to="/cookie-policy" className="font-semibold text-primary hover:underline">
-              Cookie Policy
+              {t("footer.cookiePolicy")}
             </Link>
           </p>
         </div>
@@ -30,7 +31,7 @@ export default function CookieConsent() {
           onClick={accept}
           className="w-full shrink-0 bg-primary text-[#1a0c00] hover:bg-primary/90 sm:w-auto"
         >
-          Got it
+          {t("cookie.gotIt")}
         </Button>
       </div>
     </section>

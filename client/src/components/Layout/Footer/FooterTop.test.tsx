@@ -30,8 +30,7 @@ describe("FooterTop", () => {
   it("renders the tagline", () => {
     render(<FooterTop />);
 
-    expect(screen.getByText(/Smart money management for/)).toBeInTheDocument();
-    expect(screen.getByText("GenZ")).toBeInTheDocument();
+    expect(screen.getByText(/Smart money management for GenZ/)).toBeInTheDocument();
   });
 
   it("renders the version tag", () => {

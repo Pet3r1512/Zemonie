@@ -23,7 +23,8 @@
     "agreeTerms": "By clicking this checkbox, you agree to the terms.",
     "pleaseCompleteVerification": "Please complete the verification",
     "somethingWentWrong": "Something went wrong. Please try again.",
-    "navigatingToDashboard": ", Everything is done! Navigating to dashboard."
+    "navigatingToDashboard": ", Everything is done! Navigating to dashboard.",
+    "toggleTheme": "Toggle theme"
   },
   "auth": {
     "signIn": {
@@ -88,5 +89,42 @@
     "vietnamese": "Tiếng Việt",
     "comingSoon": "Coming Soon",
     "accountSetupCompleted": "account setup completed"
+  },
+  "nav": {
+    "home": "Home",
+    "features": "Features",
+    "aboutUs": "About Us",
+    "faq": "FAQ",
+    "releaseNotes": "Release Notes",
+    "logIn": "Log In",
+    "signUp": "Sign Up"
+  },
+  "footer": {
+    "tagline": "Smart money management for GenZ. Take control of your finances today.",
+    "allRightsReserved": "All rights reserved.",
+    "github": "Github",
+    "product": "Product",
+    "company": "Company",
+    "legal": "Legal",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "cookiePolicy": "Cookie Policy",
+    "features": "Features",
+    "releaseNotes": "Release Notes",
+    "faq": "FAQ",
+    "aboutUs": "About Us"
+  },
+  "cookie": {
+    "notice": "We use essential cookies to keep you signed in and secure. Zemonie doesn't use tracking or advertising cookies.",
+    "cookiePolicy": "Cookie Policy",
+    "gotIt": "Got it"
+  },
+  "release": {
+    "announcement": "Zemonie official version is out now.",
+    "tryItOut": "Try it out!",
+    "dismiss": "Dismiss"
+  },
+  "version": {
+    "loading": "Loading..."
   }
 }

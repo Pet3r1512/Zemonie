@@ -23,7 +23,8 @@
     "agreeTerms": "Bằng cách nhấn vào ô này, bạn đồng ý với các điều khoản.",
     "pleaseCompleteVerification": "Vui lòng hoàn tất xác thực",
     "somethingWentWrong": "Đã có lỗi xảy ra. Vui lòng thử lại.",
-    "navigatingToDashboard": ", tất cả xong! Đang điều hướng đến bảng điều khiển."
+    "navigatingToDashboard": ", tất cả xong! Đang điều hướng đến bảng điều khiển.",
+    "toggleTheme": "Chuyển đổi giao diện"
   },
   "auth": {
     "signIn": {
@@ -88,5 +89,42 @@
     "vietnamese": "Tiếng Việt",
     "comingSoon": "Sắp có",
     "accountSetupCompleted": "thiết lập tài khoản hoàn tất"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "features": "Tính năng",
+    "aboutUs": "Về chúng tôi",
+    "faq": "Câu hỏi thường gặp",
+    "releaseNotes": "Ghi chú phát hành",
+    "logIn": "Đăng nhập",
+    "signUp": "Đăng ký"
+  },
+  "footer": {
+    "tagline": "Quản lý tiền thông minh cho GenZ. Kiểm soát tài chính của bạn ngay hôm nay.",
+    "allRightsReserved": "Bản quyền thuộc về.",
+    "github": "Github",
+    "product": "Sản phẩm",
+    "company": "Công ty",
+    "legal": "Pháp lý",
+    "termsOfService": "Điều khoản dịch vụ",
+    "privacyPolicy": "Chính sách bảo mật",
+    "cookiePolicy": "Chính sách cookie",
+    "features": "Tính năng",
+    "releaseNotes": "Ghi chú phát hành",
+    "faq": "Câu hỏi thường gặp",
+    "aboutUs": "Về chúng tôi"
+  },
+  "cookie": {
+    "notice": "Chúng tôi sử dụng cookie cần thiết để giữ cho bạn đăng nhập và bảo mật. Zemonie không sử dụng cookie theo dõi hoặc quảng cáo.",
+    "cookiePolicy": "Chính sách cookie",
+    "gotIt": "Đã hiểu"
+  },
+  "release": {
+    "announcement": "Phiên bản chính thức của Zemonie đã ra mắt.",
+    "tryItOut": "Thử ngay!",
+    "dismiss": "Bỏ qua"
+  },
+  "version": {
+    "loading": "Đang tải..."
   }
 }

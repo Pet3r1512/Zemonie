@@ -2,10 +2,12 @@ import { useCurrentUrl } from "@/hooks/useCurrentUrl";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { RELEASE_BANNER_KEY, useReleaseBannerVisible } from "@/hooks/useReleaseBanner";
+import { useTranslation } from "react-i18next";
 
 export function Release() {
   const [visible, setVisible] = useReleaseBannerVisible();
   const currentUrl = useCurrentUrl().currUrl;
+  const { t } = useTranslation();
 
   if (!visible) return null;
 
@@ -21,7 +23,7 @@ export function Release() {
   return (
     <div className="relative z-[60] flex h-11 items-center justify-center gap-2 bg-linear-to-br from-primary to-secondary px-4 text-xs md:text-sm text-white font-bold cursor-default">
       <div className="flex items-center gap-x-1">
-        <p>Zemonie official version is out now.</p>
+        <p>{t("release.announcement")}</p>
         <svg
           viewBox="0 0 64 64"
           xmlns="http://www.w3.org/2000/svg"
@@ -157,13 +159,13 @@ export function Release() {
           className="font-semibold underline underline-offset-2 hover:opacity-90"
           onClick={dismiss}
         >
-          Try it out!
+          {t("release.tryItOut")}
         </Link>
       </div>
       <button
         onClick={dismiss}
         className="ml-2 shrink-0 rounded p-0.5 hover:bg-white/20"
-        aria-label="Dismiss"
+        aria-label={t("release.dismiss")}
       >
         <X size={16} />
       </button>

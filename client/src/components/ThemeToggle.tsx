@@ -1,16 +1,18 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import { cn } from "../lib/utils";
+import { useTranslation } from "react-i18next";
 
 const ThemeToggle = () => {
   const { theme, toggleTheme } = useTheme();
+  const { t } = useTranslation();
 
   return (
     <label className="relative inline-block w-fit">
       <input
         type="checkbox"
         className="peer sr-only"
-        aria-label="Toggle theme"
+        aria-label={t("common.toggleTheme")}
         checked={theme === "dark"}
         onChange={toggleTheme}
       />
