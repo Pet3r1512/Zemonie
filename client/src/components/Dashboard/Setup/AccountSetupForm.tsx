@@ -5,9 +5,10 @@ import { cn } from "@/lib/utils";
 import { usePostHog } from "@posthog/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { LoaderCircle } from "lucide-react";
-import { SubmitHandler, useEffect, useForm, useState } from "react-hook-form";
+import { SubmitHandler, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { i18n, LANGUAGE_STORAGE_KEY } from "@/locales/i18n";
+import { useEffect, useState } from "react";
+import i18n, { LANGUAGE_STORAGE_KEY } from "@/locales/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "../../ui/card";
 import { Label } from "../../ui/label";
 import {
