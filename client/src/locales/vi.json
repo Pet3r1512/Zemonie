@@ -316,6 +316,33 @@
     "getStarted": "Bắt đầu",
     "learnMore": "Tìm hiểu thêm"
   },
+  "features": {
+    "privacyForYou": "Xây dựng cho quyền riêng tư, thiết kế cho bạn",
+    "subheading": "Không đăng nhập ngân hàng, không khai thác dữ liệu — chỉ theo dõi được mã hóa, tự động hóa lặp lại, và bảng xếp hạng giúp tiết kiệm thật thú vị.",
+    "card1Label": "Không Chi Phí",
+    "card1Title": "Miễn phí & Mã nguồn mở. Vĩnh viễn.",
+    "card1Desc": "Phát hành theo giấy phép AGPL-3.0. Kiểm tra mã nguồn trên GitHub.",
+    "card2Label": "Xây Dựng Khác Nhau",
+    "card2Title": "Tài chính, Nhưng Thú Vị",
+    "card2Desc": "Bảng điều khiển cá nhân hóa với các biểu đồ và phân tích hữu ích.",
+    "card3Label": "Quan Trọng Nhất Là Quyền Riêng Tư",
+    "card3Title": "Mã Hóa Ở Trạng Thái Nghỉ",
+    "card3Desc": "Số tiền và mô tả giao dịch được mã hóa ở trạng thái nghỉ (AES-GCM). Zemonie giữ khóa mã hóa chung trên máy chủ của chúng tôi và có thể giải mã dữ liệu này cho các tính năng ứng dụng bình thường; điều này không phải là mã hóa từ đầu đến cuối.",
+    "card4Label": "Không Cần Đăng Nhập Ngân Hàng",
+    "card4Title": "Bạn Là Người Kiểm Soát",
+    "card4Desc": "Theo dõi chi tiêu bằng ví và phong bì — chúng tôi không bao giờ yêu cầu thông tin đăng nhập ngân hàng thực tế của bạn.",
+    "card5Label": "Thiết Lập Một Lần - Luân Trực",
+    "card5Title": "Giao Dịch Lặp Lại",
+    "card5Desc": "Tự động lên lịch tiền thuê nhà, khoản đăng ký hoặc thu nhập của bạn",
+    "card6Label": "Chi Tiêu & Trưng Bày",
+    "card6Title": "Thành Tử Chia Sẻ",
+    "card6Desc": "Kiếm các huy hiệu độc đáo dựa trên cách bạn chi tiêu — sau đó chia sẻ chúng với bạn bè."
+  },
+  "cta": {
+    "heading": "Bắt đầu hôm nay và đạt được mục tiêu tài chính của bạn.",
+    "getStarted": "Bắt đầu",
+    "exploreFeatures": "Khám phá tính năng"
+  },
   "errors": {
     "pageNotFound": "Không tìm thấy trang",
     "goBackHome": "Quay lại trang chủ",

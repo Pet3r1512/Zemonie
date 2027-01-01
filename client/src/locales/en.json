@@ -316,6 +316,33 @@
     "getStarted": "Get Started",
     "learnMore": "Learn More"
   },
+  "features": {
+    "privacyForYou": "Built for privacy, designed for you",
+    "subheading": "No bank logins, no data mining — just encrypted tracking, recurring automation, and a leaderboard that makes saving actually fun.",
+    "card1Label": "No Catch",
+    "card1Title": "Free & Open Source. Forever.",
+    "card1Desc": "AGPL-3.0 licensed. Check the code yourself on GitHub.",
+    "card2Label": "Built Different",
+    "card2Title": "Finance, But Fun",
+    "card2Desc": "Personalised dashboard with useful charts and analysis.",
+    "card3Label": "Privacy First",
+    "card3Title": "Encryption at Rest",
+    "card3Desc": "Transaction amounts and descriptions are encrypted at rest (AES-GCM). Zemonie holds the shared encryption key on our servers and can decrypt this data for normal app features; it is not end-to-end encryption.",
+    "card4Label": "No Bank Login Required",
+    "card4Title": "You're In Control",
+    "card4Desc": "Track spending with wallets and envelopes — we never ask for your actual bank credentials.",
+    "card5Label": "Set Once - Stay Accurate",
+    "card5Title": "Recurring Transactions",
+    "card5Desc": "Automatically schedule your rent, subscriptions or income",
+    "card6Label": "Spend & Show Off",
+    "card6Title": "Shareable Achievements",
+    "card6Desc": "Earn unique badges based on how you spend — then share them with friends."
+  },
+  "cta": {
+    "heading": "Get started today and achieve your financial goals.",
+    "getStarted": "Get started",
+    "exploreFeatures": "Explore features"
+  },
   "errors": {
     "pageNotFound": "Page Not Found",
     "goBackHome": "Go Back Home",
