@@ -357,5 +357,47 @@
     "helpFinances": "Whether you're just starting or scaling up, we'd love to help you take control of your finances.",
     "getStartedFree": "Get Started Free",
     "getInTouch": "Get in Touch"
+  },
+  "aboutUsValues": {
+    "title": "What we believe",
+    "subtitle": "The principles that guide every decision we make",
+    "peopleFirst": "People First",
+    "peopleFirstDesc": "We build for real humans with real financial lives. Every decision starts with the question: does this genuinely help our users?",
+    "trustByDesign": "Trust by Design",
+    "trustByDesignDesc": "Your financial data is sensitive. We treat it that way — with transparent practices, strong security, and a strict no-selling policy.",
+    "clarityOverComplexity": "Clarity over Complexity",
+    "clarityOverComplexityDesc": "Money is already complicated. Our job is to make it simpler — never to add another layer of jargon or noise.",
+    "builtForEveryone": "Built for Everyone",
+    "builtForEveryoneDesc": "Financial wellness shouldn't be a luxury. We design for users at every income level, from first paycheck to retirement planning."
+  },
+  "aboutUsTimeline": {
+    "title": "Our journey",
+    "subtitle": "From idea to impact",
+    "m1Year": "2024",
+    "m1Title": "The Beginning",
+    "m1Desc": "Zemonie was founded with a simple vision: make personal finance easier, smarter, and less stressful for everyone.",
+    "m2Year": "2025",
+    "m2Title": "Product Development",
+    "m2Desc": "The core product began taking shape, transforming early concepts and ideas into a real platform focused on modern financial management.",
+    "m3Year": "April 2026",
+    "m3Title": "Closed Beta Launch",
+    "m3Desc": "The first closed beta was released to selected users for testing, feedback, and product refinement.",
+    "m4Year": "May 2026",
+    "m4Title": "Open Beta Release",
+    "m4Desc": "Zemonie opened its beta access to the public, allowing more users to experience and help shape the platform.",
+    "m5Year": "Sep 2026",
+    "m5Title": "Official Release 🚀",
+    "m5Desc": "Zemonie launches its first official version (v1.1.0), bringing a stable, secure and refined money-management experience — complete with email verification, password recovery, and detailed financial insights — to everyone.",
+    "m6Year": "Nov 2026",
+    "m6Title": "V1.2.0 - Huge UI Updates 🔊",
+    "m6Desc": "A brand-new look across the app, with clearer colors, spacing, and layouts on every page. Dates and times now match your local time zone, and a new cookie consent pop-up lets you choose your privacy preferences."
+  },
+  "aboutUsTeam": {
+    "sectionTitle": "Our Team",
+    "heading": "The people behind Zemonie",
+    "subheading": "A small team with a big vision",
+    "peterName": "Peter Pham",
+    "peterRole": "Founder & CEO",
+    "peterBio": "Software Engineer"
   }
 }

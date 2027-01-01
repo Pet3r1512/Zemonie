@@ -357,5 +357,47 @@
     "helpFinances": "Bạn đang bắt đầu hay mở rộng quy mô, chúng tôi sẽ giúp bạn kiểm soát tài chính của mình.",
     "getStartedFree": "Bắt đầu miễn phí",
     "getInTouch": "Liên hệ với chúng tôi"
+  },
+  "aboutUsValues": {
+    "title": "Những gì chúng tôi tin tưởng",
+    "subtitle": "Các nguyên tắc hướng dẫn mọi quyết định chúng tôi đưa ra",
+    "peopleFirst": "Nhân Bản Đầu",
+    "peopleFirstDesc": "Chúng tôi xây dựng cho những người thực sự với cuộc tài chính thực tế. Mọi quyết định đều bắt đầu bằng câu hỏi: điều này có thực sự giúp người dùng của chúng tôi không?",
+    "trustByDesign": "Tin Cậy Thiết Kế Sẵn",
+    "trustByDesignDesc": "Dữ liệu tài chính của bạn nhạy cảm. Chúng tôi xử lý nó theo cách đó — với các thực hành trong suốt, bảo mật mạnh mẽ, và chính sách không bán chặt chẽ.",
+    "clarityOverComplexity": "Sáng Sứng Trên Phức Tạp",
+    "clarityOverComplexityDesc": "Tiền đã phức tạp rồi. Nhiệm vụ của chúng tôi là làm cho nó đơn giản hơn — không bao giờ thêm một lớp thuật ngữ hay tiếng ồn.",
+    "builtForEveryone": "Xây Dựng Dành Cho Mọi Người",
+    "builtForEveryoneDesc": "Sức khỏe tài chính không nên là một sự xa xỉ. Chúng tôi thiết kế cho người dùng ở mọi mức thu nhập, từ phả lương đầu tiên đến lập kế hoạch hưu trí."
+  },
+  "aboutUsTimeline": {
+    "title": "Hành trình của chúng tôi",
+    "subtitle": "Từ ý tưởng đến tác động",
+    "m1Year": "2024",
+    "m1Title": "Bắt Đầu",
+    "m1Desc": "Zemonie được thành lập với tầm nhìn đơn giản: làm cho tài chính cá nhân dễ dàng, thông minh và ít stress hơn cho mọi người.",
+    "m2Year": "2025",
+    "m2Title": "Phát Triển Sản Phẩm",
+    "m2Desc": "Sản phẩm cốt lõi bắt đầu có hình dáng, biến các khái niệm và ý tưởng đầu tiên thành một nền tảng thực sự tập trung vào quản lý tài chính hiện đại.",
+    "m3Year": "Tháng 4 2026",
+    "m3Title": "Khởi Động Kiểm Tra Ségrét",
+    "m3Desc": "Kiểm tra ségrét đầu tiên được phát hành cho các người dùng được chọn để kiểm tra, phản hồi và hoàn thiện sản phẩm.",
+    "m4Year": "Tháng 5 2026",
+    "m4Title": "Phát Hành Kiểm Tra Công Cùng",
+    "m4Desc": "Zemonie mở quyền truy cập kiểm tra cho công chúng, cho phép nhiều người dùng hơn trải nghiệm và giúp định hình nền tảng.",
+    "m5Year": "Tháng 9 2026",
+    "m5Title": "Phát Hành Chính Thức 🚀",
+    "m5Desc": "Zemonie ra mắt phiên bản chính thức đầu tiên (v1.1.0), mang đến trải nghiệm quản lý tiền ổn định, bảo mật và đã được chỉnh sửa hoàn chỉnh — kèm theo xác thực email, khôi phục mật khẩu, và các hiểu biết tài chính chi tiết — đến mọi người.",
+    "m6Year": "Tháng 11 2026",
+    "m6Title": "V1.2.0 - Cập Nhật Giao Diện Lớn 🔊",
+    "m6Desc": "Một giao diện mới hoàn toàn trên toàn ứng dụng, với màu sắc, khoảng cách và bố cục rõ ràng hơn trên mọi trang. Ngày và giờ giờ đây khúm zona múi giờ địa phương của bạn, và một pop-up đồng ý cookie mới cho phép bạn chọn tùy chọn quyền riêng tư của mình."
+  },
+  "aboutUsTeam": {
+    "sectionTitle": "Đội Ngũ Của Chúng Tôi",
+    "heading": "Những người đằng sau Zemonie",
+    "subheading": "Một nhóm nhỏ với tầm nhìn lớn",
+    "peterName": "Peter Pham",
+    "peterRole": "Giám Đạo Lý & Giám Đốc Điều Hành",
+    "peterBio": "Kỹ sư Phần Mềm"
   }
 }
