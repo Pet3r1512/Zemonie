@@ -10,6 +10,7 @@ import { Eye, EyeOff, LoaderCircle, Save } from "lucide-react";
 import { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 export interface UpdatePassswordFormType {
   currentPassword: string;
@@ -24,6 +25,7 @@ export default function UpdatePassword() {
 
   const queryClient = useQueryClient();
   const posthog = usePostHog();
+  const { t } = useTranslation();
 
   const {
     register,
@@ -37,7 +39,7 @@ export default function UpdatePassword() {
     mutationKey: ["updatePassword"],
     mutationFn: ChangePassword,
     onError: (error) => {
-      return toast.error(error.message || "Something went wrong. Please try again.");
+      return toast.error(error.message || t("common.somethingWentWrong"));
     },
     onSuccess: async () => {
       posthog?.capture("password_changed");
@@ -46,7 +48,7 @@ export default function UpdatePassword() {
       setHideNewPassword(true);
       setHideNewConfirmPassword(true);
       await queryClient.invalidateQueries({ queryKey: ["session"] });
-      toast.success("Password is updated successfully");
+      toast.success(t("dashboard.settings.password.updatedSuccessfully"));
     },
   });
 
@@ -63,7 +65,8 @@ export default function UpdatePassword() {
               htmlFor="currentPassword"
               className="text-sm font-medium text-gray-900 dark:text-white"
             >
-              Current Password <span className="text-red-500">*</span>
+              {t("dashboard.settings.password.currentPassword")}{" "}
+              <span className="text-red-500">*</span>
             </Label>
             <div className="relative">
               <Input
@@ -72,14 +75,14 @@ export default function UpdatePassword() {
                 role="currentPasswordInput"
                 className="h-10 dark:bg-white/5 dark:border-white/12 dark:placeholder:text-white/60"
                 {...register("currentPassword", {
-                  required: "Current password is required",
+                  required: t("dashboard.settings.password.currentPasswordRequired"),
                   minLength: {
                     value: 8,
-                    message: "Password must be at least 8 characters long",
+                    message: t("auth.signUp.passwordMinLength"),
                   },
                   pattern: {
                     value: /^(?=.*[A-Za-z])(?=.*\d).{8,}$/,
-                    message: "Minimum 8 characters, at least one letter and one number",
+                    message: t("auth.signUp.passwordMinChars"),
                   },
                 })}
               />
@@ -87,7 +90,9 @@ export default function UpdatePassword() {
                 tabIndex={-1}
                 type="button"
                 data-testid="currentpassword-toggle"
-                aria-label={hideCurrentPassword ? "Show current password" : "Hide current password"}
+                aria-label={
+                  hideCurrentPassword ? t("common.showPassword") : t("common.hidePassword")
+                }
                 className="absolute top-1/2 right-2.5 -translate-y-1/2"
                 onClick={() => {
                   setHideCurrentPassword((prev) => !prev);
@@ -105,7 +110,7 @@ export default function UpdatePassword() {
               htmlFor="newPassword"
               className="text-sm font-medium text-gray-900 dark:text-white"
             >
-              New Password <span className="text-red-500">*</span>
+              {t("dashboard.settings.password.newPassword")} <span className="text-red-500">*</span>
             </Label>
             <div className="relative">
               <Input
@@ -114,25 +119,25 @@ export default function UpdatePassword() {
                 role="newPasswordInput"
                 className="h-10 dark:bg-white/5 dark:border-white/12 dark:placeholder:text-white/60"
                 {...register("newPassword", {
-                  required: "New password is required",
+                  required: t("dashboard.settings.password.newPasswordRequired"),
                   minLength: {
                     value: 8,
-                    message: "Password must be at least 8 characters long",
+                    message: t("auth.signUp.passwordMinLength"),
                   },
                   pattern: {
                     value: /^(?=.*[A-Za-z])(?=.*\d).{8,}$/,
-                    message: "Minimum 8 characters, at least one letter and one number",
+                    message: t("auth.signUp.passwordMinChars"),
                   },
                   validate: (value) =>
                     value !== getValues("currentPassword") ||
-                    "New password must different with current password",
+                    t("dashboard.settings.password.newPasswordDifferent"),
                 })}
               />
               <button
                 tabIndex={-1}
                 type="button"
                 data-testid="newpassword-toggle"
-                aria-label={hideNewPassword ? "Show new password" : "Hide new password"}
+                aria-label={hideNewPassword ? t("common.showPassword") : t("common.hidePassword")}
                 className="absolute top-1/2 right-2.5 -translate-y-1/2"
                 onClick={() => {
                   setHideNewPassword((prev) => !prev);
@@ -150,7 +155,8 @@ export default function UpdatePassword() {
               htmlFor="newPassword"
               className="text-sm font-medium text-gray-900 dark:text-white"
             >
-              Confirm New Password <span className="text-red-500">*</span>
+              {t("dashboard.settings.password.confirmNewPassword")}{" "}
+              <span className="text-red-500">*</span>
             </Label>
             <div className="relative">
               <Input
@@ -159,9 +165,9 @@ export default function UpdatePassword() {
                 role="newPasswordConfirmInput"
                 className="h-10 dark:bg-white/5 dark:border-white/12 dark:placeholder:text-white/60"
                 {...register("newPasswordConfirm", {
-                  required: "New password confirm is required",
+                  required: t("dashboard.settings.password.newPasswordConfirmRequired"),
                   validate: (value) =>
-                    value === getValues("newPassword") || "The passwords do not match",
+                    value === getValues("newPassword") || t("auth.signUp.passwordsDoNotMatch"),
                 })}
               />
               <button
@@ -169,7 +175,7 @@ export default function UpdatePassword() {
                 type="button"
                 data-testid="newpassword-confirm-toggle"
                 aria-label={
-                  hideNewConfirmPassword ? "Show confirm password" : "Hide confirm password"
+                  hideNewConfirmPassword ? t("common.showPassword") : t("common.hidePassword")
                 }
                 className="absolute top-1/2 right-2.5 -translate-y-1/2"
                 onClick={() => {
@@ -194,7 +200,7 @@ export default function UpdatePassword() {
             ) : (
               <Save />
             )}
-            Update Password
+            {t("dashboard.settings.password.updatePassword")}
           </Button>
         </FieldGroup>
       </form>

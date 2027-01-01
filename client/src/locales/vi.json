@@ -75,7 +75,19 @@
     "overall": {},
     "transactions": {},
     "budgets": {},
-    "settings": {},
+    "settings": {
+      "password": {
+        "currentPassword": "Mật khẩu hiện tại",
+        "newPassword": "Mật khẩu mới",
+        "confirmNewPassword": "Xác nhận mật khẩu mới",
+        "currentPasswordRequired": "Mật khẩu hiện tại là bắt buộc",
+        "newPasswordRequired": "Mật khẩu mới là bắt buộc",
+        "newPasswordConfirmRequired": "Xác nhận mật khẩu mới là bắt buộc",
+        "newPasswordDifferent": "Mật khẩu mới phải khác với mật khẩu hiện tại",
+        "updatedSuccessfully": "Mật khẩu đã được cập nhật thành công",
+        "updatePassword": "Cập nhật mật khẩu"
+      }
+    },
     "profile": {},
     "reviews": {},
     "forms": {
@@ -123,6 +135,14 @@
         "cancel": "Hủy",
         "create": "Tạo"
       }
+    },
+    "layout": {
+      "setupCheckFailed": "Kiểm tra thiết lập thất bại",
+      "setupCheckFailedDesc": "Không thể xác minh trạng thái thiết lập tài khoản của bạn.",
+      "welcome": "Chào {name}!",
+      "unableToVerify": "Không thể xác minh thiết lập tài khoản",
+      "setupErrorDesc": "Có lỗi xảy ra khi kiểm tra trạng thái tài khoản của bạn. Vui lòng thử lại.",
+      "retry": "Thử lại"
     }
   },
   "setup": {

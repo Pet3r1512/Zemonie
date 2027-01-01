@@ -75,7 +75,19 @@
     "overall": {},
     "transactions": {},
     "budgets": {},
-    "settings": {},
+    "settings": {
+      "password": {
+        "currentPassword": "Current Password",
+        "newPassword": "New Password",
+        "confirmNewPassword": "Confirm New Password",
+        "currentPasswordRequired": "Current password is required",
+        "newPasswordRequired": "New password is required",
+        "newPasswordConfirmRequired": "New password confirm is required",
+        "newPasswordDifferent": "New password must different with current password",
+        "updatedSuccessfully": "Password is updated successfully",
+        "updatePassword": "Update Password"
+      }
+    },
     "profile": {},
     "reviews": {},
     "forms": {
@@ -123,6 +135,14 @@
         "cancel": "Cancel",
         "create": "Create"
       }
+    },
+    "layout": {
+      "setupCheckFailed": "Setup check failed",
+      "setupCheckFailedDesc": "Could not verify your account setup status.",
+      "welcome": "{name}!",
+      "unableToVerify": "Unable to verify account setup",
+      "setupErrorDesc": "There was an error checking your account status. Please try again.",
+      "retry": "Retry"
     }
   },
   "setup": {
