@@ -306,15 +306,29 @@
   "home": {
     "heroTitle": "Finance Assistant for Gen Z",
     "heroDesc": "Track income, label expenses, and visualise your financial data.",
+    "heroMasterYourMoney": "Master Your Money,",
+    "heroSmarterFasterSafer": "Smarter, Faster, Safer.",
+    "heroDescription": "The first fully integrated money management experience. No spreadsheets, no guesswork — Zemonie empowers you to track income, label expenses, and grow your savings from one clean dashboard.",
     "features": "Features",
     "aboutUs": "About Us",
     "faq": "FAQ",
     "releaseNotes": "Release Notes",
-    "getStarted": "Get Started"
+    "getStarted": "Get Started",
+    "learnMore": "Learn More"
   },
   "errors": {
     "pageNotFound": "Page Not Found",
     "goBackHome": "Go Back Home",
+    "tryAgain": "Try Again",
     "somethingWentWrong": "Something went wrong"
+  },
+  "aboutUs": {
+    "ourStory": "Our Story",
+    "buildingFuture": "We're building the future of personal finance",
+    "description": "started with a simple belief: managing money should feel empowering, not overwhelming. We're here to make that real.",
+    "joinJourney": "Join us on the journey",
+    "helpFinances": "Whether you're just starting or scaling up, we'd love to help you take control of your finances.",
+    "getStartedFree": "Get Started Free",
+    "getInTouch": "Get in Touch"
   }
 }

@@ -3,10 +3,12 @@ import { ArrowRight, Sparkles, TrendingUp } from "lucide-react";
 import Team from "./Team";
 import Timeline from "./Timeline";
 import Values from "./Values";
+import { useTranslation } from "react-i18next";
 
 const BTN_GRADIENT = "linear-gradient(135deg, #ff9d33 0%, #ff7900 55%, #ff6200 100%)";
 
 export default function About() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen flex flex-col">
       <main className="flex-1">
@@ -17,17 +19,14 @@ export default function About() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#ff7900]/30 bg-[#ff7900]/10 mb-6 cursor-default">
               <Sparkles size={16} className="text-primary dark:text-[#ff9a3d]" />
               <span className="text-[13px] font-semibold text-primary dark:text-[#ff9a3d]">
-                Our Story
+                {t("aboutUs.ourStory")}
               </span>
             </div>
             <h1 className="font-display font-bold tracking-[-0.03em] text-gray-900 dark:text-white text-4xl md:text-5xl lg:text-6xl mb-6">
-              We're building the
-              <br />
-              <span className="text-primary">future of personal finance</span>
+              {t("aboutUs.buildingFuture")}
             </h1>
             <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              <strong className="text-primary">Zemonie</strong> started with a simple belief:
-              managing money should feel empowering, not overwhelming. We're here to make that real.
+              <strong className="text-primary">Zemonie</strong> {t("aboutUs.description")}
             </p>
           </div>
         </section>
@@ -43,11 +42,10 @@ export default function About() {
               <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#ff7900_18%,#ffc48a_50%,#ff7900_82%,transparent)] shadow-[0_0_16px_2px_rgba(255,121,0,0.6)]" />
               <TrendingUp size={48} className="text-primary dark:text-[#ff9a3d] mx-auto mb-6" />
               <h2 className="font-display font-bold tracking-[-0.03em] text-3xl md:text-4xl text-gray-900 dark:text-white mb-4">
-                Join us on the journey
+                {t("aboutUs.joinJourney")}
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-                Whether you're just starting or scaling up, we'd love to help you take control of
-                your finances.
+                {t("aboutUs.helpFinances")}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
@@ -55,7 +53,7 @@ export default function About() {
                   className="inline-flex items-center justify-center rounded-full px-8 py-4 font-semibold text-[#1a0c00] transition-all duration-200 hover:brightness-110 hover:shadow-[0_0_28px_rgba(255,121,0,0.5)]"
                   style={{ backgroundImage: BTN_GRADIENT }}
                 >
-                  Get Started Free
+                  {t("aboutUs.getStartedFree")}
                   <ArrowRight size={20} className="ml-2" />
                 </Link>
                 <a
@@ -63,7 +61,7 @@ export default function About() {
                   target="_blank"
                   className="inline-flex items-center justify-center rounded-full px-8 py-4 border border-gray-200 bg-white font-semibold text-gray-900 transition-all duration-200 hover:border-[#ff7900]/40 hover:bg-gray-50 dark:border-white/12 dark:bg-white/5 dark:text-white dark:hover:bg-white/8"
                 >
-                  Get in Touch
+                  {t("aboutUs.getInTouch")}
                 </a>
               </div>
             </div>

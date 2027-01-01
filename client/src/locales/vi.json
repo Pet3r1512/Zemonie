@@ -306,15 +306,29 @@
   "home": {
     "heroTitle": "Trợ lý tài chính cho Gen Z",
     "heroDesc": "Theo dõi thu nhập, nhãn chi tiêu, và hình dung dữ liệu tài chính của bạn.",
+    "heroMasterYourMoney": "Quản lý tiền bạc của bạn,",
+    "heroSmarterFasterSafer": "Thông minh, Nhanh, An toàn.",
+    "heroDescription": "Trải nghiệm quản lý tiền hoàn chỉnh đầu tiên. Không bảng tính, không đoán — Zemonie trao quyền cho bạn theo dõi thu nhập, gán nhãn chi tiêu, và tăng tiền tiết kiệm từ một bảng điều khiển sạch sẽ.",
     "features": "Tính năng",
     "aboutUs": "Về chúng tôi",
     "faq": "Câu hỏi thường gặp",
     "releaseNotes": "Ghi chú phát hành",
-    "getStarted": "Bắt đầu"
+    "getStarted": "Bắt đầu",
+    "learnMore": "Tìm hiểu thêm"
   },
   "errors": {
     "pageNotFound": "Không tìm thấy trang",
     "goBackHome": "Quay lại trang chủ",
+    "tryAgain": "Thử lại",
     "somethingWentWrong": "Đã có lỗi xảy ra"
+  },
+  "aboutUs": {
+    "ourStory": "Chuyện của chúng tôi",
+    "buildingFuture": "Chúng tôi đang xây dựng tương lai của tài chính cá nhân",
+    "description": "bắt đầu từ một niềm tin đơn giản: quản lý tiền bạc nên cảm thấy dễ dàng, không quá phức tạp. Chúng tôi ở đây để làm điều đó thành thật.",
+    "joinJourney": "Hãy cùng chúng tôi trên hành trình này",
+    "helpFinances": "Bạn đang bắt đầu hay mở rộng quy mô, chúng tôi sẽ giúp bạn kiểm soát tài chính của mình.",
+    "getStartedFree": "Bắt đầu miễn phí",
+    "getInTouch": "Liên hệ với chúng tôi"
   }
 }
