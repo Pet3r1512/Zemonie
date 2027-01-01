@@ -3,10 +3,12 @@ import { usePostHog } from "@posthog/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 export default function useReviewMutations(onSaved: () => void) {
   const queryClient = useQueryClient();
   const posthog = usePostHog();
+  const { t } = useTranslation();
   const isActiveRef = useRef(true);
 
   useEffect(() => {
@@ -35,10 +37,10 @@ export default function useReviewMutations(onSaved: () => void) {
         has_feedback: Boolean(variables.feedback),
         is_anonymous: variables.isAnonymous,
       });
-      return onSuccess("Thanks for your review!");
+      return onSuccess(t("reviews.thanksForReview"));
     },
     onError: (error) => {
-      toast.error(error.message || "Could not save your review. Please try again.");
+      toast.error(error.message || t("reviews.couldNotSave"));
     },
   });
 
@@ -51,10 +53,10 @@ export default function useReviewMutations(onSaved: () => void) {
         has_feedback: Boolean(variables.feedback),
         is_anonymous: variables.isAnonymous,
       });
-      return onSuccess("Review updated");
+      return onSuccess(t("reviews.reviewUpdated"));
     },
     onError: (error) => {
-      toast.error(error.message || "Could not save your review. Please try again.");
+      toast.error(error.message || t("reviews.couldNotSave"));
     },
   });
 
@@ -62,10 +64,10 @@ export default function useReviewMutations(onSaved: () => void) {
     ...trpc.reviews.deleteMine.mutationOptions(),
     onSuccess: () => {
       posthog?.capture("review_deleted");
-      return onSuccess("Review deleted");
+      return onSuccess(t("reviews.reviewDeleted"));
     },
     onError: (error) => {
-      toast.error(error.message || "Could not delete your review. Please try again.");
+      toast.error(error.message || t("reviews.couldNotDelete"));
     },
   });
 
