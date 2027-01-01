@@ -6,19 +6,21 @@ import EmailVerifyDialog from "./EmailVerifyDialog";
 import { CalendarPlus2, CheckCircle, Lock, Mail, ShieldAlert, User } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useTranslation } from "react-i18next";
 
 const profileFields = [
-  { label: "Name", key: "name", icon: User },
-  { label: "Email", key: "email", icon: Mail },
+  { label: "profile.name", key: "name", icon: User },
+  { label: "profile.email", key: "email", icon: Mail },
   {
-    label: "Joined",
+    label: "profile.join",
     key: "join",
     icon: CalendarPlus2,
   },
-  { label: "Sign-in Method", key: "method", icon: Lock },
+  { label: "profile.signInMethod", key: "method", icon: Lock },
 ];
 
 export default function ProfilePage() {
+  const { t } = useTranslation();
   const { data: sessionData, refetch: refetchSession } = authClient.useSession();
   const { data } = useUserPreferences();
   const { remaining, isCoolingDown, startCooldown } = useVerificationCooldown();
@@ -61,7 +63,7 @@ export default function ProfilePage() {
               {field.key === "email" ? (
                 <div className="flex-1 min-w-0 flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">{field.label}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{t(field.label)}</p>
                     <p className="text-base font-medium text-gray-900 dark:text-white truncate max-w-7/8 md:max-w-none">
                       {fieldValues[field.key]}
                     </p>
@@ -72,11 +74,11 @@ export default function ProfilePage() {
                       className="gap-1 border-green-300 bg-green-100 text-green-700 cursor-default dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300"
                     >
                       <CheckCircle className="size-3" />
-                      Verified
+                      {t("profileUI.verified")}
                     </Badge>
                   ) : isCoolingDown ? (
                     <Badge variant="secondary" className="gap-1">
-                      Resend in {remaining}s
+                      {t("profileUI.resendIn", { remaining })}
                     </Badge>
                   ) : (
                     <Tooltip>
@@ -87,18 +89,18 @@ export default function ProfilePage() {
                           onClick={() => setDialogOpen(true)}
                         >
                           <ShieldAlert className="size-3" />
-                          Verify
+                          {t("profileUI.verify")}
                         </Badge>
                       </TooltipTrigger>
                       <TooltipContent>
-                        <p>Your email is not verified</p>
+                        <p>{t("profileUI.emailNotVerified")}</p>
                       </TooltipContent>
                     </Tooltip>
                   )}
                 </div>
               ) : (
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-600 dark:text-gray-400">{field.label}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{t(field.label)}</p>
                   <p className="text-base font-medium text-gray-900 dark:text-white truncate">
                     {fieldValues[field.key]}
                   </p>

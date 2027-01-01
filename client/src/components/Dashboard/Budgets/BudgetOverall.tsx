@@ -2,14 +2,16 @@ import useUserPreferences from "@/hooks/users/useUserPreferences";
 import { OverallDataType } from "../Overall";
 import { Crosshair, HandCoins, TrendingUp } from "lucide-react";
 import Data from "../Overall/Data";
+import { useTranslation } from "react-i18next";
 
 export default function BudgetOverall() {
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
+  const { t } = useTranslation();
 
   const budgetOverallData: OverallDataType[] = [
     {
-      name: "Total Budget",
-      subtitle: "Monthly allocation",
+      name: t("budgets.totalBudget"),
+      subtitle: t("budgets.monthlyAllocation"),
       icon: (
         <div className="flex items-center justify-center rounded-full p-2.5 bg-blue-100 dark:bg-blue-900/30">
           <Crosshair className="text-blue-500" />
@@ -21,7 +23,7 @@ export default function BudgetOverall() {
       currency,
     },
     {
-      name: "Total Spent",
+      name: t("budgets.totalSpent"),
       subtitle: "72% of budget",
       icon: (
         <div className="flex items-center justify-center rounded-full p-2.5 bg-red-100 dark:bg-red-900/30">
@@ -34,8 +36,8 @@ export default function BudgetOverall() {
       currency,
     },
     {
-      name: "Remaining",
-      subtitle: "Available to spend",
+      name: t("budgets.remaining"),
+      subtitle: t("budgets.availableToSpend"),
       icon: (
         <div className="flex items-center justify-center rounded-full p-2.5 bg-lime-100 dark:bg-lime-900/30">
           <HandCoins className="text-lime-500" />

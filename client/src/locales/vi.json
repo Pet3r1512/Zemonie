@@ -245,14 +245,31 @@
   },
   "budgets": {
     "budgetList": "Ngân sách",
-    "noBudgets": "Không tìm thấy ngân sách nào."
+    "noBudgets": "Không tìm thấy ngân sách nào.",
+    "budgetByCategory": "Ngân sách theo danh mục",
+    "noBudget": "Bạn chưa có ngân sách nào.",
+    "totalBudget": "Tổng ngân sách",
+    "totalSpent": "Tổng đã chi",
+    "remaining": "Còn lại",
+    "monthlyAllocation": "Phân bổ hàng tháng",
+    "availableToSpend": "Còn có thể chi tiêu"
   },
   "profile": {
     "emailVerification": "Xác thực Email",
     "verifyEmail": "Xác thực Email",
     "resendVerification": "Gửi lại email xác thực",
     "sessionRefresh": "Làm mới Phiên",
-    "refreshSession": "Làm mới Phiên"
+    "refreshSession": "Làm mới Phiên",
+    "name": "Họ tên",
+    "email": "Email",
+    "join": "Ngày tham gia",
+    "signInMethod": "Phương thức đăng nhập"
+  },
+  "profileUI": {
+    "verified": "Đã xác thực",
+    "resendIn": "Gửi lại trong {remaining}s",
+    "emailNotVerified": "Email của bạn chưa được xác thực",
+    "verify": "Xác thực"
   },
   "details": {
     "expenses": "Chi tiêu",

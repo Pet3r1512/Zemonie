@@ -245,14 +245,31 @@
   },
   "budgets": {
     "budgetList": "Budgets",
-    "noBudgets": "No budgets found."
+    "noBudgets": "No budgets found.",
+    "budgetByCategory": "Budget By Category",
+    "noBudget": "You have no budget.",
+    "totalBudget": "Total Budget",
+    "totalSpent": "Total Spent",
+    "remaining": "Remaining",
+    "monthlyAllocation": "Monthly allocation",
+    "availableToSpend": "Available to spend"
   },
   "profile": {
     "emailVerification": "Email Verification",
     "verifyEmail": "Verify Email",
     "resendVerification": "Resend Verification Email",
     "sessionRefresh": "Session Refresh",
-    "refreshSession": "Refresh Session"
+    "refreshSession": "Refresh Session",
+    "name": "Name",
+    "email": "Email",
+    "join": "Joined",
+    "signInMethod": "Sign-in Method"
+  },
+  "profileUI": {
+    "verified": "Verified",
+    "resendIn": "Resend in {remaining}s",
+    "emailNotVerified": "Your email is not verified",
+    "verify": "Verify"
   },
   "details": {
     "expenses": "Expenses",
