@@ -60,7 +60,10 @@
       "checkInbox": "Kiểm tra hộp thư",
       "description": "Nếu có tài khoản với email đó, liên kết đặt lại mật khẩu đang được gửi. Liên kết hết hạn sau 1 giờ.",
       "failedToSend": "Gửi liên kết đặt lại mật khẩu thất bại"
-    }
+    },
+    "signInWithGoogle": "Đăng nhập bằng Google",
+    "signUpWithGoogle": "Đăng ký bằng Google",
+    "formError": "Lỗi biểu mẫu"
   },
   "validation": {
     "required": "{field} là bắt buộc",
@@ -219,5 +222,82 @@
   },
   "version": {
     "loading": "Đang tải..."
+  },
+  "sidebar": {
+    "reviewZemonie": "Đánh giá Zemonie",
+    "settings": "Cài đặt",
+    "profile": "Hồ sơ",
+    "logOut": "Đăng xuất"
+  },
+  "overall": {
+    "totalBalance": "Tổng số dư",
+    "currentBalance": "Số dư hiện tại",
+    "netSavings": "Tiết kiệm ròng",
+    "currentMonth": "Tháng hiện tại",
+    "latestIncome": "Thu nhập gần nhất",
+    "latestExpense": "Chi tiêu gần nhất",
+    "noTransactions": "Bạn chưa có giao dịch nào."
+  },
+  "transactions": {
+    "transactionUpdated": "Đã cập nhật giao dịch",
+    "failedToUpdate": "Không thể cập nhật giao dịch",
+    "failedToLoad": "Không thể tải giao dịch. Vui lòng thử lại?"
+  },
+  "budgets": {
+    "budgetList": "Ngân sách",
+    "noBudgets": "Không tìm thấy ngân sách nào."
+  },
+  "profile": {
+    "emailVerification": "Xác thực Email",
+    "verifyEmail": "Xác thực Email",
+    "resendVerification": "Gửi lại email xác thực",
+    "sessionRefresh": "Làm mới Phiên",
+    "refreshSession": "Làm mới Phiên"
+  },
+  "details": {
+    "expenses": "Chi tiêu",
+    "income": "Thu nhập",
+    "spendingByCategory": "Chi tiêu theo danh mục",
+    "noData": "Không có dữ liệu"
+  },
+  "reviews": {
+    "dialogTitle": "Để lại đánh giá",
+    "dialogSubtitle": "Bạn đánh giá trải nghiệm của mình như thế nào?",
+    "reviewList": "Đánh giá",
+    "thanksForReview": "Cảm ơn bạn đã đánh giá!",
+    "reviewSubmitted": "Đã gửi đánh giá",
+    "reviewUpdated": "Đã cập nhật đánh giá",
+    "reviewDeleted": "Đã xóa đánh giá",
+    "couldNotSave": "Không thể lưu đánh giá. Vui lòng thử lại.",
+    "couldNotDelete": "Không thể xóa đánh giá. Vui lòng thử lại.",
+    "rating": "Đánh giá",
+    "feedback": "Phản hồi",
+    "showFeedback": "Hiển thị phản hồi công khai",
+    "showFeedbackRequired": "Cần sự đồng ý để gửi phản hồi bằng chữ",
+    "isAnonymous": "Ẩn danh",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "deletePermanently": "Xóa vĩnh viễn",
+    "deleteReview": "Xóa đánh giá",
+    "deleting": "Đang xóa…",
+    "save": "Lưu",
+    "saving": "Đang lưu…",
+    "submitReview": "Gửi đánh giá",
+    "saveReview": "Lưu đánh giá",
+    "edit": "Chỉnh sửa"
+  },
+  "home": {
+    "heroTitle": "Trợ lý tài chính cho Gen Z",
+    "heroDesc": "Theo dõi thu nhập, nhãn chi tiêu, và hình dung dữ liệu tài chính của bạn.",
+    "features": "Tính năng",
+    "aboutUs": "Về chúng tôi",
+    "faq": "Câu hỏi thường gặp",
+    "releaseNotes": "Ghi chú phát hành",
+    "getStarted": "Bắt đầu"
+  },
+  "errors": {
+    "pageNotFound": "Không tìm thấy trang",
+    "goBackHome": "Quay lại trang chủ",
+    "somethingWentWrong": "Đã có lỗi xảy ra"
   }
 }

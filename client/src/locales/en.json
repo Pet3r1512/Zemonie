@@ -60,7 +60,10 @@
       "checkInbox": "Check your inbox",
       "description": "If an account exists for that email, a password reset link is on its way. The link expires in 1 hour.",
       "failedToSend": "Failed to send reset link"
-    }
+    },
+    "signInWithGoogle": "Sign in with Google",
+    "signUpWithGoogle": "Sign up with Google",
+    "formError": "Form error"
   },
   "validation": {
     "required": "{field} is required",
@@ -219,5 +222,82 @@
   },
   "version": {
     "loading": "Loading..."
+  },
+  "sidebar": {
+    "reviewZemonie": "Review Zemonie",
+    "settings": "Settings",
+    "profile": "Profile",
+    "logOut": "Log Out"
+  },
+  "overall": {
+    "totalBalance": "Total Balance",
+    "currentBalance": "Current Balance",
+    "netSavings": "Net Savings",
+    "currentMonth": "Current Month",
+    "latestIncome": "Latest Income",
+    "latestExpense": "Latest Expense",
+    "noTransactions": "You do not have any transactions."
+  },
+  "transactions": {
+    "transactionUpdated": "Transaction updated",
+    "failedToUpdate": "Failed to update transaction",
+    "failedToLoad": "Failed to load transactions. Try again?"
+  },
+  "budgets": {
+    "budgetList": "Budgets",
+    "noBudgets": "No budgets found."
+  },
+  "profile": {
+    "emailVerification": "Email Verification",
+    "verifyEmail": "Verify Email",
+    "resendVerification": "Resend Verification Email",
+    "sessionRefresh": "Session Refresh",
+    "refreshSession": "Refresh Session"
+  },
+  "details": {
+    "expenses": "Expenses",
+    "income": "Income",
+    "spendingByCategory": "Spending by Category",
+    "noData": "No data available"
+  },
+  "reviews": {
+    "dialogTitle": "Leave a Review",
+    "dialogSubtitle": "How would you rate your experience?",
+    "reviewList": "Reviews",
+    "thanksForReview": "Thanks for your review!",
+    "reviewSubmitted": "Review submitted",
+    "reviewUpdated": "Review updated",
+    "reviewDeleted": "Review deleted",
+    "couldNotSave": "Could not save your review. Please try again.",
+    "couldNotDelete": "Could not delete your review. Please try again.",
+    "rating": "Rating",
+    "feedback": "Feedback",
+    "showFeedback": "Show feedback publicly",
+    "showFeedbackRequired": "Consent is required to submit written feedback",
+    "isAnonymous": "Anonymous",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deletePermanently": "Delete permanently",
+    "deleteReview": "Delete review",
+    "deleting": "Deleting…",
+    "save": "Save",
+    "saving": "Saving…",
+    "submitReview": "Submit review",
+    "saveReview": "Save review",
+    "edit": "Edit"
+  },
+  "home": {
+    "heroTitle": "Finance Assistant for Gen Z",
+    "heroDesc": "Track income, label expenses, and visualise your financial data.",
+    "features": "Features",
+    "aboutUs": "About Us",
+    "faq": "FAQ",
+    "releaseNotes": "Release Notes",
+    "getStarted": "Get Started"
+  },
+  "errors": {
+    "pageNotFound": "Page Not Found",
+    "goBackHome": "Go Back Home",
+    "somethingWentWrong": "Something went wrong"
   }
 }

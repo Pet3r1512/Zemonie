@@ -4,6 +4,7 @@ import useFetchTransactions from "@/hooks/useFetchTransactions";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useRef } from "react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import ListByDate, { TransactionInfo } from "./ListByDate";
 
 export interface TransactionsTableProps {
@@ -12,11 +13,12 @@ export interface TransactionsTableProps {
 
 export default function TransactionsTable({ userId }: TransactionsTableProps) {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
 
   const mutation = useMutation({
     mutationFn: (credentials: TransactionInfo) => updateTransaction({ credentials }),
     onSuccess: () => {
-      toast.success("Transaction updated");
+      toast.success(t("transactions.transactionUpdated"));
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
       queryClient.invalidateQueries({ queryKey: ["balance"] });
       queryClient.invalidateQueries({ queryKey: ["totalIncome"] });
@@ -25,7 +27,7 @@ export default function TransactionsTable({ userId }: TransactionsTableProps) {
       queryClient.invalidateQueries({ queryKey: ["latestTransactions"] });
     },
     onError: (error) => {
-      toast.error(error?.message ?? "Failed to update transaction");
+      toast.error(error?.message ?? t("transactions.failedToUpdate"));
     },
   });
   const observer = useRef<IntersectionObserver | null>(null);
@@ -62,13 +64,13 @@ export default function TransactionsTable({ userId }: TransactionsTableProps) {
     );
   }
   if (isError) {
-    return <div>{(error as Error).message || "Failed to load transactions. Try again?"}</div>;
+    return <div>{(error as Error).message || t("transactions.failedToLoad")}</div>;
   }
 
   if (allTransactions.length === 0) {
     return (
       <p className="lg:text-lg italic text-gray-500 dark:text-gray-400">
-        You do not have any transactions.
+        {t("overall.noTransactions")}
       </p>
     );
   }
