@@ -63,7 +63,9 @@
     },
     "signInWithGoogle": "Đăng nhập bằng Google",
     "signUpWithGoogle": "Đăng ký bằng Google",
-    "formError": "Lỗi biểu mẫu"
+    "formError": "Lỗi biểu mẫu",
+    "googleComingSoon": "Sắp Có",
+    "loginWithGoogle": "Đăng nhập bằng Google"
   },
   "validation": {
     "required": "{field} là bắt buộc",
@@ -399,5 +401,53 @@
     "peterName": "Peter Pham",
     "peterRole": "Giám Đạo Lý & Giám Đốc Điều Hành",
     "peterBio": "Kỹ sư Phần Mềm"
+  },
+  "faq": {
+    "title": "Câu Hỏi Thường Gặp",
+    "subtitle": "Mọi thứ bạn cần biết về Zemonie.",
+    "q1": "Zemonie có giữ bất kỳ thông tin nhạy cảm nào từ người dùng không?",
+    "a1": "Không, chúng tôi không. Chúng tôi chỉ lưu các giao dịch bạn nhập, sau đó trực quan hóa chúng để bạn có thể hiểu thói quen chi tiêu của mình. Chúng tôi không bao giờ yêu cầu hoặc lưu số tài khoản ngân hàng, chi tiết thẻ tín dụng, số điện thoại, hoặc bất kỳ giấy tờ tùy thân nào do chính phủ cấp.",
+    "q2": "Các danh mục nào hiện được hỗ trợ bởi Zemonie?",
+    "a2": "Chúng tôi đã tạo các danh mục phổ biến cho cả giao dịch thu nhập và chi tiêu (ví dụ: Lương, Tự Do Nghệ Thuật, Thức Ăn, Giao Thông, Giải Trái, và hơn thế nữa). Tuy nhiên, chúng tôi vẫn đang cải thiện và thêm thêm các danh mục nếu cần.",
+    "q3": "Zemonie có miễn phí không?",
+    "a3": "Có, Zemonie hiện tại miễn phí và sẽ vẫn miễn phí trong tương lai gần. Chúng tôi muốn bạn tập trung vào quản lý tiền của mình mà không lo lắng về chi phí đăng ký.",
+    "q4": "Zemonie đang ở giai đoạn nào?",
+    "a4": "Một phiên bản chính thức của Zemonie đã được ra mắt từ tháng 9 năm 2026. Chúng tôi đang nâng cấp Zemonie với các cập nhật và tính năng mới thường xuyên.",
+    "q5": "Kế hoạch tương lai của Zemonie là gì?",
+    "a5": "Sau khi ra mắt phiên bản chính thức, chúng tôi có kế hoạch xây dựng thêm nhiều tính năng — một trong số đó là danh sách bạn bè với bảng xếp hạng, cùng với các danh hiệu và huy hiệu cá nhân hóa dựa trên hành vi chi tiêu của bạn. Hãy theo dõi!",
+    "q6": "Zemonie có chia sẻ thông tin của bạn không?",
+    "a6": "Không, chúng tôi không bán hoặc chia sẻ thông tin của bạn với bất kỳ công ty nào. Thông tin xác thực của bạn được xử lý an toàn bởi Better-Auth, và tất cả thông tin khác được giữ an toàn trên máy chủ của chúng tôi.",
+    "q7": "Chúng tôi có cần xác thực email không?",
+    "a7": "Hoàn toàn không, nhưng có một số tính năng chỉ dành cho người dùng đã xác thực. Chúng tôi sẽ thông báo cho bạn khi cần xác thực email để sử dụng các tính năng này.",
+    "q8": "Các giao dịch của người dùng được lưu trữ như thế nào?",
+    "a8": "Mọi giao dịch bạn nhập được lưu trữ an toàn trên máy chủ của chúng tôi. Tất cả các số tiền và mô tả giao dịch được mã hóa ở trạng thái nghỉ bằng AES-GCM trước khi được ghi vào cơ sở dữ liệu. Khóa mã hóa chung được Zemonie giữ trên máy chủ của chúng tôi, vì vậy hệ thống của chúng tôi có thể giải mã dữ liệu này cho các tính năng thông thường, như tính toán tổng và hiển thị giao dịch của bạn. Điều này là mã hóa ở trạng thái nghỉ, không phải mã hóa từ đầu đến cuối. Xác thực của bạn được xử lý bởi Better-Auth, và dữ liệu phiên của bạn được giữ an toàn với cookie được mã hóa.",
+    "q9": "Tôi có thể xóa tài khoản và dữ liệu của mình không?",
+    "a9": "Có. Bạn có thể yêu cầu xóa tài khoản bất cứ lúc nào. Sau khi tài khoản của bạn bị xóa, tất cả thông tin cá nhân và dữ liệu giao dịch của bạn sẽ bị xóa vĩnh viễn khỏi hệ thống của chúng tôi."
+  },
+  "emailVerify": {
+    "title": "Xác thực email của bạn",
+    "desc": "Chúng tôi sẽ gửi liên kết xác thực đến {email}. Kiểm tra hộp thư và nhấp vào liên kết để xác thực.",
+    "cancel": "Hủy",
+    "sending": "Đang gửi...",
+    "sendNow": "Gửi ngay",
+    "sent": "Đã gửi email xác thực! Kiểm tra hộp thư.",
+    "failed": "Không thể gửi email xác thực"
+  },
+  "charts": {
+    "incomeBreakdown": "Phân Tích Thu Nhập",
+    "spendingByCategory": "Chi Theo Danh Mục",
+    "last7Days": "Chi Tiêu 7 Ngày Qua",
+    "currentMonth": "Thu Nhập & Chi Tháng Hiện Tại"
+  },
+  "details": {
+    "expenses": "Chi Tiêu",
+    "income": "Thu Nhập",
+    "noData": "Không có dữ liệu"
+  },
+  "transactions": {
+    "transactionUpdated": "Đã cập nhật giao dịch",
+    "failedToUpdate": "Không thể cập nhật giao dịch",
+    "failedToLoad": "Không thể tải giao dịch. Vui lòng thử lại?",
+    "noTransactions": "Bạn chưa có giao dịch nào."
   }
 }

@@ -7,6 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { createFileRoute } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/faq")({
   component: RouteComponent,
@@ -14,57 +15,49 @@ export const Route = createFileRoute("/faq")({
 
 const faqs = [
   {
-    question: "Does Zemonie keep any sensitive information from users?",
-    answer:
-      "No, we don't. We only save the transactions you enter, then visualize them so you can understand your spending habits. We never ask for or store bank account numbers, credit card details, phone numbers, or any government-issued IDs.",
+    qKey: "faq.q1",
+    aKey: "faq.a1",
   },
   {
-    question: "Which categories are currently supported by Zemonie?",
-    answer:
-      "We have created common categories for both income and expense transactions (e.g., Salary, Freelance, Food, Transport, Entertainment, and more). However, we are still working on improving and adding more categories if needed.",
+    qKey: "faq.q2",
+    aKey: "faq.a2",
   },
   {
-    question: "Is Zemonie free?",
-    answer:
-      "Yes, Zemonie is currently free and will remain free for the foreseeable future. We want you to focus on managing your money without worrying about subscription costs.",
+    qKey: "faq.q3",
+    aKey: "faq.a3",
   },
   {
-    question: "Which stage is Zemonie at?",
-    answer:
-      "An official version of Zemonie has been released since September 2026. We are enhancing Zemonie with new updates and features frequently.",
+    qKey: "faq.q4",
+    aKey: "faq.a4",
   },
   {
-    question: "What are the future plans for Zemonie?",
-    answer:
-      "After releasing the official version, we plan to build more features — one of them is a friends list with a leaderboard, along with personalised titles and badges based on your spending behaviours. Stay tuned!",
+    qKey: "faq.q5",
+    aKey: "faq.a5",
   },
   {
-    question: "Does Zemonie share your information?",
-    answer:
-      "No, we do not sell or share your information with any company. Your authentication credentials are handled securely by Better-Auth, and all other information is kept safely on our servers.",
+    qKey: "faq.q6",
+    aKey: "faq.a6",
   },
   {
-    question: "Do we need to verify our email?",
-    answer:
-      "Absolutly not, but there are serveral features that only available to verified users only. We will notify you when you need to verify your email to use these features.",
+    qKey: "faq.q7",
+    aKey: "faq.a7",
   },
   {
-    question: "How are users transactions being stored?",
-    answer:
-      "Every transaction you enter is stored securely on our servers. All monetary amounts and transaction descriptions are encrypted at rest using AES-GCM before they are written to the database. The shared encryption key is held by Zemonie on our servers, so our systems can decrypt this data for normal features, such as calculating totals and displaying your transactions. This is encryption at rest, not end-to-end encryption. Your authentication is handled by Better-Auth, and your session data is kept safe with encrypted cookies.",
+    qKey: "faq.q8",
+    aKey: "faq.a8",
   },
   {
-    question: "Can I delete my account and data?",
-    answer:
-      "Yes. You can request account deletion at any time. Once your account is deleted, all your personal information and transaction data will be permanently removed from our systems.",
+    qKey: "faq.q9",
+    aKey: "faq.a9",
   },
 ];
 
 function RouteComponent() {
+  const { t } = useTranslation();
   return (
     <>
       <SEO
-        title="FAQ"
+        title={t("faq.title")}
         description="Frequently asked questions about Zemonie — privacy, pricing, features, and more."
         canonicalPath="/faq"
       />
@@ -73,7 +66,7 @@ function RouteComponent() {
           <div className="mb-10">
             <div className="w-16 h-1 bg-linear-to-r from-primary to-secondary rounded-full mb-4" />
             <h1 className="font-display font-bold tracking-[-0.03em] text-3xl md:text-4xl lg:text-5xl text-gray-900 dark:text-white">
-              Frequently Asked Questions
+              {t("faq.title")}
             </h1>
             <p className="text-gray-500 dark:text-gray-400 mt-2">
               Everything you need to know about Zemonie.
@@ -85,9 +78,9 @@ function RouteComponent() {
               {faqs.map((faq, index) => (
                 <AccordionItem key={index} value={`item-${index}`}>
                   <AccordionTrigger className="text-base lg:text-lg font-semibold text-left text-gray-900 dark:text-white">
-                    {faq.question}
+                    {t(faq.qKey)}
                   </AccordionTrigger>
-                  <AccordionContent className="text-base">{faq.answer}</AccordionContent>
+                  <AccordionContent className="text-base">{t(faq.aKey)}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
