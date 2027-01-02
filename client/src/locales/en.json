@@ -200,29 +200,6 @@
     "tryItOut": "Try it out!",
     "dismiss": "Dismiss"
   },
-  "reviews": {
-    "thanksForReview": "Thanks for your review!",
-    "reviewSubmitted": "Review submitted",
-    "reviewUpdated": "Review updated",
-    "reviewDeleted": "Review deleted",
-    "couldNotSave": "Could not save your review. Please try again.",
-    "couldNotDelete": "Could not delete your review. Please try again.",
-    "rating": "Rating",
-    "feedback": "Feedback",
-    "showFeedback": "Show feedback publicly",
-    "showFeedbackRequired": "Consent is required to submit written feedback",
-    "isAnonymous": "Anonymous",
-    "cancel": "Cancel",
-    "delete": "Delete",
-    "deletePermanently": "Delete permanently",
-    "deleteReview": "Delete review",
-    "deleting": "Deleting…",
-    "save": "Save",
-    "saving": "Saving…",
-    "submitReview": "Submit review",
-    "saveReview": "Save review",
-    "edit": "Edit"
-  },
   "version": {
     "loading": "Loading..."
   },
@@ -291,7 +268,7 @@
     "couldNotSave": "Could not save your review. Please try again.",
     "couldNotDelete": "Could not delete your review. Please try again.",
     "rating": "Rating",
-    "feedback": "Feedback",
+    "feedback": "Feedback (optional)",
     "showFeedback": "Show feedback publicly",
     "showFeedbackRequired": "Consent is required to submit written feedback",
     "isAnonymous": "Anonymous",

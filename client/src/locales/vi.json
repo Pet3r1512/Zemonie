@@ -200,29 +200,6 @@
     "tryItOut": "Thử ngay!",
     "dismiss": "Bỏ qua"
   },
-  "reviews": {
-    "thanksForReview": "Cảm ơn bạn đã đánh giá!",
-    "reviewSubmitted": "Đã gửi đánh giá",
-    "reviewUpdated": "Đã cập nhật đánh giá",
-    "reviewDeleted": "Đã xóa đánh giá",
-    "couldNotSave": "Không thể lưu đánh giá. Vui lòng thử lại.",
-    "couldNotDelete": "Không thể xóa đánh giá. Vui lòng thử lại.",
-    "rating": "Đánh giá",
-    "feedback": "Phản hồi",
-    "showFeedback": "Hiển thị phản hồi công khai",
-    "showFeedbackRequired": "Cần sự đồng ý để gửi phản hồi bằng chữ",
-    "isAnonymous": "Ẩn danh",
-    "cancel": "Hủy",
-    "delete": "Xóa",
-    "deletePermanently": "Xóa vĩnh viễn",
-    "deleteReview": "Xóa đánh giá",
-    "deleting": "Đang xóa…",
-    "save": "Lưu",
-    "saving": "Đang lưu…",
-    "submitReview": "Gửi đánh giá",
-    "saveReview": "Lưu đánh giá",
-    "edit": "Chỉnh sửa"
-  },
   "version": {
     "loading": "Đang tải..."
   },
@@ -291,7 +268,7 @@
     "couldNotSave": "Không thể lưu đánh giá. Vui lòng thử lại.",
     "couldNotDelete": "Không thể xóa đánh giá. Vui lòng thử lại.",
     "rating": "Đánh giá",
-    "feedback": "Phản hồi",
+    "feedback": "Phản hồi (tùy chọn)",
     "showFeedback": "Hiển thị phản hồi công khai",
     "showFeedbackRequired": "Cần sự đồng ý để gửi phản hồi bằng chữ",
     "isAnonymous": "Ẩn danh",

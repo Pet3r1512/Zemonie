@@ -61,7 +61,7 @@ describe("ReviewForm", () => {
   it("keeps feedback at the base font size on touch screens, including landscape", () => {
     renderForm();
 
-    expect(screen.getByRole("textbox", { name: "Feedback" })).toHaveClass(
+    expect(screen.getByRole("textbox", { name: "Feedback (optional)" })).toHaveClass(
       "text-base",
       "md:pointer-fine:text-sm",
     );
@@ -83,7 +83,7 @@ describe("ReviewForm", () => {
 
     await user.click(screen.getByRole("radio", { name: "4 stars" }));
     expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
-    await user.type(screen.getByLabelText("Feedback"), "Useful app");
+    await user.type(screen.getByLabelText("Feedback (optional)"), "Useful app");
     await user.click(screen.getByRole("button", { name: "Submit review" }));
 
     expect(
@@ -95,7 +95,7 @@ describe("ReviewForm", () => {
   it("enforces the 500-character limit", async () => {
     const user = userEvent.setup();
     renderForm();
-    const feedback = screen.getByLabelText("Feedback");
+    const feedback = screen.getByLabelText("Feedback (optional)");
 
     expect(feedback).toHaveAttribute("maxLength", "500");
     fireEvent.change(feedback, { target: { value: "a".repeat(501) } });
@@ -113,7 +113,7 @@ describe("ReviewForm", () => {
     expect(anonymous).not.toBeChecked();
 
     await user.click(screen.getByRole("radio", { name: "5 stars" }));
-    await user.type(screen.getByLabelText("Feedback"), "Great app");
+    await user.type(screen.getByLabelText("Feedback (optional)"), "Great app");
     await user.click(screen.getByRole("checkbox", { name: /feedback publicly/i }));
     await user.click(anonymous);
     await user.click(screen.getByRole("button", { name: "Submit review" }));
@@ -206,8 +206,8 @@ describe("ReviewForm", () => {
     const user = userEvent.setup();
     renderForm(ownReview);
 
-    await user.clear(screen.getByLabelText("Feedback"));
-    await user.type(screen.getByLabelText("Feedback"), "   ");
+    await user.clear(screen.getByLabelText("Feedback (optional)"));
+    await user.type(screen.getByLabelText("Feedback (optional)"), "   ");
     expect(screen.queryByRole("checkbox", { name: /feedback publicly/i })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Save review" }));
 
