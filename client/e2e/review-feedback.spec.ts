@@ -5,9 +5,6 @@ for (const hasTouch of [true, false]) {
     test.use({ hasTouch, viewport: { width: 844, height: 390 } });
 
     test("keeps the correct font size on focus across the md breakpoint", async ({ page }) => {
-      await page.addInitScript(() => {
-        localStorage.setItem("zemonie-lang", "en");
-      });
       await page.goto("/e2e/fixtures/review-fields.html");
       const feedback = page.getByRole("textbox", { name: "Feedback (optional)" });
 

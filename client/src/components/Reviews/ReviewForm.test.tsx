@@ -73,7 +73,7 @@ describe("ReviewForm", () => {
 
     await user.click(screen.getByRole("button", { name: "Submit review" }));
 
-    expect(await screen.findByText("Rating")).toBeInTheDocument();
+    expect(await screen.findByText("Please select a rating")).toBeInTheDocument();
     expect(createReview).not.toHaveBeenCalled();
   });
 
@@ -109,12 +109,12 @@ describe("ReviewForm", () => {
   it("submits consented feedback with anonymous attribution and invalidates review queries", async () => {
     const user = userEvent.setup();
     const { invalidateQueries, onSaved } = renderForm();
-    const anonymous = screen.getByRole("switch", { name: "Anonymous" });
+    const anonymous = screen.getByRole("switch", { name: "Post anonymously" });
     expect(anonymous).not.toBeChecked();
 
     await user.click(screen.getByRole("radio", { name: "5 stars" }));
     await user.type(screen.getByLabelText("Feedback (optional)"), "Great app");
-    await user.click(screen.getByRole("checkbox", { name: /feedback publicly/i }));
+    await user.click(screen.getByRole("checkbox", { name: /feedback being shown publicly/i }));
     await user.click(anonymous);
     await user.click(screen.getByRole("button", { name: "Submit review" }));
 
@@ -208,7 +208,9 @@ describe("ReviewForm", () => {
 
     await user.clear(screen.getByLabelText("Feedback (optional)"));
     await user.type(screen.getByLabelText("Feedback (optional)"), "   ");
-    expect(screen.queryByRole("checkbox", { name: /feedback publicly/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("checkbox", { name: /feedback being shown publicly/i }),
+    ).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Save review" }));
 
     await waitFor(() =>

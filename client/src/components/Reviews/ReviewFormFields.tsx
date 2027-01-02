@@ -6,12 +6,10 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { LoaderCircle } from "lucide-react";
 import { Controller, useFormContext } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 import StarRating from "./StarRating";
 import type { OwnReview, ReviewFormValues } from "./types";
 
 export function ReviewFields() {
-  const { t } = useTranslation();
   const {
     control,
     register,
@@ -24,20 +22,20 @@ export function ReviewFields() {
   return (
     <FieldGroup>
       <Field>
-        <Label>{t("reviews.rating")}</Label>
+        <Label>Your rating</Label>
         <Controller
           name="rating"
           control={control}
           rules={{
-            required: t("reviews.couldNotSave"),
-            min: { value: 1, message: t("reviews.couldNotSave") },
+            required: "Please select a rating",
+            min: { value: 1, message: "Please select a rating" },
           }}
           render={({ field }) => (
             <StarRating
               value={field.value}
               onChange={field.onChange}
               onBlur={field.onBlur}
-              label={t("reviews.rating")}
+              label="Your rating"
             />
           )}
         />
@@ -46,7 +44,7 @@ export function ReviewFields() {
 
       <Field>
         <div className="flex items-center justify-between gap-3">
-          <Label htmlFor="review-feedback">{t("reviews.feedback")}</Label>
+          <Label htmlFor="review-feedback">Feedback (optional)</Label>
           <span className="text-xs text-gray-500 dark:text-gray-400">{feedback.length}/500</span>
         </div>
         <textarea
@@ -74,7 +72,7 @@ export function ReviewFields() {
               name="showFeedback"
               control={control}
               rules={{
-                validate: (value) => value || t("reviews.showFeedbackRequired"),
+                validate: (value) => value || "Consent is required to submit written feedback",
               }}
               render={({ field }) => (
                 <Checkbox
@@ -86,7 +84,7 @@ export function ReviewFields() {
               )}
             />
             <Label htmlFor="review-show-feedback" className="text-sm font-normal leading-snug">
-              {t("reviews.showFeedback")}
+              I consent to this feedback being shown publicly
             </Label>
           </div>
           <FieldError errors={[errors.showFeedback]} />
@@ -95,7 +93,7 @@ export function ReviewFields() {
 
       <Field orientation="horizontal">
         <div className="flex-1 space-y-1">
-          <Label htmlFor="review-anonymous">{t("reviews.isAnonymous")}</Label>
+          <Label htmlFor="review-anonymous">Post anonymously</Label>
           <p className="text-xs text-gray-500 dark:text-gray-400">
             Your name and avatar will not appear with public feedback.
           </p>
@@ -106,7 +104,7 @@ export function ReviewFields() {
           render={({ field }) => (
             <Switch
               id="review-anonymous"
-              aria-label={t("reviews.isAnonymous")}
+              aria-label="Post anonymously"
               checked={field.value}
               onCheckedChange={field.onChange}
               onBlur={field.onBlur}
@@ -137,7 +135,6 @@ export function ReviewFormActions({
   onDelete: () => void;
   onShowDelete: () => void;
 }) {
-  const { t } = useTranslation();
   return (
     <>
       {review && confirmingDelete && (
@@ -156,7 +153,7 @@ export function ReviewFormActions({
               disabled={isPending}
               onClick={onCancelDelete}
             >
-              {t("reviews.cancel")}
+              Cancel
             </Button>
             <Button
               type="button"
@@ -165,7 +162,7 @@ export function ReviewFormActions({
               disabled={isPending}
               onClick={onDelete}
             >
-              {isDeleting ? t("reviews.deleting") : t("reviews.deletePermanently")}
+              {isDeleting ? "Deleting…" : "Delete permanently"}
             </Button>
           </div>
         </div>
@@ -180,16 +177,12 @@ export function ReviewFormActions({
             className="text-red-600 hover:bg-red-50 hover:text-red-700 sm:mr-auto dark:text-red-400 dark:hover:bg-red-950/30"
             onClick={onShowDelete}
           >
-            {t("reviews.deleteReview")}
+            Delete review
           </Button>
         )}
         <Button type="submit" disabled={isPending} className="w-full sm:w-auto">
           {isSaving && <LoaderCircle className="animate-spin" aria-hidden="true" />}
-          {isSaving
-            ? t("reviews.saving")
-            : review
-              ? t("reviews.saveReview")
-              : t("reviews.submitReview")}
+          {isSaving ? "Saving…" : review ? "Save review" : "Submit review"}
         </Button>
       </DialogFooter>
     </>
