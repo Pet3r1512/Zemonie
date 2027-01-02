@@ -7,12 +7,14 @@ import { ChartPie, MoveUp, Percent } from "lucide-react";
 import { OverallDataType } from "../Overall";
 import Data from "../Overall/Data";
 import calculateSaveRate from "./calculateSaveRate";
+import { useTranslation } from "react-i18next";
 
 const now = new Date();
 const currentMonth = now.getMonth() + 1; // 1-indexed
 const currentYear = now.getFullYear();
 
 export default function ExpensesOverallContainer() {
+  const { t } = useTranslation();
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
   const totalIncome = useFetchCurrentMonthIncome({
     month: currentMonth,
@@ -49,8 +51,8 @@ export default function ExpensesOverallContainer() {
 
   const placeholderData: OverallDataType[] = [
     {
-      name: "Total Expenses",
-      subtitle: "This Month",
+      name: t("details.expenses"),
+      subtitle: t("chartDetails.thisMonth"),
       icon: (
         <div className="flex items-center justify-center rounded-full p-2.5 bg-red-100 dark:bg-red-900/30">
           <MoveUp className="text-red-500" />
@@ -62,7 +64,7 @@ export default function ExpensesOverallContainer() {
       currency,
     },
     {
-      name: "Highest Category",
+      name: t("chartDetails.highestCategory"),
       subtitle: highestExpenseQuery.data?.categoryName ?? "",
       icon: (
         <div className="flex items-center justify-center rounded-full p-2.5 bg-purple-100 dark:bg-purple-900/30">
@@ -75,9 +77,11 @@ export default function ExpensesOverallContainer() {
       currency,
     },
     {
-      name: "Save Rate",
+      name: t("chartDetails.saveRate"),
       subtitle:
-        saveRate == null || Number.isNaN(saveRate) ? "No income recorded yet" : "Expense Ratio",
+        saveRate == null || Number.isNaN(saveRate)
+          ? t("chartDetails.noIncomeRecorded")
+          : t("chartDetails.expenseRatio"),
       icon: (
         <div className="flex items-center justify-center rounded-full p-2.5 bg-yellow-100 dark:bg-yellow-900/30">
           <Percent className="text-yellow-600" />

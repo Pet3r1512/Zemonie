@@ -56,7 +56,7 @@ describe("CurrentMonthIncomeExpenseChart", () => {
   it("renders the card title", () => {
     render(<CurrentMonthIncomeExpenseChart chartData={chartData} />);
 
-    expect(screen.getByText("Income vs Expenses")).toBeInTheDocument();
+    expect(screen.getByText("Current Month Income & Expense")).toBeInTheDocument();
   });
 
   it("passes the provided data to the bar chart", () => {

@@ -7,6 +7,7 @@ import categoryColorDictionary from "@/types/CategoryDict";
 import TAILWIND_TO_HEX from "@/types/Tailwind2Hex";
 import { Label, Pie, PieChart, Sector } from "recharts";
 import type { PieSectorDataItem } from "recharts/types/polar/Pie";
+import { useTranslation } from "react-i18next";
 
 type ExpenseCategoryEntry = {
   _sum: { amount: string };
@@ -31,6 +32,7 @@ type CategoryBreakdownProps = {
 };
 
 export function SpendingByCategory({ data }: SpendingByCategoryProps) {
+  const { t } = useTranslation();
   const summary: ExpenseCategoryEntry[] = data?.expenseCategorySummary ?? [];
 
   const chartData = summary.map((entry) => {
@@ -47,8 +49,8 @@ export function SpendingByCategory({ data }: SpendingByCategoryProps) {
 
   return (
     <CategoryBreakdown
-      title="Spending by Category"
-      emptyMessage="No expenses this month"
+      title={t("charts.spendingByCategory")}
+      emptyMessage={t("chartDetails.noExpenses")}
       data={chartData}
     />
   );

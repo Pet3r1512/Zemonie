@@ -449,5 +449,21 @@
     "failedToUpdate": "Failed to update transaction",
     "failedToLoad": "Failed to load transactions. Try again?",
     "noTransactions": "You do not have any transactions."
+  },
+  "chartDetails": {
+    "noIncome": "No income this month",
+    "noExpenses": "No expenses this month",
+    "total": "Total",
+    "thisMonth": "This Month",
+    "expenseRatio": "Expense Ratio",
+    "noIncomeRecorded": "No income recorded yet",
+    "highestCategory": "Highest Category",
+    "saveRate": "Save Rate",
+    "totalIncome": "Total Income",
+    "highestIncomeSource": "Highest Income Source",
+    "nA": "N/A",
+    "incomeGrowth": "Income Growth",
+    "vsLastMonth": "vs Last Month",
+    "dailyNet": "Daily Net"
   }
 }

@@ -449,5 +449,21 @@
     "failedToUpdate": "Không thể cập nhật giao dịch",
     "failedToLoad": "Không thể tải giao dịch. Vui lòng thử lại?",
     "noTransactions": "Bạn chưa có giao dịch nào."
+  },
+  "chartDetails": {
+    "noIncome": "Không có thu nhập tháng này",
+    "noExpenses": "Không có chi tiêu tháng này",
+    "total": "Tổng",
+    "thisMonth": "Tháng này",
+    "expenseRatio": "Tỉ lệ chi tiêu",
+    "noIncomeRecorded": "Chưa ghi nhận thu nhập nào",
+    "highestCategory": "Danh mục cao nhất",
+    "saveRate": "Tỉ lệ tiết kiệm",
+    "totalIncome": "Tổng thu nhập",
+    "highestIncomeSource": "Nguồn thu nhập cao nhất",
+    "nA": "N/A",
+    "incomeGrowth": "Tăng trưởng thu nhập",
+    "vsLastMonth": "so với tháng trước",
+    "dailyNet": "Tổng thu chi ngày"
   }
 }

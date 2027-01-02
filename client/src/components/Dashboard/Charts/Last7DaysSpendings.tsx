@@ -14,6 +14,7 @@ import { formatCurrency } from "@/helpers/formatCurrency";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/useMobile";
+import { useTranslation } from "react-i18next";
 
 export const description = "A bar chart";
 
@@ -40,6 +41,7 @@ export default function Last7DaysSpendings({
   chartData: Last7DaysExpensesChartType;
   className?: string;
 }) {
+  const { t } = useTranslation();
   const isMobile = useIsMobile();
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
 
@@ -47,7 +49,7 @@ export default function Last7DaysSpendings({
     <Card className={cn("shadow-sm hover:shadow-md transition-shadow duration-200", className)}>
       {isMobile && (
         <CardHeader>
-          <CardTitle className="text-xs mx-auto">Last 7 Days Spendings</CardTitle>
+          <CardTitle className="text-xs mx-auto">{t("charts.last7Days")}</CardTitle>
         </CardHeader>
       )}
       <CardContent className="px-0 lg:px-6">
@@ -83,7 +85,7 @@ export default function Last7DaysSpendings({
       </CardContent>
       {!isMobile && (
         <CardFooter>
-          <CardTitle className="text-xs mx-auto">Last 7 Days Spendings</CardTitle>
+          <CardTitle className="text-xs mx-auto">{t("charts.last7Days")}</CardTitle>
         </CardFooter>
       )}
     </Card>

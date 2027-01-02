@@ -6,12 +6,14 @@ import { useQuery } from "@tanstack/react-query";
 import { ChartNoAxesCombined, Crown, MoveDown } from "lucide-react";
 import { OverallDataType } from "../Overall";
 import Data from "../Overall/Data";
+import { useTranslation } from "react-i18next";
 
 const now = new Date();
 const currentMonth = now.getMonth() + 1; // 1-indexed
 const currentYear = now.getFullYear();
 
 export default function IncomeOverallContainer() {
+  const { t } = useTranslation();
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
   const totalIncomeQuery = useFetchCurrentMonthIncome({
     month: currentMonth,
@@ -42,8 +44,8 @@ export default function IncomeOverallContainer() {
 
   const placeholderData: OverallDataType[] = [
     {
-      name: "Total Income",
-      subtitle: "This Month",
+      name: t("chartDetails.totalIncome"),
+      subtitle: t("chartDetails.thisMonth"),
       icon: (
         <div className="flex items-center justify-center rounded-full p-2.5 bg-green-100 dark:bg-green-900/30">
           <MoveDown className="text-green-500" />
@@ -55,8 +57,10 @@ export default function IncomeOverallContainer() {
       currency,
     },
     {
-      name: "Highest Income Source",
-      subtitle: highestIncomeOfMonth.isLoading ? "" : (highestTransaction?.category ?? "N/A"),
+      name: t("chartDetails.highestIncomeSource"),
+      subtitle: highestIncomeOfMonth.isLoading
+        ? ""
+        : (highestTransaction?.category ?? t("chartDetails.nA")),
       icon: (
         <div className="flex items-center justify-center rounded-full p-2.5 bg-yellow-100 dark:bg-yellow-900/30">
           <Crown className="text-yellow-600" />
@@ -68,8 +72,8 @@ export default function IncomeOverallContainer() {
       currency,
     },
     {
-      name: "Income Growth",
-      subtitle: "vs Last Month",
+      name: t("chartDetails.incomeGrowth"),
+      subtitle: t("chartDetails.vsLastMonth"),
       icon: (
         <div className="flex items-center justify-center rounded-full p-2.5 bg-purple-100 dark:bg-purple-900/30">
           <ChartNoAxesCombined className="text-purple-600" />

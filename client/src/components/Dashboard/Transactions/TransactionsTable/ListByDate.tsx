@@ -5,6 +5,7 @@ import dailySummary from "@/helpers/dailySummary";
 import { formatCurrency } from "@/helpers/formatCurrency";
 import ParseISOStringDate from "@/helpers/parseISOStringData";
 import groupTransactions from "@/lib/groupTransactions";
+import { useTranslation } from "react-i18next";
 
 export type TransactionInfo = {
   id: string;
@@ -27,10 +28,13 @@ export default function ListByDate({
   lastElementRef?: (node: HTMLDivElement | null) => void;
   onSave?: (transaction: TransactionInfo) => void;
 }) {
+  const { t } = useTranslation();
   const groupedByDate = groupTransactions(transactions);
 
   if (Object.keys(groupedByDate).length === 0) {
-    return <div className="text-gray-500 dark:text-gray-400">No transactions</div>;
+    return (
+      <div className="text-gray-500 dark:text-gray-400">{t("transactions.noTransactions")}</div>
+    );
   }
 
   const sortedEntries = Object.entries(groupedByDate).toSorted(
@@ -64,7 +68,7 @@ export default function ListByDate({
                     {dailyNet === 0 && <span className=""></span>}
                   </p>
                 </TooltipTrigger>
-                <TooltipContent>Daily Net</TooltipContent>
+                <TooltipContent>{t("chartDetails.dailyNet")}</TooltipContent>
               </Tooltip>
             ) : null}
           </div>
