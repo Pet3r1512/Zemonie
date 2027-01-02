@@ -40,7 +40,8 @@
     },
     "signUp": {
       "title": "Create An Account",
-      "description": "Sign up to get started with Zemonie",
+      "descriptionBefore": "Sign up to get started with",
+      "descriptionBrand": "Zemonie",
       "emailRequired": "Email is required",
       "invalidEmail": "Invalid email address",
       "nameRequired": "Your name is required",
@@ -320,6 +321,9 @@
   },
   "features": {
     "privacyForYou": "Built for privacy, designed for you",
+    "privacyForYouBefore": "Built for",
+    "privacyForYouPrivacy": "privacy",
+    "privacyForYouYou": "you",
     "subheading": "No bank logins, no data mining — just encrypted tracking, recurring automation, and a leaderboard that makes saving actually fun.",
     "card1Label": "No Catch",
     "card1Title": "Free & Open Source. Forever.",

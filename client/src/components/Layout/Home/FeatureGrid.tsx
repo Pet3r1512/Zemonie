@@ -52,7 +52,9 @@ export default function FeatureGrid() {
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-12">
         <div className="flex flex-col items-center gap-4 text-center">
           <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-balance text-gray-900 dark:text-white md:text-4xl lg:text-5xl">
-            {t("features.privacyForYou")}
+            {t("features.privacyForYouBefore")}
+            <span className="text-primary">{t("features.privacyForYouPrivacy")}</span>, designed for{" "}
+            <span className="text-primary">{t("features.privacyForYouYou")}</span>
           </h2>
           <p className="max-w-2xl text-base text-gray-600 dark:text-gray-300 lg:text-lg">
             {t("features.subheading")}

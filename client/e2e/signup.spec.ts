@@ -2,6 +2,9 @@ import { expect, test } from "@playwright/test";
 
 test.describe("Sign Up Flow", () => {
   test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("zemonie-lang", "en");
+    });
     await page.goto("/auth/signup", {
       waitUntil: "load",
       timeout: 30000,

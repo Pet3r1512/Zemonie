@@ -160,7 +160,7 @@ export default function AccountSetupForm({ className }: { className?: string }) 
                   }}
                   defaultValue="AUD"
                 >
-                  <SelectTrigger id="source" name="source" className="w-full">
+                  <SelectTrigger id="currency" name="currency" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="w-full">

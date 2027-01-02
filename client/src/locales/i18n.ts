@@ -13,7 +13,7 @@ i18n.use(initReactI18next).init({
     en: { translation: en },
     vi: { translation: vi },
   },
-  lng: (savedLanguage ?? navigator.language?.startsWith("vi")) ? "vi" : "en",
+  lng: savedLanguage ?? (navigator.language?.startsWith("vi") ? "vi" : "en"),
   fallbackLng: "en",
   debug: import.meta.env.DEV,
   interpolation: {

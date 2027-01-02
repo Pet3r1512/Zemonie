@@ -40,7 +40,8 @@
     },
     "signUp": {
       "title": "Tạo tài khoản",
-      "description": "Đăng ký để bắt đầu sử dụng Zemonie",
+      "descriptionBefore": "Đăng ký để bắt đầu sử dụng",
+      "descriptionBrand": "Zemonie",
       "emailRequired": "Email là bắt buộc",
       "invalidEmail": "Địa chỉ email không hợp lệ",
       "nameRequired": "Họ tên là bắt buộc",
@@ -320,6 +321,9 @@
   },
   "features": {
     "privacyForYou": "Xây dựng cho quyền riêng tư, thiết kế cho bạn",
+    "privacyForYouBefore": "Xây dựng cho",
+    "privacyForYouPrivacy": "quyền riêng tư",
+    "privacyForYouYou": "bạn",
     "subheading": "Không đăng nhập ngân hàng, không khai thác dữ liệu — chỉ theo dõi được mã hóa, tự động hóa lặp lại, và bảng xếp hạng giúp tiết kiệm thật thú vị.",
     "card1Label": "Không Chi Phí",
     "card1Title": "Miễn phí & Mã nguồn mở. Vĩnh viễn.",

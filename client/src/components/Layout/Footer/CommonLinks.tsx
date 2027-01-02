@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 
 type CommonLinkItem = {
-  name: string;
   href: string;
   key: string;
 };
@@ -17,23 +16,23 @@ const links: CommonLinks[] = [
     title: "Product",
     key: "product",
     items: [
-      { name: "Features", href: "/features", key: "features" },
-      { name: "Release Notes", href: "/release-notes", key: "releaseNotes" },
-      { name: "FAQ", href: "/faq", key: "faq" },
+      { href: "/features", key: "features" },
+      { href: "/release-notes", key: "releaseNotes" },
+      { href: "/faq", key: "faq" },
     ],
   },
   {
     title: "Company",
     key: "company",
-    items: [{ name: "About Us", href: "/about-us", key: "aboutUs" }],
+    items: [{ href: "/about-us", key: "aboutUs" }],
   },
   {
     title: "Legal",
     key: "legal",
     items: [
-      { name: "Terms of Service", href: "/terms", key: "termsOfService" },
-      { name: "Privacy Policy", href: "/privacy", key: "privacyPolicy" },
-      { name: "Cookie Policy", href: "/cookie-policy", key: "cookiePolicy" },
+      { href: "/terms", key: "termsOfService" },
+      { href: "/privacy", key: "privacyPolicy" },
+      { href: "/cookie-policy", key: "cookiePolicy" },
     ],
   },
 ];

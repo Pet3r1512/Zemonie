@@ -100,7 +100,10 @@ export default function SignUpForm({ className }: { className?: string }) {
           <CardTitle className="text-xl lg:text-2xl text-primary-dark">
             {t("common.createAccount")}
           </CardTitle>
-          <CardDescription>{t("auth.signUp.description")}</CardDescription>
+          <CardDescription>
+            {t("auth.signUp.descriptionBefore")}{" "}
+            <span className="font-semibold">{t("auth.signUp.descriptionBrand")}</span>
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <SignInViaGoogleBtn />
@@ -248,15 +251,15 @@ export default function SignUpForm({ className }: { className?: string }) {
                   />
                   <FieldContent>
                     <FieldLabel htmlFor="terms" className="font-normal cursor-pointer">
-                      {t("common.acceptTerms")}
+                      {t("common.acceptTerms")} <span> </span>
                       <Link
                         className="underline font-semibold underline-offset-1 lg:hover:text-secondary transition-all duratio-150 ease-linear"
                         target="_blank"
                         to={"/terms"}
                       >
                         {t("common.terms")}
-                      </Link>
-                      {t("common.and")}
+                      </Link>{" "}
+                      {t("common.and")} <span> </span>
                       <Link
                         className="underline font-semibold underline-offset-1 lg:hover:text-secondary transition-all duratio-150 ease-linear"
                         target="_blank"

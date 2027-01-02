@@ -8,6 +8,9 @@ async function waitForTurnstile(page: Page) {
 
 test.describe("Sign In Flow", () => {
   test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("zemonie-lang", "en");
+    });
     await page.goto("/auth/signin", { waitUntil: "load", timeout: 30000 });
     const form = page.locator("form");
     await expect(form).toBeVisible({ timeout: 20000 });
