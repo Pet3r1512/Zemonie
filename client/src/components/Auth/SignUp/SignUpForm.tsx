@@ -15,6 +15,7 @@ import { Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { useRef, useState } from "react";
 import { Controller, SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import FormErrorMessage from "../FormErrorMessage";
 import SignInViaGoogleBtn from "../SignInViaGoogleBtn";
 import TurnstileWidget, { TurnstileHandle } from "../Turnstile/TurnstileWidget";
@@ -27,6 +28,7 @@ export default function SignUpForm({ className }: { className?: string }) {
 
   const router = useRouter();
   const posthog = usePostHog();
+  const { t } = useTranslation();
 
   const {
     register,
@@ -43,9 +45,9 @@ export default function SignUpForm({ className }: { className?: string }) {
     mutationFn: SignUpEmail,
     onError: (error) => {
       if ("code" in error && error.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
-        return toast.error("This Email Is Existed. Please Sign In or Use Another Email");
+        return toast.error(t("auth.signUp.emailExists"));
       }
-      return toast.error(error.message || "Something went wrong. Please try again.");
+      return toast.error(error.message || t("common.somethingWentWrong"));
     },
     onSuccess: (res) => {
       if (res?.user?.id) {
@@ -56,7 +58,7 @@ export default function SignUpForm({ className }: { className?: string }) {
         posthog?.capture("user_signed_up", { method: "email" });
         posthog?.logger.info("email sign-up succeeded", { method: "email" });
       }
-      toast.success(res.user.name + ", Everything is done! Navigating to dashboard.");
+      toast.success(res.user.name + t("common.navigatingToDashboard"));
       return setTimeout(() => {
         router.navigate({ to: "/dashboard" });
       }, 1250);
@@ -81,7 +83,7 @@ export default function SignUpForm({ className }: { className?: string }) {
   const onSubmit: SubmitHandler<SignUpFormType> = (credential) => {
     const captchaToken = captchaTokenRef.current;
     if (!captchaToken) {
-      toast.error("Please complete the verification");
+      toast.error(t("common.pleaseCompleteVerification"));
       return;
     }
     mutation.mutate({ ...credential, captchaToken });
@@ -95,9 +97,12 @@ export default function SignUpForm({ className }: { className?: string }) {
       <Card className="dark:bg-dark-card shadow-2xl">
         <CardHeader className="text-center flex flex-col items-center gap-y-3">
           <Logo />
-          <CardTitle className="text-xl lg:text-2xl text-primary-dark">Create An Account</CardTitle>
+          <CardTitle className="text-xl lg:text-2xl text-primary-dark">
+            {t("common.createAccount")}
+          </CardTitle>
           <CardDescription>
-            Sign up to get started with <strong>Zemonie</strong>
+            {t("auth.signUp.descriptionBefore")}{" "}
+            <span className="font-semibold">{t("auth.signUp.descriptionBrand")}</span>
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -105,20 +110,20 @@ export default function SignUpForm({ className }: { className?: string }) {
           <form role="form" noValidate onSubmit={handleSubmit(onSubmit)}>
             <div className="grid gap-6">
               <p className="bg-card text-center text-muted-foreground relative z-10 px-2 mt-8">
-                Or continue with
+                {t("common.orContinueWith")}
               </p>
               <div className="grid gap-6">
                 <div className="grid gap-3">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">{t("common.email")}</Label>
                   <Input
                     role="email-input"
                     type="email"
                     id="email"
                     {...register("email", {
-                      required: "Email is required",
+                      required: t("auth.signUp.emailRequired"),
                       pattern: {
                         value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                        message: "Invalid email address",
+                        message: t("auth.signUp.invalidEmail"),
                       },
                     })}
                     placeholder="example@email.com"
@@ -128,21 +133,21 @@ export default function SignUpForm({ className }: { className?: string }) {
                   )}
                 </div>
                 <div className="grid gap-3">
-                  <Label htmlFor="name">Name</Label>
+                  <Label htmlFor="name">{t("common.name")}</Label>
                   <Input
                     role="name-input"
                     id="name"
                     type="text"
                     placeholder="Zemonie"
                     {...register("name", {
-                      required: "Your name is required",
+                      required: t("auth.signUp.nameRequired"),
                       minLength: {
                         value: 2,
-                        message: "Name is too short",
+                        message: t("auth.signUp.nameTooShort"),
                       },
                       pattern: {
                         value: /^\p{L}+(?: \p{L}+)*$/u,
-                        message: "Please enter a valid name using letters only",
+                        message: t("auth.signUp.nameInvalid"),
                       },
                     })}
                   />
@@ -151,7 +156,7 @@ export default function SignUpForm({ className }: { className?: string }) {
                   )}
                 </div>
                 <div className="grid gap-3">
-                  <Label htmlFor="password">Password</Label>
+                  <Label htmlFor="password">{t("common.password")}</Label>
                   <div className="relative">
                     <Input
                       role="password"
@@ -160,14 +165,14 @@ export default function SignUpForm({ className }: { className?: string }) {
                       type={hidePassword ? "password" : "text"}
                       required
                       {...register("password", {
-                        required: "Password is required",
+                        required: t("auth.signUp.passwordRequired"),
                         minLength: {
                           value: 8,
-                          message: "Password must be at least 8 characters long",
+                          message: t("auth.signUp.passwordMinLength"),
                         },
                         pattern: {
                           value: /^(?=.*[A-Za-z])(?=.*\d).{8,}$/,
-                          message: "Minimum 8 characters, at least one letter and one number",
+                          message: t("auth.signUp.passwordMinChars"),
                         },
                       })}
                     />
@@ -175,7 +180,9 @@ export default function SignUpForm({ className }: { className?: string }) {
                       tabIndex={-1}
                       data-testid="password-toggle"
                       className="absolute top-1/2 right-2.5 -translate-y-1/2"
-                      aria-label={hidePassword ? "Show password" : "Hide password"}
+                      aria-label={
+                        hidePassword ? t("common.showPassword") : t("common.hidePassword")
+                      }
                       type="button"
                       onClick={() => {
                         setHidePassword((prev) => !prev);
@@ -189,7 +196,7 @@ export default function SignUpForm({ className }: { className?: string }) {
                   )}
                 </div>
                 <div className="grid gap-3">
-                  <Label htmlFor="confirmPassword">Confirm Password</Label>
+                  <Label htmlFor="confirmPassword">{t("common.confirmPassword")}</Label>
                   <div className="relative">
                     <Input
                       role="confirmPassword"
@@ -198,9 +205,9 @@ export default function SignUpForm({ className }: { className?: string }) {
                       type={hideConfirmPassword ? "password" : "text"}
                       required
                       {...register("confirmPassword", {
-                        required: "Confirm password is required",
+                        required: t("auth.signUp.confirmPasswordRequired"),
                         validate: (value) =>
-                          value === passwordRef.current || "The passwords do not match",
+                          value === passwordRef.current || t("auth.signUp.passwordsDoNotMatch"),
                       })}
                     />
 
@@ -208,7 +215,9 @@ export default function SignUpForm({ className }: { className?: string }) {
                       tabIndex={-1}
                       data-testid="confirm-password-toggle"
                       className="absolute top-1/2 right-2.5 -translate-y-1/2"
-                      aria-label={hidePassword ? "Show password" : "Hide password"}
+                      aria-label={
+                        hideConfirmPassword ? t("common.showPassword") : t("common.hidePassword")
+                      }
                       type="button"
                       onClick={() => {
                         setHideConfirmPassword((prev) => !prev);
@@ -229,7 +238,7 @@ export default function SignUpForm({ className }: { className?: string }) {
                     name="terms"
                     control={control}
                     rules={{
-                      required: "You must accept the terms and privacy policies",
+                      required: t("common.termsRequired"),
                     }}
                     render={({ field }) => (
                       <Checkbox
@@ -242,26 +251,24 @@ export default function SignUpForm({ className }: { className?: string }) {
                   />
                   <FieldContent>
                     <FieldLabel htmlFor="terms" className="font-normal cursor-pointer">
-                      Accept
+                      {t("common.acceptTerms")} <span> </span>
                       <Link
                         className="underline font-semibold underline-offset-1 lg:hover:text-secondary transition-all duratio-150 ease-linear"
                         target="_blank"
                         to={"/terms"}
                       >
-                        terms
-                      </Link>
-                      and
+                        {t("common.terms")}
+                      </Link>{" "}
+                      {t("common.and")} <span> </span>
                       <Link
                         className="underline font-semibold underline-offset-1 lg:hover:text-secondary transition-all duratio-150 ease-linear"
                         target="_blank"
                         to={"/privacy"}
                       >
-                        privacy policies
+                        {t("common.privacyPolicies")}
                       </Link>
                     </FieldLabel>
-                    <FieldDescription>
-                      By clicking this checkbox, you agree to the terms.
-                    </FieldDescription>
+                    <FieldDescription>{t("common.agreeTerms")}</FieldDescription>
                   </FieldContent>
                 </Field>
                 {errors.terms && errors.terms.message && (
@@ -281,14 +288,14 @@ export default function SignUpForm({ className }: { className?: string }) {
                   {mutation.isPending ? (
                     <LoaderCircle data-testid="spinner" className="animate-spin" />
                   ) : (
-                    <p>Create New Account</p>
+                    <p>{t("common.createNewAccount")}</p>
                   )}
                 </Button>
               </div>
               <div role="signin-nav" className="text-center text-sm">
-                Already have an account?{" "}
+                {t("common.alreadyHaveAccount")}{" "}
                 <a href="/auth/signin" className="underline underline-offset-4 font-semibold">
-                  Sign In
+                  {t("common.signIn")}
                 </a>
               </div>
             </div>

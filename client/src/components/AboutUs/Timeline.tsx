@@ -1,53 +1,51 @@
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 const milestones = [
   {
-    year: "2024",
-    title: "The Beginning",
-    description:
-      "Zemonie was founded with a simple vision: make personal finance easier, smarter, and less stressful for everyone.",
+    yearKey: "aboutUsTimeline.m1Year",
+    titleKey: "aboutUsTimeline.m1Title",
+    descKey: "aboutUsTimeline.m1Desc",
   },
   {
-    year: "2025",
-    title: "Product Development",
-    description:
-      "The core product began taking shape, transforming early concepts and ideas into a real platform focused on modern financial management.",
+    yearKey: "aboutUsTimeline.m2Year",
+    titleKey: "aboutUsTimeline.m2Title",
+    descKey: "aboutUsTimeline.m2Desc",
   },
   {
-    year: "April 2026",
-    title: "Closed Beta Launch",
-    description:
-      "The first closed beta was released to selected users for testing, feedback, and product refinement.",
+    yearKey: "aboutUsTimeline.m3Year",
+    titleKey: "aboutUsTimeline.m3Title",
+    descKey: "aboutUsTimeline.m3Desc",
   },
   {
-    year: "May 2026",
-    title: "Open Beta Release",
-    description:
-      "Zemonie opened its beta access to the public, allowing more users to experience and help shape the platform.",
+    yearKey: "aboutUsTimeline.m4Year",
+    titleKey: "aboutUsTimeline.m4Title",
+    descKey: "aboutUsTimeline.m4Desc",
   },
   {
-    year: "Sep 2026",
-    title: "Official Release 🚀",
-    description:
-      "Zemonie launches its first official version (v1.1.0), bringing a stable, secure and refined money-management experience — complete with email verification, password recovery, and detailed financial insights — to everyone.",
+    yearKey: "aboutUsTimeline.m5Year",
+    titleKey: "aboutUsTimeline.m5Title",
+    descKey: "aboutUsTimeline.m5Desc",
   },
   {
-    year: "Nov 2026",
-    title: "V1.2.0 - Huge UI Updates 🔊",
-    description:
-      "A brand-new look across the app, with clearer colors, spacing, and layouts on every page. Dates and times now match your local time zone, and a new cookie consent pop-up lets you choose your privacy preferences.",
+    yearKey: "aboutUsTimeline.m6Year",
+    titleKey: "aboutUsTimeline.m6Title",
+    descKey: "aboutUsTimeline.m6Desc",
   },
 ];
 
 export default function Timeline() {
+  const { t } = useTranslation();
   return (
     <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="font-display font-bold tracking-[-0.03em] text-4xl text-gray-900 dark:text-white mb-4">
-            Our journey
+            {t("aboutUsTimeline.title")}
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300">From idea to impact</p>
+          <p className="text-xl text-gray-600 dark:text-gray-300">
+            {t("aboutUsTimeline.subtitle")}
+          </p>
         </div>
         <div className="relative">
           <div className="absolute left-8 inset-y-0 w-0.5 bg-linear-to-b from-primary to-secondary" />
@@ -74,14 +72,14 @@ export default function Timeline() {
                     )}
                   >
                     <p className="mb-1 text-sm font-semibold text-primary dark:text-[#ff9a3d]">
-                      {milestone.year}
+                      {t(milestone.yearKey)}
                     </p>
 
                     <h3 className="mb-2 font-display text-xl font-bold text-gray-900 dark:text-white">
-                      {milestone.title}
+                      {t(milestone.titleKey)}
                     </h3>
 
-                    <p className="text-gray-500 dark:text-gray-400">{milestone.description}</p>
+                    <p className="text-gray-500 dark:text-gray-400">{t(milestone.descKey)}</p>
                   </div>
                 </div>
               );

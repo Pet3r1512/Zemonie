@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/chart";
 import { formatCurrency } from "@/helpers/formatCurrency";
 import useUserPreferences from "@/hooks/users/useUserPreferences";
+import { useTranslation } from "react-i18next";
 
 export const description = "A multiple bar chart";
 
@@ -28,6 +29,7 @@ export function CurrentMonthIncomeExpenseChart({
     expenses: number;
   }>;
 }) {
+  const { t } = useTranslation();
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
 
   if (!chartData || chartData.length === 0) {
@@ -37,7 +39,7 @@ export function CurrentMonthIncomeExpenseChart({
   return (
     <Card className="shadow-sm hover:shadow-md transition-shadow duration-200">
       <CardHeader>
-        <CardTitle>Income vs Expenses</CardTitle>
+        <CardTitle>{t("charts.currentMonth")}</CardTitle>
       </CardHeader>
       <CardContent className="px-0 md:pl-6 h-full">
         <ChartContainer config={chartConfig}>

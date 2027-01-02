@@ -6,6 +6,7 @@ import { authClient } from "@/lib/auth-client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ReactNode, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import LoadingScreen from "../Layout/LoadingScreen";
 import { AppSidebar } from "../ui/app-sidebar";
 import { SidebarProvider, SidebarTrigger } from "../ui/sidebar";
@@ -38,6 +39,7 @@ export default function DashboardLayout({
 }) {
   const sessionQuery = authClient.useSession();
   const userPreferences = useUserPreferences();
+  const { t } = useTranslation();
   const avatar = userPreferences.data?.preferences?.avatar ?? "fox";
   const userName = sessionQuery.data?.user.name ?? "there";
 
@@ -66,11 +68,11 @@ export default function DashboardLayout({
 
   useEffect(() => {
     if (setupQuery.isError) {
-      toast.error("Setup check failed", {
-        description: "Could not verify your account setup status.",
+      toast.error(t("dashboard.layout.setupCheckFailed"), {
+        description: t("dashboard.layout.setupCheckFailedDesc"),
       });
     }
-  }, [setupQuery.isError]);
+  }, [setupQuery.isError, t]);
 
   if (!getGlobalCategoriesQuery.isLoading && getGlobalCategoriesQuery.data) {
     sessionStorage.setItem(
@@ -96,7 +98,7 @@ export default function DashboardLayout({
               className="flex min-w-0 translate-y-1 items-center gap-2 rounded-full border border-gray-200 bg-white py-1 pr-1 pl-3 text-left shadow-xs transition-colors hover:bg-gray-50 focus-visible:ring-[#C2410C] focus-visible:ring-[3px] focus-visible:outline-none md:gap-2.5 md:py-1.5 md:pr-1.5 md:pl-3.5 dark:border-white/12 dark:bg-white/5 dark:hover:bg-white/8 dark:focus-visible:ring-[#ff7900]"
             >
               <span className="truncate text-xs font-semibold text-gray-900 md:text-sm dark:text-white">
-                {userName}!
+                {t("dashboard.layout.welcome", { name: userName })}
               </span>
               <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-primary to-secondary md:size-9">
                 <svg className="size-8 md:size-9" viewBox="0 0 100 100" aria-hidden="true">
@@ -142,17 +144,17 @@ export default function DashboardLayout({
     return (
       <div className="w-screen h-screen flex items-center justify-center">
         <div className="text-center space-y-4 max-w-md">
-          <p className="text-lg font-semibold text-destructive">Unable to verify account setup</p>
-          <p className="text-sm text-muted-foreground">
-            There was an error checking your account status. Please try again.
+          <p className="text-lg font-semibold text-destructive">
+            {t("dashboard.layout.unableToVerify")}
           </p>
+          <p className="text-sm text-muted-foreground">{t("dashboard.layout.setupErrorDesc")}</p>
           <div className="flex gap-2 justify-center">
             <button
               type="button"
               className="rounded-full bg-[linear-gradient(135deg,#ff9d33_0%,#ff7900_55%,#ff6200_100%)] px-4 py-2 text-sm font-semibold text-[#1a0c00] cursor-pointer hover:brightness-110"
               onClick={() => setupQuery.refetch()}
             >
-              Retry
+              {t("dashboard.layout.retry")}
             </button>
           </div>
         </div>

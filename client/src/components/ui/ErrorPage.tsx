@@ -1,6 +1,7 @@
 import Page from "@/components/Layout/Page";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 
 function ErrorContent({
   error,
@@ -11,6 +12,7 @@ function ErrorContent({
   imageURL: string;
   reset?: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <Page className="flex items-center justify-center">
       <div className="flex flex-col items-center text-center gap-4 max-w-2xl py-20">
@@ -27,7 +29,7 @@ function ErrorContent({
             variant="default"
             asChild
           >
-            <Link to="/">Go Home</Link>
+            <Link to="/">{t("errors.goBackHome")}</Link>
           </Button>
           {reset && (
             <Button
@@ -35,7 +37,7 @@ function ErrorContent({
               variant="outline"
               onClick={reset}
             >
-              Try Again
+              {t("errors.tryAgain")}
             </Button>
           )}
         </div>

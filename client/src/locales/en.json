@@ -1,0 +1,450 @@
+{
+  "common": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "createAccount": "Create An Account",
+    "createNewAccount": "Create New Account",
+    "sendResetLink": "Send Reset Link",
+    "backToSignIn": "Back to Sign In",
+    "email": "Email",
+    "name": "Name",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "orContinueWith": "Or continue with",
+    "dontHaveAccount": "Don't have an account?",
+    "alreadyHaveAccount": "Already have an account?",
+    "rememberedPassword": "Remembered your password?",
+    "acceptTerms": "Accept",
+    "terms": "terms",
+    "and": "and",
+    "privacyPolicies": "privacy policies",
+    "agreeTerms": "By clicking this checkbox, you agree to the terms.",
+    "pleaseCompleteVerification": "Please complete the verification",
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "navigatingToDashboard": ", Everything is done! Navigating to dashboard.",
+    "toggleTheme": "Toggle theme"
+  },
+  "auth": {
+    "signIn": {
+      "welcomeBack": "Welcome back",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email address",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 8 characters long",
+      "forgotPassword": "Forgot your password?",
+      "signInFailed": "Sign in failed",
+      "emailSignInSucceeded": "email sign-in succeeded",
+      "emailSignInFailed": "email sign-in failed"
+    },
+    "signUp": {
+      "title": "Create An Account",
+      "descriptionBefore": "Sign up to get started with",
+      "descriptionBrand": "Zemonie",
+      "emailRequired": "Email is required",
+      "invalidEmail": "Invalid email address",
+      "nameRequired": "Your name is required",
+      "nameTooShort": "Name is too short",
+      "nameInvalid": "Please enter a valid name using letters only",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "Password must be at least 8 characters long",
+      "passwordMinChars": "Minimum 8 characters, at least one letter and one number",
+      "passwordsDoNotMatch": "The passwords do not match",
+      "confirmPasswordRequired": "Confirm password is required",
+      "termsRequired": "You must accept the terms and privacy policies",
+      "emailExists": "This Email Is Existed. Please Sign In or Use Another Email",
+      "signUpSucceeded": "email sign-up succeeded"
+    },
+    "forgotPassword": {
+      "title": "Forgot your password?",
+      "checkInbox": "Check your inbox",
+      "description": "If an account exists for that email, a password reset link is on its way. The link expires in 1 hour.",
+      "failedToSend": "Failed to send reset link"
+    },
+    "signInWithGoogle": "Sign in with Google",
+    "signUpWithGoogle": "Sign up with Google",
+    "formError": "Form error",
+    "googleComingSoon": "Coming Soon",
+    "loginWithGoogle": "Login with Google"
+  },
+  "validation": {
+    "required": "{field} is required",
+    "invalidEmail": "Invalid email address",
+    "passwordMinLength": "Password must be at least 8 characters long",
+    "passwordsDoNotMatch": "The passwords do not match",
+    "termsRequired": "You must accept the terms and privacy policies"
+  },
+  "dashboard": {
+    "sidebar": {},
+    "header": {},
+    "overall": {},
+    "transactions": {},
+    "budgets": {},
+    "settings": {
+      "password": {
+        "currentPassword": "Current Password",
+        "newPassword": "New Password",
+        "confirmNewPassword": "Confirm New Password",
+        "currentPasswordRequired": "Current password is required",
+        "newPasswordRequired": "New password is required",
+        "newPasswordConfirmRequired": "New password confirm is required",
+        "newPasswordDifferent": "New password must different with current password",
+        "updatedSuccessfully": "Password is updated successfully",
+        "updatePassword": "Update Password"
+      },
+      "preferences": {
+        "appPreferences": "App Preferences",
+        "theme": "Theme"
+      },
+      "security": "Security"
+    },
+    "profile": {},
+    "forms": {
+      "income": {
+        "failedToAdd": "Failed to add income. Please try again.",
+        "addedSuccessfully": "Add New Income Successfully",
+        "amount": "Amount",
+        "amountRequired": "Amount is required",
+        "amountGreaterThanZero": "Amount must be greater than 0",
+        "selectIncomeSource": "Please select an income source",
+        "incomeSource": "Income Source",
+        "recurred": "Recurred",
+        "descriptionOptional": "Description (optional)",
+        "maxLength25": "Max length is 25 characters",
+        "date": "Date",
+        "saveTransaction": "Save Transaction"
+      },
+      "expense": {
+        "failedToAdd": "Failed to add expense. Please try again.",
+        "addedSuccessfully": "Add New Expense Successfully",
+        "amount": "Amount",
+        "amountRequired": "Amount is required",
+        "amountGreaterThanZero": "Amount must be greater than 0",
+        "selectExpenseCategory": "Please select an expense category",
+        "category": "Category",
+        "recurred": "Recurred",
+        "descriptionOptional": "Description (optional)",
+        "maxLength25": "Max length is 25 characters",
+        "date": "Date",
+        "saveTransaction": "Save Transaction"
+      },
+      "budget": {
+        "addedSuccessfully": "New Budget Added!!!",
+        "addBudget": "+ Add Budget",
+        "addBudgetDialog": "Add budget",
+        "category": "Category",
+        "budgetNameOptional": "Budget name (optional)",
+        "budgetNamePlaceholder": "e.g. Shopping",
+        "maxSpend": "Max Spend",
+        "amountRequired": "Amount is required",
+        "amountGreaterThanZero": "Amount must be greater than 0",
+        "repeatEveryMonth": "Repeat every month",
+        "autoCreateNextMonth": "Automatically creates next month's budget",
+        "budgetRunsCurrentMonth": "This budget runs for the current calendar month — {{monthRange}}",
+        "cancel": "Cancel",
+        "create": "Create"
+      }
+    },
+    "layout": {
+      "setupCheckFailed": "Setup check failed",
+      "setupCheckFailedDesc": "Could not verify your account setup status.",
+      "welcome": "{name}!",
+      "unableToVerify": "Unable to verify account setup",
+      "setupErrorDesc": "There was an error checking your account status. Please try again.",
+      "retry": "Retry"
+    }
+  },
+  "setup": {
+    "accountSetup": "Account Setup",
+    "language": "Language",
+    "currency": "Currency",
+    "avatar": "Avatar",
+    "done": "Done",
+    "english": "English",
+    "vietnamese": "Tiếng Việt",
+    "comingSoon": "Coming Soon",
+    "accountSetupCompleted": "account setup completed"
+  },
+  "nav": {
+    "home": "Home",
+    "features": "Features",
+    "aboutUs": "About Us",
+    "faq": "FAQ",
+    "releaseNotes": "Release Notes",
+    "logIn": "Log In",
+    "signUp": "Sign Up"
+  },
+  "footer": {
+    "tagline": "Smart money management for GenZ. Take control of your finances today.",
+    "allRightsReserved": "All rights reserved.",
+    "github": "Github",
+    "product": "Product",
+    "company": "Company",
+    "legal": "Legal",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "cookiePolicy": "Cookie Policy",
+    "features": "Features",
+    "releaseNotes": "Release Notes",
+    "faq": "FAQ",
+    "aboutUs": "About Us"
+  },
+  "cookie": {
+    "notice": "We use essential cookies to keep you signed in and secure. Zemonie doesn't use tracking or advertising cookies.",
+    "cookiePolicy": "Cookie Policy",
+    "gotIt": "Got it"
+  },
+  "release": {
+    "announcement": "Zemonie official version is out now.",
+    "tryItOut": "Try it out!",
+    "dismiss": "Dismiss"
+  },
+  "version": {
+    "loading": "Loading..."
+  },
+  "sidebar": {
+    "reviewZemonie": "Review Zemonie",
+    "settings": "Settings",
+    "profile": "Profile",
+    "logOut": "Log Out"
+  },
+  "overall": {
+    "totalBalance": "Total Balance",
+    "currentBalance": "Current Balance",
+    "netSavings": "Net Savings",
+    "currentMonth": "Current Month",
+    "latestIncome": "Latest Income",
+    "latestExpense": "Latest Expense",
+    "noTransactions": "You do not have any transactions."
+  },
+  "transactions": {
+    "transactionUpdated": "Transaction updated",
+    "failedToUpdate": "Failed to update transaction",
+    "failedToLoad": "Failed to load transactions. Try again?"
+  },
+  "budgets": {
+    "budgetList": "Budgets",
+    "noBudgets": "No budgets found.",
+    "budgetByCategory": "Budget By Category",
+    "noBudget": "You have no budget.",
+    "totalBudget": "Total Budget",
+    "totalSpent": "Total Spent",
+    "remaining": "Remaining",
+    "monthlyAllocation": "Monthly allocation",
+    "availableToSpend": "Available to spend"
+  },
+  "profile": {
+    "emailVerification": "Email Verification",
+    "verifyEmail": "Verify Email",
+    "resendVerification": "Resend Verification Email",
+    "sessionRefresh": "Session Refresh",
+    "refreshSession": "Refresh Session",
+    "name": "Name",
+    "email": "Email",
+    "join": "Joined",
+    "signInMethod": "Sign-in Method"
+  },
+  "profileUI": {
+    "verified": "Verified",
+    "resendIn": "Resend in {remaining}s",
+    "emailNotVerified": "Your email is not verified",
+    "verify": "Verify"
+  },
+  "details": {
+    "expenses": "Expenses",
+    "income": "Income",
+    "spendingByCategory": "Spending by Category",
+    "noData": "No data available"
+  },
+  "reviews": {
+    "dialogTitle": "Leave a Review",
+    "dialogSubtitle": "How would you rate your experience?",
+    "reviewList": "Reviews",
+    "thanksForReview": "Thanks for your review!",
+    "reviewSubmitted": "Review submitted",
+    "reviewUpdated": "Review updated",
+    "reviewDeleted": "Review deleted",
+    "couldNotSave": "Could not save your review. Please try again.",
+    "couldNotDelete": "Could not delete your review. Please try again.",
+    "rating": "Rating",
+    "feedback": "Feedback (optional)",
+    "showFeedback": "Show feedback publicly",
+    "showFeedbackRequired": "Consent is required to submit written feedback",
+    "isAnonymous": "Anonymous",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deletePermanently": "Delete permanently",
+    "deleteReview": "Delete review",
+    "deleting": "Deleting…",
+    "save": "Save",
+    "saving": "Saving…",
+    "submitReview": "Submit review",
+    "saveReview": "Save review",
+    "edit": "Edit"
+  },
+  "home": {
+    "heroTitle": "Finance Assistant for Gen Z",
+    "heroDesc": "Track income, label expenses, and visualise your financial data.",
+    "heroMasterYourMoney": "Master Your Money,",
+    "heroSmarterFasterSafer": "Smarter, Faster, Safer.",
+    "heroDescription": "The first fully integrated money management experience. No spreadsheets, no guesswork — Zemonie empowers you to track income, label expenses, and grow your savings from one clean dashboard.",
+    "features": "Features",
+    "aboutUs": "About Us",
+    "faq": "FAQ",
+    "releaseNotes": "Release Notes",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More"
+  },
+  "features": {
+    "privacyForYou": "Built for privacy, designed for you",
+    "privacyForYouBefore": "Built for",
+    "privacyForYouPrivacy": "privacy",
+    "privacyForYouYou": "you",
+    "subheading": "No bank logins, no data mining — just encrypted tracking, recurring automation, and a leaderboard that makes saving actually fun.",
+    "card1Label": "No Catch",
+    "card1Title": "Free & Open Source. Forever.",
+    "card1Desc": "AGPL-3.0 licensed. Check the code yourself on GitHub.",
+    "card2Label": "Built Different",
+    "card2Title": "Finance, But Fun",
+    "card2Desc": "Personalised dashboard with useful charts and analysis.",
+    "card3Label": "Privacy First",
+    "card3Title": "Encryption at Rest",
+    "card3Desc": "Transaction amounts and descriptions are encrypted at rest (AES-GCM). Zemonie holds the shared encryption key on our servers and can decrypt this data for normal app features; it is not end-to-end encryption.",
+    "card4Label": "No Bank Login Required",
+    "card4Title": "You're In Control",
+    "card4Desc": "Track spending with wallets and envelopes — we never ask for your actual bank credentials.",
+    "card5Label": "Set Once - Stay Accurate",
+    "card5Title": "Recurring Transactions",
+    "card5Desc": "Automatically schedule your rent, subscriptions or income",
+    "card6Label": "Spend & Show Off",
+    "card6Title": "Shareable Achievements",
+    "card6Desc": "Earn unique badges based on how you spend — then share them with friends."
+  },
+  "cta": {
+    "heading": "Get started today and achieve your financial goals.",
+    "getStarted": "Get started",
+    "exploreFeatures": "Explore features"
+  },
+  "errors": {
+    "pageNotFound": "Page Not Found",
+    "goBackHome": "Go Back Home",
+    "tryAgain": "Try Again",
+    "somethingWentWrong": "Something went wrong"
+  },
+  "aboutUs": {
+    "ourStory": "Our Story",
+    "buildingFuture": "We're building the future of personal finance",
+    "description": "started with a simple belief: managing money should feel empowering, not overwhelming. We're here to make that real.",
+    "joinJourney": "Join us on the journey",
+    "helpFinances": "Whether you're just starting or scaling up, we'd love to help you take control of your finances.",
+    "getStartedFree": "Get Started Free",
+    "getInTouch": "Get in Touch"
+  },
+  "aboutUsValues": {
+    "title": "What we believe",
+    "subtitle": "The principles that guide every decision we make",
+    "peopleFirst": "People First",
+    "peopleFirstDesc": "We build for real humans with real financial lives. Every decision starts with the question: does this genuinely help our users?",
+    "trustByDesign": "Trust by Design",
+    "trustByDesignDesc": "Your financial data is sensitive. We treat it that way — with transparent practices, strong security, and a strict no-selling policy.",
+    "clarityOverComplexity": "Clarity over Complexity",
+    "clarityOverComplexityDesc": "Money is already complicated. Our job is to make it simpler — never to add another layer of jargon or noise.",
+    "builtForEveryone": "Built for Everyone",
+    "builtForEveryoneDesc": "Financial wellness shouldn't be a luxury. We design for users at every income level, from first paycheck to retirement planning."
+  },
+  "aboutUsTimeline": {
+    "title": "Our journey",
+    "subtitle": "From idea to impact",
+    "m1Year": "2024",
+    "m1Title": "The Beginning",
+    "m1Desc": "Zemonie was founded with a simple vision: make personal finance easier, smarter, and less stressful for everyone.",
+    "m2Year": "2025",
+    "m2Title": "Product Development",
+    "m2Desc": "The core product began taking shape, transforming early concepts and ideas into a real platform focused on modern financial management.",
+    "m3Year": "April 2026",
+    "m3Title": "Closed Beta Launch",
+    "m3Desc": "The first closed beta was released to selected users for testing, feedback, and product refinement.",
+    "m4Year": "May 2026",
+    "m4Title": "Open Beta Release",
+    "m4Desc": "Zemonie opened its beta access to the public, allowing more users to experience and help shape the platform.",
+    "m5Year": "Sep 2026",
+    "m5Title": "Official Release 🚀",
+    "m5Desc": "Zemonie launches its first official version (v1.1.0), bringing a stable, secure and refined money-management experience — complete with email verification, password recovery, and detailed financial insights — to everyone.",
+    "m6Year": "Nov 2026",
+    "m6Title": "V1.2.0 - Huge UI Updates 🔊",
+    "m6Desc": "A brand-new look across the app, with clearer colors, spacing, and layouts on every page. Dates and times now match your local time zone, and a new cookie consent pop-up lets you choose your privacy preferences."
+  },
+  "aboutUsTeam": {
+    "sectionTitle": "Our Team",
+    "heading": "The people behind Zemonie",
+    "subheading": "A small team with a big vision",
+    "peterName": "Peter Pham",
+    "peterRole": "Founder & CEO",
+    "peterBio": "Software Engineer"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know about Zemonie.",
+    "q1": "Does Zemonie keep any sensitive information from users?",
+    "a1": "No, we don't. We only save the transactions you enter, then visualize them so you can understand your spending habits. We never ask for or store bank account numbers, credit card details, phone numbers, or any government-issued IDs.",
+    "q2": "Which categories are currently supported by Zemonie?",
+    "a2": "We have created common categories for both income and expense transactions (e.g., Salary, Freelance, Food, Transport, Entertainment, and more). However, we are still working on improving and adding more categories if needed.",
+    "q3": "Is Zemonie free?",
+    "a3": "Yes, Zemonie is currently free and will remain free for the foreseeable future. We want you to focus on managing your money without worrying about subscription costs.",
+    "q4": "Which stage is Zemonie at?",
+    "a4": "An official version of Zemonie has been released since September 2026. We are enhancing Zemonie with new updates and features frequently.",
+    "q5": "What are the future plans for Zemonie?",
+    "a5": "After releasing the official version, we plan to build more features — one of them is a friends list with a leaderboard, along with personalised titles and badges based on your spending behaviours. Stay tuned!",
+    "q6": "Does Zemonie share your information?",
+    "a6": "No, we do not sell or share your information with any company. Your authentication credentials are handled securely by Better-Auth, and all other information is kept safely on our servers.",
+    "q7": "Do we need to verify our email?",
+    "a7": "Absolutely not, but there are several features that are only available to verified users only. We will notify you when you need to verify your email to use these features.",
+    "q8": "How are users' transactions being stored?",
+    "a8": "Every transaction you enter is stored securely on our servers. All monetary amounts and transaction descriptions are encrypted at rest using AES-GCM before they are written to the database. The shared encryption key is held by Zemonie on our servers, so our systems can decrypt this data for normal features, such as calculating totals and displaying your transactions. This is encryption at rest, not end-to-end encryption. Your authentication is handled by Better-Auth, and your session data is kept safe with encrypted cookies.",
+    "q9": "Can I delete my account and data?",
+    "a9": "Yes. You can request account deletion at any time. Once your account is deleted, all your personal information and transaction data will be permanently removed from our systems."
+  },
+  "emailVerify": {
+    "title": "Verify your email",
+    "desc": "We'll send a verification link to {email}. Check your inbox and click the link to verify.",
+    "cancel": "Cancel",
+    "sending": "Sending...",
+    "sendNow": "Send now",
+    "sent": "Verification email sent! Check your inbox.",
+    "failed": "Failed to send verification email"
+  },
+  "charts": {
+    "incomeBreakdown": "Income Breakdown",
+    "spendingByCategory": "Spending by Category",
+    "last7Days": "Last 7 Days Spendings",
+    "currentMonth": "Current Month Income & Expense"
+  },
+  "details": {
+    "expenses": "Expenses",
+    "income": "Income",
+    "noData": "No data available"
+  },
+  "transactions": {
+    "transactionUpdated": "Transaction updated",
+    "failedToUpdate": "Failed to update transaction",
+    "failedToLoad": "Failed to load transactions. Try again?",
+    "noTransactions": "You do not have any transactions."
+  },
+  "chartDetails": {
+    "noIncome": "No income this month",
+    "noExpenses": "No expenses this month",
+    "total": "Total",
+    "thisMonth": "This Month",
+    "expenseRatio": "Expense Ratio",
+    "noIncomeRecorded": "No income recorded yet",
+    "highestCategory": "Highest Category",
+    "saveRate": "Save Rate",
+    "totalIncome": "Total Income",
+    "highestIncomeSource": "Highest Income Source",
+    "nA": "N/A",
+    "incomeGrowth": "Income Growth",
+    "vsLastMonth": "vs Last Month",
+    "dailyNet": "Daily Net"
+  }
+}

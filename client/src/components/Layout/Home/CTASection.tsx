@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import Starfield from "@/components/Layout/Starfield";
 import { Info, Play } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const BTN_GRADIENT = "linear-gradient(135deg, #ff9d33 0%, #ff7900 55%, #ff6200 100%)";
 
 export default function CTASection() {
+  const { t } = useTranslation();
   return (
     <section
       aria-label="get-started"
@@ -16,7 +18,7 @@ export default function CTASection() {
           <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#ff7900_18%,#ffc48a_50%,#ff7900_82%,transparent)] shadow-[0_0_16px_2px_rgba(255,121,0,0.6)]" />
 
           <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-gray-900 dark:text-white md:text-4xl">
-            Get started today and achieve your financial goals.
+            {t("cta.heading")}
           </h2>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -26,14 +28,14 @@ export default function CTASection() {
               style={{ backgroundImage: BTN_GRADIENT }}
             >
               <Play size={17} />
-              Get started
+              {t("cta.getStarted")}
             </Link>
             <Link
               to="/features"
               className="inline-flex w-52 items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-[26px] py-[13px] text-[14.5px] font-semibold text-gray-900 transition-all duration-200 hover:border-[#ff7900]/40 hover:bg-gray-50 dark:border-white/12 dark:bg-white/5 dark:text-white dark:hover:bg-white/8 dark:hover:shadow-[0_0_24px_rgba(255,121,0,0.25)]"
             >
               <Info size={17} />
-              Explore features
+              {t("cta.exploreFeatures")}
             </Link>
           </div>
         </div>

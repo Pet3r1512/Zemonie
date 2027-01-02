@@ -4,6 +4,7 @@ import useUserPreferences from "@/hooks/users/useUserPreferences";
 import { useQuery } from "@tanstack/react-query";
 import { MoveDown, MoveUp, TrendingUp, Wallet } from "lucide-react";
 import { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import Data from "./Data";
 import { trpc } from "@/lib/trpc";
 
@@ -22,6 +23,7 @@ const currentMonth = now.getMonth() + 1; // 1-indexed
 const currentYear = now.getFullYear();
 
 export default function Overall() {
+  const { t } = useTranslation();
   const currency = useUserPreferences().data?.preferences?.currency ?? "AUD";
   const totalIncome = useFetchCurrentMonthIncome({
     month: currentMonth,
@@ -50,8 +52,8 @@ export default function Overall() {
 
   const data: OverallDataType[] = [
     {
-      name: "Total Balance",
-      subtitle: "Current Balance",
+      name: t("overall.totalBalance"),
+      subtitle: t("overall.currentBalance"),
       icon: (
         <div className="flex items-center justify-center rounded-full p-2 bg-orange-100 dark:bg-orange-900/30">
           <Wallet className="text-orange-500" />
@@ -63,8 +65,8 @@ export default function Overall() {
       currency,
     },
     {
-      name: "Net Savings",
-      subtitle: "Current Month",
+      name: t("overall.netSavings"),
+      subtitle: t("overall.currentMonth"),
       icon: (
         <div className="flex items-center justify-center rounded-full p-2 bg-violet-100 dark:bg-violet-900/30">
           <TrendingUp className="text-violet-500" />
@@ -78,7 +80,7 @@ export default function Overall() {
       currency,
     },
     {
-      name: "Latest Income",
+      name: t("overall.latestIncome"),
       subtitle: latestTransactionsQuery.data?.latestIncome?.description ?? "",
       icon: (
         <div className="flex items-center justify-center rounded-full p-2 bg-green-100 dark:bg-green-900/30">
@@ -91,7 +93,7 @@ export default function Overall() {
       currency,
     },
     {
-      name: "Latest Expense",
+      name: t("overall.latestExpense"),
       subtitle: latestTransactionsQuery.data?.latestExpense?.description ?? "",
       icon: (
         <div className="flex items-center justify-center rounded-full p-2 bg-red-100 dark:bg-red-900/30">

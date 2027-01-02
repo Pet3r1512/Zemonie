@@ -12,7 +12,7 @@ export default function Navbar() {
     >
       <ThemeToggle />
       {navigations.map((nav) => {
-        const isSignUp = nav.name === "Sign Up";
+        const isSignUp = nav.link === "/auth/signup";
         return (
           <li key={nav.name}>
             <a

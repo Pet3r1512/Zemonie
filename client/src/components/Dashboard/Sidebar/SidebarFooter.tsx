@@ -6,26 +6,27 @@ import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { CircleUser, LogOut, Settings, Star } from "lucide-react";
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const items = [
   {
-    title: "Review Zemonie",
+    titleKey: "sidebar.reviewZemonie",
     url: "",
     icon: <Star />,
     type: "review",
   },
   {
-    title: "Settings",
+    titleKey: "sidebar.settings",
     url: "/dashboard/settings",
     icon: <Settings />,
   },
   {
-    title: "Profile",
+    titleKey: "sidebar.profile",
     url: "/dashboard/profile",
     icon: <CircleUser />,
   },
   {
-    title: "Log Out",
+    titleKey: "sidebar.logOut",
     url: "",
     icon: <LogOut />,
     type: "action",
@@ -35,6 +36,7 @@ const items = [
 export default function SidebarFooter({ currUrl }: { currUrl: string }) {
   const { logout } = useLogout();
   const currentUrl = useCurrentUrl().currUrl;
+  const { t } = useTranslation();
   const [reviewOpen, setReviewOpen] = useState(false);
   const reviewButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -45,10 +47,11 @@ export default function SidebarFooter({ currUrl }: { currUrl: string }) {
           {items.map((item) => {
             const isLogout = item.type === "action";
             const isReview = item.type === "review";
+            const title = t(item.titleKey);
             const isActive = !isLogout && !isReview && currUrl === item.url;
 
             return (
-              <div key={item.title}>
+              <div key={title}>
                 <SidebarMenuButton
                   asChild
                   className={cn(
@@ -65,17 +68,17 @@ export default function SidebarFooter({ currUrl }: { currUrl: string }) {
                   {isReview ? (
                     <button ref={reviewButtonRef} type="button" onClick={() => setReviewOpen(true)}>
                       {item.icon}
-                      <span>{item.title}</span>
+                      <span>{title}</span>
                     </button>
                   ) : isLogout ? (
                     <button type="button" onClick={logout} className="text-lg font-semibold">
                       {item.icon}
-                      <span>{item.title}</span>
+                      <span>{title}</span>
                     </button>
                   ) : (
                     <Link from="/" to={item.url} className="text-lg font-semibold">
                       {item.icon}
-                      <span>{item.title}</span>
+                      <span>{title}</span>
                     </Link>
                   )}
                 </SidebarMenuButton>

@@ -3,6 +3,7 @@ import { motion, useReducedMotion, type Variants } from "motion/react";
 import ReviewSummaryBadge from "@/components/Reviews/ReviewSummaryBadge";
 import { useReleaseBannerVisible } from "@/hooks/useReleaseBanner";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 const BTN_GRADIENT = "linear-gradient(135deg, #ff9d33 0%, #ff7900 55%, #ff6200 100%)";
 const NAME_GRADIENT = "linear-gradient(105deg, #ffb257, #ff7900 52%, #ff5e00)";
@@ -22,7 +23,8 @@ const showcaseVariants: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.85, delay: 0.55, ease: EASE } },
 };
 
-function GetStarted({ className, label = "Get Started" }: { className?: string; label?: string }) {
+function GetStarted({ className }: { className?: string }) {
+  const { t } = useTranslation();
   return (
     <Link
       to="/auth/signup"
@@ -32,20 +34,21 @@ function GetStarted({ className, label = "Get Started" }: { className?: string; 
       )}
       style={{ backgroundImage: BTN_GRADIENT }}
     >
-      {label}
+      {t("home.getStarted")}
     </Link>
   );
 }
 
 function HeroCopy() {
+  const { t } = useTranslation();
   const lines = [
     <>
       <span className="bg-clip-text text-transparent" style={{ backgroundImage: NAME_GRADIENT }}>
         Zemonie
       </span>{" "}
-      Master Your Money,
+      {t("home.heroMasterYourMoney")}
     </>,
-    <>Smarter, Faster, Safer.</>,
+    <>{t("home.heroSmarterFasterSafer")}</>,
   ];
 
   return (
@@ -75,9 +78,7 @@ function HeroCopy() {
           show: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.56, ease: EASE } },
         }}
       >
-        The first fully integrated money management experience. No spreadsheets, no guesswork —
-        Zemonie empowers you to track income, label expenses, and grow your savings from one clean
-        dashboard.
+        {t("home.heroDescription")}
       </motion.p>
       <motion.div
         className="mt-8 flex items-center justify-center gap-3.5"
@@ -91,7 +92,7 @@ function HeroCopy() {
           to="/features"
           className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-white px-[26px] py-[13px] text-[14.5px] font-semibold text-gray-900 transition-all duration-200 hover:border-[#ff7900]/40 hover:bg-gray-50 dark:border-white/12 dark:bg-white/5 dark:text-white dark:hover:bg-white/8 dark:hover:shadow-[0_0_24px_rgba(255,121,0,0.25)]"
         >
-          Learn More
+          {t("home.learnMore")}
         </Link>
       </motion.div>
       <motion.div

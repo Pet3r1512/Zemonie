@@ -54,7 +54,7 @@ describe("IncomeBreakdown", () => {
   it("renders the empty state when there is no income", () => {
     render(<IncomeBreakdown data={undefined} />);
 
-    expect(screen.getByText("Income breakdown")).toBeInTheDocument();
+    expect(screen.getByText("Income Breakdown")).toBeInTheDocument();
     expect(screen.getByText("No income this month")).toBeInTheDocument();
   });
 

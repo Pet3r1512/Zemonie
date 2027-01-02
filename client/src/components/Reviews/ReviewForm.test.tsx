@@ -114,7 +114,7 @@ describe("ReviewForm", () => {
 
     await user.click(screen.getByRole("radio", { name: "5 stars" }));
     await user.type(screen.getByLabelText("Feedback (optional)"), "Great app");
-    await user.click(screen.getByRole("checkbox", { name: /consent/i }));
+    await user.click(screen.getByRole("checkbox", { name: /feedback being shown publicly/i }));
     await user.click(anonymous);
     await user.click(screen.getByRole("button", { name: "Submit review" }));
 
@@ -208,7 +208,9 @@ describe("ReviewForm", () => {
 
     await user.clear(screen.getByLabelText("Feedback (optional)"));
     await user.type(screen.getByLabelText("Feedback (optional)"), "   ");
-    expect(screen.queryByRole("checkbox", { name: /consent/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("checkbox", { name: /feedback being shown publicly/i }),
+    ).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Save review" }));
 
     await waitFor(() =>

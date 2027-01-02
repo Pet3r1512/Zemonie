@@ -1,3 +1,5 @@
+import i18n from "@/locales/i18n";
+
 interface Navigations {
   name: string;
   link: string;
@@ -5,38 +7,34 @@ interface Navigations {
 
 const pages: Navigations[] = [
   {
-    name: "Home",
+    name: i18n.t("nav.home"),
     link: "/",
   },
   {
-    name: "Features",
+    name: i18n.t("nav.features"),
     link: "/features",
   },
   {
-    name: "About Us",
+    name: i18n.t("nav.aboutUs"),
     link: "/about-us",
   },
   {
-    name: "FAQ",
+    name: i18n.t("nav.faq"),
     link: "/faq",
   },
   {
-    name: "Release Notes",
+    name: i18n.t("nav.releaseNotes"),
     link: "/release-notes",
   },
 ];
 
 const navigations: Navigations[] = [
-  // {
-  //   name: "Pricing",
-  //   link: "/pricing",
-  // },
   {
-    name: "Log In",
+    name: i18n.t("nav.logIn"),
     link: "/auth/signin",
   },
   {
-    name: "Sign Up",
+    name: i18n.t("nav.signUp"),
     link: "/auth/signup",
   },
 ];
@@ -47,13 +45,13 @@ interface MobileAuthNav extends Navigations {
 
 const mobileAuthNavLinks: MobileAuthNav[] = [
   {
-    name: "Log In",
+    name: i18n.t("nav.logIn"),
     link: "/auth/signin",
     className:
       "bg-white shadow-2xl text-primary px-4 py-3 rounded-2xl mt-auto text-center font-semibold border-[1px] border-gray-200",
   },
   {
-    name: "Sign Up",
+    name: i18n.t("nav.signUp"),
     link: "/auth/signup",
     className: "bg-primary text-white px-4 py-3 rounded-2xl mt-auto text-center font-semibold",
   },

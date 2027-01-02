@@ -1,0 +1,450 @@
+{
+  "common": {
+    "signIn": "Đăng nhập",
+    "signUp": "Đăng ký",
+    "createAccount": "Tạo tài khoản",
+    "createNewAccount": "Tạo tài khoản mới",
+    "sendResetLink": "Gửi liên kết đặt lại mật khẩu",
+    "backToSignIn": "Quay lại Đăng nhập",
+    "email": "Email",
+    "name": "Họ tên",
+    "password": "Mật khẩu",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "orContinueWith": "Hoặc tiếp tục với",
+    "dontHaveAccount": "Chưa có tài khoản?",
+    "alreadyHaveAccount": "Đã có tài khoản?",
+    "rememberedPassword": "Nhớ lại mật khẩu?",
+    "acceptTerms": "Chấp nhận",
+    "terms": "điều khoản",
+    "and": "và",
+    "privacyPolicies": "chính sách bảo mật",
+    "agreeTerms": "Bằng cách nhấn vào ô này, bạn đồng ý với các điều khoản.",
+    "pleaseCompleteVerification": "Vui lòng hoàn tất xác thực",
+    "somethingWentWrong": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+    "navigatingToDashboard": ", tất cả xong! Đang điều hướng đến bảng điều khiển.",
+    "toggleTheme": "Chuyển đổi giao diện"
+  },
+  "auth": {
+    "signIn": {
+      "welcomeBack": "Chào mừng quay lại",
+      "emailRequired": "Email là bắt buộc",
+      "invalidEmail": "Địa chỉ email không hợp lệ",
+      "passwordRequired": "Mật khẩu là bắt buộc",
+      "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự",
+      "forgotPassword": "Quên mật khẩu?",
+      "signInFailed": "Đăng nhập thất bại",
+      "emailSignInSucceeded": "đăng nhập qua email thành công",
+      "emailSignInFailed": "đăng nhập qua email thất bại"
+    },
+    "signUp": {
+      "title": "Tạo tài khoản",
+      "descriptionBefore": "Đăng ký để bắt đầu sử dụng",
+      "descriptionBrand": "Zemonie",
+      "emailRequired": "Email là bắt buộc",
+      "invalidEmail": "Địa chỉ email không hợp lệ",
+      "nameRequired": "Họ tên là bắt buộc",
+      "nameTooShort": "Tên quá ngắn",
+      "nameInvalid": "Vui lòng nhập tên hợp lệ chỉ sử dụng chữ cái",
+      "passwordRequired": "Mật khẩu là bắt buộc",
+      "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự",
+      "passwordMinChars": "Ít nhất 8 ký tự, bao gồm ít nhất một chữ cái và một số",
+      "passwordsDoNotMatch": "Mật khẩu không khớp",
+      "confirmPasswordRequired": "Xác nhận mật khẩu là bắt buộc",
+      "termsRequired": "Bạn phải chấp nhận điều khoản và chính sách bảo mật",
+      "emailExists": "Email này đã tồn tại. Vui lòng Đăng nhập hoặc Sử dụng email khác",
+      "signUpSucceeded": "đăng ký qua email thành công"
+    },
+    "forgotPassword": {
+      "title": "Quên mật khẩu?",
+      "checkInbox": "Kiểm tra hộp thư",
+      "description": "Nếu có tài khoản với email đó, liên kết đặt lại mật khẩu đang được gửi. Liên kết hết hạn sau 1 giờ.",
+      "failedToSend": "Gửi liên kết đặt lại mật khẩu thất bại"
+    },
+    "signInWithGoogle": "Đăng nhập bằng Google",
+    "signUpWithGoogle": "Đăng ký bằng Google",
+    "formError": "Lỗi biểu mẫu",
+    "googleComingSoon": "Sắp Có",
+    "loginWithGoogle": "Đăng nhập bằng Google"
+  },
+  "validation": {
+    "required": "{field} là bắt buộc",
+    "invalidEmail": "Địa chỉ email không hợp lệ",
+    "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự",
+    "passwordsDoNotMatch": "Mật khẩu không khớp",
+    "termsRequired": "Bạn phải chấp nhận điều khoản và chính sách bảo mật"
+  },
+  "dashboard": {
+    "sidebar": {},
+    "header": {},
+    "overall": {},
+    "transactions": {},
+    "budgets": {},
+    "settings": {
+      "password": {
+        "currentPassword": "Mật khẩu hiện tại",
+        "newPassword": "Mật khẩu mới",
+        "confirmNewPassword": "Xác nhận mật khẩu mới",
+        "currentPasswordRequired": "Mật khẩu hiện tại là bắt buộc",
+        "newPasswordRequired": "Mật khẩu mới là bắt buộc",
+        "newPasswordConfirmRequired": "Xác nhận mật khẩu mới là bắt buộc",
+        "newPasswordDifferent": "Mật khẩu mới phải khác với mật khẩu hiện tại",
+        "updatedSuccessfully": "Mật khẩu đã được cập nhật thành công",
+        "updatePassword": "Cập nhật mật khẩu"
+      },
+      "preferences": {
+        "appPreferences": "Tùy chỉnh ứng dụng",
+        "theme": "Giao diện"
+      },
+      "security": "Bảo mật"
+    },
+    "profile": {},
+    "forms": {
+      "income": {
+        "failedToAdd": "Thêm thu nhập thất bại. Vui lòng thử lại.",
+        "addedSuccessfully": "Thêm thu nhập mới thành công",
+        "amount": "Số tiền",
+        "amountRequired": "Số tiền là bắt buộc",
+        "amountGreaterThanZero": "Số tiền phải lớn hơn 0",
+        "selectIncomeSource": "Vui lòng chọn nguồn thu nhập",
+        "incomeSource": "Nguồn thu nhập",
+        "recurred": "Lặp lại",
+        "descriptionOptional": "Mô tả (tùy chọn)",
+        "maxLength25": "Độ dài tối đa là 25 ký tự",
+        "date": "Ngày",
+        "saveTransaction": "Lưu giao dịch"
+      },
+      "expense": {
+        "failedToAdd": "Thêm chi tiêu thất bại. Vui lòng thử lại.",
+        "addedSuccessfully": "Thêm chi tiêu mới thành công",
+        "amount": "Số tiền",
+        "amountRequired": "Số tiền là bắt buộc",
+        "amountGreaterThanZero": "Số tiền phải lớn hơn 0",
+        "selectExpenseCategory": "Vui lòng chọn danh mục chi tiêu",
+        "category": "Danh mục",
+        "recurred": "Lặp lại",
+        "descriptionOptional": "Mô tả (tùy chọn)",
+        "maxLength25": "Độ dài tối đa là 25 ký tự",
+        "date": "Ngày",
+        "saveTransaction": "Lưu giao dịch"
+      },
+      "budget": {
+        "addedSuccessfully": "Thêm ngân sách mới thành công!!!",
+        "addBudget": "+ Thêm ngân sách",
+        "addBudgetDialog": "Thêm ngân sách",
+        "category": "Danh mục",
+        "budgetNameOptional": "Tên ngân sách (tùy chọn)",
+        "budgetNamePlaceholder": "ví dụ: Mua sắm",
+        "maxSpend": "Giới hạn chi tiêu",
+        "amountRequired": "Số tiền là bắt buộc",
+        "amountGreaterThanZero": "Số tiền phải lớn hơn 0",
+        "repeatEveryMonth": "Lặp lại hàng tháng",
+        "autoCreateNextMonth": "Tự động tạo ngân sách tháng sau",
+        "budgetRunsCurrentMonth": "Ngân sách này chạy trong tháng toàn dương lịch hiện tại — {{monthRange}}",
+        "cancel": "Hủy",
+        "create": "Tạo"
+      }
+    },
+    "layout": {
+      "setupCheckFailed": "Kiểm tra thiết lập thất bại",
+      "setupCheckFailedDesc": "Không thể xác minh trạng thái thiết lập tài khoản của bạn.",
+      "welcome": "Chào {name}!",
+      "unableToVerify": "Không thể xác minh thiết lập tài khoản",
+      "setupErrorDesc": "Có lỗi xảy ra khi kiểm tra trạng thái tài khoản của bạn. Vui lòng thử lại.",
+      "retry": "Thử lại"
+    }
+  },
+  "setup": {
+    "accountSetup": "Thiết lập tài khoản",
+    "language": "Ngôn ngữ",
+    "currency": "Tiền tệ",
+    "avatar": "Hình đại diện",
+    "done": "Hoàn tất",
+    "english": "Tiếng Anh",
+    "vietnamese": "Tiếng Việt",
+    "comingSoon": "Sắp có",
+    "accountSetupCompleted": "thiết lập tài khoản hoàn tất"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "features": "Tính năng",
+    "aboutUs": "Về chúng tôi",
+    "faq": "Câu hỏi thường gặp",
+    "releaseNotes": "Ghi chú phát hành",
+    "logIn": "Đăng nhập",
+    "signUp": "Đăng ký"
+  },
+  "footer": {
+    "tagline": "Quản lý tiền thông minh cho GenZ. Kiểm soát tài chính của bạn ngay hôm nay.",
+    "allRightsReserved": "Bản quyền thuộc về.",
+    "github": "Github",
+    "product": "Sản phẩm",
+    "company": "Công ty",
+    "legal": "Pháp lý",
+    "termsOfService": "Điều khoản dịch vụ",
+    "privacyPolicy": "Chính sách bảo mật",
+    "cookiePolicy": "Chính sách cookie",
+    "features": "Tính năng",
+    "releaseNotes": "Ghi chú phát hành",
+    "faq": "Câu hỏi thường gặp",
+    "aboutUs": "Về chúng tôi"
+  },
+  "cookie": {
+    "notice": "Chúng tôi sử dụng cookie cần thiết để giữ cho bạn đăng nhập và bảo mật. Zemonie không sử dụng cookie theo dõi hoặc quảng cáo.",
+    "cookiePolicy": "Chính sách cookie",
+    "gotIt": "Đã hiểu"
+  },
+  "release": {
+    "announcement": "Phiên bản chính thức của Zemonie đã ra mắt.",
+    "tryItOut": "Thử ngay!",
+    "dismiss": "Bỏ qua"
+  },
+  "version": {
+    "loading": "Đang tải..."
+  },
+  "sidebar": {
+    "reviewZemonie": "Đánh giá Zemonie",
+    "settings": "Cài đặt",
+    "profile": "Hồ sơ",
+    "logOut": "Đăng xuất"
+  },
+  "overall": {
+    "totalBalance": "Tổng số dư",
+    "currentBalance": "Số dư hiện tại",
+    "netSavings": "Tiết kiệm ròng",
+    "currentMonth": "Tháng hiện tại",
+    "latestIncome": "Thu nhập gần nhất",
+    "latestExpense": "Chi tiêu gần nhất",
+    "noTransactions": "Bạn chưa có giao dịch nào."
+  },
+  "transactions": {
+    "transactionUpdated": "Đã cập nhật giao dịch",
+    "failedToUpdate": "Không thể cập nhật giao dịch",
+    "failedToLoad": "Không thể tải giao dịch. Vui lòng thử lại?"
+  },
+  "budgets": {
+    "budgetList": "Ngân sách",
+    "noBudgets": "Không tìm thấy ngân sách nào.",
+    "budgetByCategory": "Ngân sách theo danh mục",
+    "noBudget": "Bạn chưa có ngân sách nào.",
+    "totalBudget": "Tổng ngân sách",
+    "totalSpent": "Tổng đã chi",
+    "remaining": "Còn lại",
+    "monthlyAllocation": "Phân bổ hàng tháng",
+    "availableToSpend": "Còn có thể chi tiêu"
+  },
+  "profile": {
+    "emailVerification": "Xác thực Email",
+    "verifyEmail": "Xác thực Email",
+    "resendVerification": "Gửi lại email xác thực",
+    "sessionRefresh": "Làm mới Phiên",
+    "refreshSession": "Làm mới Phiên",
+    "name": "Họ tên",
+    "email": "Email",
+    "join": "Ngày tham gia",
+    "signInMethod": "Phương thức đăng nhập"
+  },
+  "profileUI": {
+    "verified": "Đã xác thực",
+    "resendIn": "Gửi lại trong {remaining}s",
+    "emailNotVerified": "Email của bạn chưa được xác thực",
+    "verify": "Xác thực"
+  },
+  "details": {
+    "expenses": "Chi tiêu",
+    "income": "Thu nhập",
+    "spendingByCategory": "Chi tiêu theo danh mục",
+    "noData": "Không có dữ liệu"
+  },
+  "reviews": {
+    "dialogTitle": "Để lại đánh giá",
+    "dialogSubtitle": "Bạn đánh giá trải nghiệm của mình như thế nào?",
+    "reviewList": "Đánh giá",
+    "thanksForReview": "Cảm ơn bạn đã đánh giá!",
+    "reviewSubmitted": "Đã gửi đánh giá",
+    "reviewUpdated": "Đã cập nhật đánh giá",
+    "reviewDeleted": "Đã xóa đánh giá",
+    "couldNotSave": "Không thể lưu đánh giá. Vui lòng thử lại.",
+    "couldNotDelete": "Không thể xóa đánh giá. Vui lòng thử lại.",
+    "rating": "Đánh giá",
+    "feedback": "Phản hồi (tùy chọn)",
+    "showFeedback": "Hiển thị phản hồi công khai",
+    "showFeedbackRequired": "Cần sự đồng ý để gửi phản hồi bằng chữ",
+    "isAnonymous": "Ẩn danh",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "deletePermanently": "Xóa vĩnh viễn",
+    "deleteReview": "Xóa đánh giá",
+    "deleting": "Đang xóa…",
+    "save": "Lưu",
+    "saving": "Đang lưu…",
+    "submitReview": "Gửi đánh giá",
+    "saveReview": "Lưu đánh giá",
+    "edit": "Chỉnh sửa"
+  },
+  "home": {
+    "heroTitle": "Trợ lý tài chính cho Gen Z",
+    "heroDesc": "Theo dõi thu nhập, nhãn chi tiêu, và hình dung dữ liệu tài chính của bạn.",
+    "heroMasterYourMoney": "Quản lý tiền bạc của bạn,",
+    "heroSmarterFasterSafer": "Thông minh, Nhanh, An toàn.",
+    "heroDescription": "Trải nghiệm quản lý tiền hoàn chỉnh đầu tiên. Không bảng tính, không đoán — Zemonie trao quyền cho bạn theo dõi thu nhập, gán nhãn chi tiêu, và tăng tiền tiết kiệm từ một bảng điều khiển sạch sẽ.",
+    "features": "Tính năng",
+    "aboutUs": "Về chúng tôi",
+    "faq": "Câu hỏi thường gặp",
+    "releaseNotes": "Ghi chú phát hành",
+    "getStarted": "Bắt đầu",
+    "learnMore": "Tìm hiểu thêm"
+  },
+  "features": {
+    "privacyForYou": "Xây dựng cho quyền riêng tư, thiết kế cho bạn",
+    "privacyForYouBefore": "Xây dựng cho",
+    "privacyForYouPrivacy": "quyền riêng tư",
+    "privacyForYouYou": "bạn",
+    "subheading": "Không đăng nhập ngân hàng, không khai thác dữ liệu — chỉ theo dõi được mã hóa, tự động hóa lặp lại, và bảng xếp hạng giúp tiết kiệm thật thú vị.",
+    "card1Label": "Không Chi Phí",
+    "card1Title": "Miễn phí & Mã nguồn mở. Vĩnh viễn.",
+    "card1Desc": "Phát hành theo giấy phép AGPL-3.0. Kiểm tra mã nguồn trên GitHub.",
+    "card2Label": "Xây Dựng Khác Nhau",
+    "card2Title": "Tài chính, Nhưng Thú Vị",
+    "card2Desc": "Bảng điều khiển cá nhân hóa với các biểu đồ và phân tích hữu ích.",
+    "card3Label": "Quan Trọng Nhất Là Quyền Riêng Tư",
+    "card3Title": "Mã Hóa Ở Trạng Thái Nghỉ",
+    "card3Desc": "Số tiền và mô tả giao dịch được mã hóa ở trạng thái nghỉ (AES-GCM). Zemonie giữ khóa mã hóa chung trên máy chủ của chúng tôi và có thể giải mã dữ liệu này cho các tính năng ứng dụng bình thường; điều này không phải là mã hóa từ đầu đến cuối.",
+    "card4Label": "Không Cần Đăng Nhập Ngân Hàng",
+    "card4Title": "Bạn Là Người Kiểm Soát",
+    "card4Desc": "Theo dõi chi tiêu bằng ví và phong bì — chúng tôi không bao giờ yêu cầu thông tin đăng nhập ngân hàng thực tế của bạn.",
+    "card5Label": "Thiết Lập Một Lần - Luân Trực",
+    "card5Title": "Giao Dịch Lặp Lại",
+    "card5Desc": "Tự động lên lịch tiền thuê nhà, khoản đăng ký hoặc thu nhập của bạn",
+    "card6Label": "Chi Tiêu & Trưng Bày",
+    "card6Title": "Thành Tử Chia Sẻ",
+    "card6Desc": "Kiếm các huy hiệu độc đáo dựa trên cách bạn chi tiêu — sau đó chia sẻ chúng với bạn bè."
+  },
+  "cta": {
+    "heading": "Bắt đầu hôm nay và đạt được mục tiêu tài chính của bạn.",
+    "getStarted": "Bắt đầu",
+    "exploreFeatures": "Khám phá tính năng"
+  },
+  "errors": {
+    "pageNotFound": "Không tìm thấy trang",
+    "goBackHome": "Quay lại trang chủ",
+    "tryAgain": "Thử lại",
+    "somethingWentWrong": "Đã có lỗi xảy ra"
+  },
+  "aboutUs": {
+    "ourStory": "Chuyện của chúng tôi",
+    "buildingFuture": "Chúng tôi đang xây dựng tương lai của tài chính cá nhân",
+    "description": "bắt đầu từ một niềm tin đơn giản: quản lý tiền bạc nên cảm thấy dễ dàng, không quá phức tạp. Chúng tôi ở đây để làm điều đó thành thật.",
+    "joinJourney": "Hãy cùng chúng tôi trên hành trình này",
+    "helpFinances": "Bạn đang bắt đầu hay mở rộng quy mô, chúng tôi sẽ giúp bạn kiểm soát tài chính của mình.",
+    "getStartedFree": "Bắt đầu miễn phí",
+    "getInTouch": "Liên hệ với chúng tôi"
+  },
+  "aboutUsValues": {
+    "title": "Những gì chúng tôi tin tưởng",
+    "subtitle": "Các nguyên tắc hướng dẫn mọi quyết định chúng tôi đưa ra",
+    "peopleFirst": "Nhân Bản Đầu",
+    "peopleFirstDesc": "Chúng tôi xây dựng cho những người thực sự với cuộc tài chính thực tế. Mọi quyết định đều bắt đầu bằng câu hỏi: điều này có thực sự giúp người dùng của chúng tôi không?",
+    "trustByDesign": "Tin Cậy Thiết Kế Sẵn",
+    "trustByDesignDesc": "Dữ liệu tài chính của bạn nhạy cảm. Chúng tôi xử lý nó theo cách đó — với các thực hành trong suốt, bảo mật mạnh mẽ, và chính sách không bán chặt chẽ.",
+    "clarityOverComplexity": "Sáng Sứng Trên Phức Tạp",
+    "clarityOverComplexityDesc": "Tiền đã phức tạp rồi. Nhiệm vụ của chúng tôi là làm cho nó đơn giản hơn — không bao giờ thêm một lớp thuật ngữ hay tiếng ồn.",
+    "builtForEveryone": "Xây Dựng Dành Cho Mọi Người",
+    "builtForEveryoneDesc": "Sức khỏe tài chính không nên là một sự xa xỉ. Chúng tôi thiết kế cho người dùng ở mọi mức thu nhập, từ phả lương đầu tiên đến lập kế hoạch hưu trí."
+  },
+  "aboutUsTimeline": {
+    "title": "Hành trình của chúng tôi",
+    "subtitle": "Từ ý tưởng đến tác động",
+    "m1Year": "2024",
+    "m1Title": "Bắt Đầu",
+    "m1Desc": "Zemonie được thành lập với tầm nhìn đơn giản: làm cho tài chính cá nhân dễ dàng, thông minh và ít stress hơn cho mọi người.",
+    "m2Year": "2025",
+    "m2Title": "Phát Triển Sản Phẩm",
+    "m2Desc": "Sản phẩm cốt lõi bắt đầu có hình dáng, biến các khái niệm và ý tưởng đầu tiên thành một nền tảng thực sự tập trung vào quản lý tài chính hiện đại.",
+    "m3Year": "Tháng 4 2026",
+    "m3Title": "Khởi Động Kiểm Tra Ségrét",
+    "m3Desc": "Kiểm tra ségrét đầu tiên được phát hành cho các người dùng được chọn để kiểm tra, phản hồi và hoàn thiện sản phẩm.",
+    "m4Year": "Tháng 5 2026",
+    "m4Title": "Phát Hành Kiểm Tra Công Cùng",
+    "m4Desc": "Zemonie mở quyền truy cập kiểm tra cho công chúng, cho phép nhiều người dùng hơn trải nghiệm và giúp định hình nền tảng.",
+    "m5Year": "Tháng 9 2026",
+    "m5Title": "Phát Hành Chính Thức 🚀",
+    "m5Desc": "Zemonie ra mắt phiên bản chính thức đầu tiên (v1.1.0), mang đến trải nghiệm quản lý tiền ổn định, bảo mật và đã được chỉnh sửa hoàn chỉnh — kèm theo xác thực email, khôi phục mật khẩu, và các hiểu biết tài chính chi tiết — đến mọi người.",
+    "m6Year": "Tháng 11 2026",
+    "m6Title": "V1.2.0 - Cập Nhật Giao Diện Lớn 🔊",
+    "m6Desc": "Một giao diện mới hoàn toàn trên toàn ứng dụng, với màu sắc, khoảng cách và bố cục rõ ràng hơn trên mọi trang. Ngày và giờ giờ đây khúm zona múi giờ địa phương của bạn, và một pop-up đồng ý cookie mới cho phép bạn chọn tùy chọn quyền riêng tư của mình."
+  },
+  "aboutUsTeam": {
+    "sectionTitle": "Đội Ngũ Của Chúng Tôi",
+    "heading": "Những người đằng sau Zemonie",
+    "subheading": "Một nhóm nhỏ với tầm nhìn lớn",
+    "peterName": "Peter Pham",
+    "peterRole": "Giám Đạo Lý & Giám Đốc Điều Hành",
+    "peterBio": "Kỹ sư Phần Mềm"
+  },
+  "faq": {
+    "title": "Câu Hỏi Thường Gặp",
+    "subtitle": "Mọi thứ bạn cần biết về Zemonie.",
+    "q1": "Zemonie có giữ bất kỳ thông tin nhạy cảm nào từ người dùng không?",
+    "a1": "Không, chúng tôi không. Chúng tôi chỉ lưu các giao dịch bạn nhập, sau đó trực quan hóa chúng để bạn có thể hiểu thói quen chi tiêu của mình. Chúng tôi không bao giờ yêu cầu hoặc lưu số tài khoản ngân hàng, chi tiết thẻ tín dụng, số điện thoại, hoặc bất kỳ giấy tờ tùy thân nào do chính phủ cấp.",
+    "q2": "Các danh mục nào hiện được hỗ trợ bởi Zemonie?",
+    "a2": "Chúng tôi đã tạo các danh mục phổ biến cho cả giao dịch thu nhập và chi tiêu (ví dụ: Lương, Tự Do Nghệ Thuật, Thức Ăn, Giao Thông, Giải Trái, và hơn thế nữa). Tuy nhiên, chúng tôi vẫn đang cải thiện và thêm thêm các danh mục nếu cần.",
+    "q3": "Zemonie có miễn phí không?",
+    "a3": "Có, Zemonie hiện tại miễn phí và sẽ vẫn miễn phí trong tương lai gần. Chúng tôi muốn bạn tập trung vào quản lý tiền của mình mà không lo lắng về chi phí đăng ký.",
+    "q4": "Zemonie đang ở giai đoạn nào?",
+    "a4": "Một phiên bản chính thức của Zemonie đã được ra mắt từ tháng 9 năm 2026. Chúng tôi đang nâng cấp Zemonie với các cập nhật và tính năng mới thường xuyên.",
+    "q5": "Kế hoạch tương lai của Zemonie là gì?",
+    "a5": "Sau khi ra mắt phiên bản chính thức, chúng tôi có kế hoạch xây dựng thêm nhiều tính năng — một trong số đó là danh sách bạn bè với bảng xếp hạng, cùng với các danh hiệu và huy hiệu cá nhân hóa dựa trên hành vi chi tiêu của bạn. Hãy theo dõi!",
+    "q6": "Zemonie có chia sẻ thông tin của bạn không?",
+    "a6": "Không, chúng tôi không bán hoặc chia sẻ thông tin của bạn với bất kỳ công ty nào. Thông tin xác thực của bạn được xử lý an toàn bởi Better-Auth, và tất cả thông tin khác được giữ an toàn trên máy chủ của chúng tôi.",
+    "q7": "Chúng tôi có cần xác thực email không?",
+    "a7": "Hoàn toàn không, nhưng có một số tính năng chỉ dành cho người dùng đã xác thực. Chúng tôi sẽ thông báo cho bạn khi cần xác thực email để sử dụng các tính năng này.",
+    "q8": "Các giao dịch của người dùng được lưu trữ như thế nào?",
+    "a8": "Mọi giao dịch bạn nhập được lưu trữ an toàn trên máy chủ của chúng tôi. Tất cả các số tiền và mô tả giao dịch được mã hóa ở trạng thái nghỉ bằng AES-GCM trước khi được ghi vào cơ sở dữ liệu. Khóa mã hóa chung được Zemonie giữ trên máy chủ của chúng tôi, vì vậy hệ thống của chúng tôi có thể giải mã dữ liệu này cho các tính năng thông thường, như tính toán tổng và hiển thị giao dịch của bạn. Điều này là mã hóa ở trạng thái nghỉ, không phải mã hóa từ đầu đến cuối. Xác thực của bạn được xử lý bởi Better-Auth, và dữ liệu phiên của bạn được giữ an toàn với cookie được mã hóa.",
+    "q9": "Tôi có thể xóa tài khoản và dữ liệu của mình không?",
+    "a9": "Có. Bạn có thể yêu cầu xóa tài khoản bất cứ lúc nào. Sau khi tài khoản của bạn bị xóa, tất cả thông tin cá nhân và dữ liệu giao dịch của bạn sẽ bị xóa vĩnh viễn khỏi hệ thống của chúng tôi."
+  },
+  "emailVerify": {
+    "title": "Xác thực email của bạn",
+    "desc": "Chúng tôi sẽ gửi liên kết xác thực đến {email}. Kiểm tra hộp thư và nhấp vào liên kết để xác thực.",
+    "cancel": "Hủy",
+    "sending": "Đang gửi...",
+    "sendNow": "Gửi ngay",
+    "sent": "Đã gửi email xác thực! Kiểm tra hộp thư.",
+    "failed": "Không thể gửi email xác thực"
+  },
+  "charts": {
+    "incomeBreakdown": "Phân Tích Thu Nhập",
+    "spendingByCategory": "Chi Theo Danh Mục",
+    "last7Days": "Chi Tiêu 7 Ngày Qua",
+    "currentMonth": "Thu Nhập & Chi Tháng Hiện Tại"
+  },
+  "details": {
+    "expenses": "Chi Tiêu",
+    "income": "Thu Nhập",
+    "noData": "Không có dữ liệu"
+  },
+  "transactions": {
+    "transactionUpdated": "Đã cập nhật giao dịch",
+    "failedToUpdate": "Không thể cập nhật giao dịch",
+    "failedToLoad": "Không thể tải giao dịch. Vui lòng thử lại?",
+    "noTransactions": "Bạn chưa có giao dịch nào."
+  },
+  "chartDetails": {
+    "noIncome": "Không có thu nhập tháng này",
+    "noExpenses": "Không có chi tiêu tháng này",
+    "total": "Tổng",
+    "thisMonth": "Tháng này",
+    "expenseRatio": "Tỉ lệ chi tiêu",
+    "noIncomeRecorded": "Chưa ghi nhận thu nhập nào",
+    "highestCategory": "Danh mục cao nhất",
+    "saveRate": "Tỉ lệ tiết kiệm",
+    "totalIncome": "Tổng thu nhập",
+    "highestIncomeSource": "Nguồn thu nhập cao nhất",
+    "nA": "N/A",
+    "incomeGrowth": "Tăng trưởng thu nhập",
+    "vsLastMonth": "so với tháng trước",
+    "dailyNet": "Tổng thu chi ngày"
+  }
+}

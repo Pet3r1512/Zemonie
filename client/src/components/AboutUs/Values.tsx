@@ -1,43 +1,39 @@
 import { Globe, Heart, Lightbulb, Shield } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const values = [
   {
     icon: Heart,
-    title: "People First",
-    description:
-      "We build for real humans with real financial lives. Every decision starts with the question: does this genuinely help our users?",
+    titleKey: "aboutUsValues.peopleFirst",
+    descKey: "aboutUsValues.peopleFirstDesc",
   },
   {
     icon: Shield,
-    title: "Trust by Design",
-    description:
-      "Your financial data is sensitive. We treat it that way — with transparent practices, strong security, and a strict no-selling policy.",
+    titleKey: "aboutUsValues.trustByDesign",
+    descKey: "aboutUsValues.trustByDesignDesc",
   },
   {
     icon: Lightbulb,
-    title: "Clarity over Complexity",
-    description:
-      "Money is already complicated. Our job is to make it simpler — never to add another layer of jargon or noise.",
+    titleKey: "aboutUsValues.clarityOverComplexity",
+    descKey: "aboutUsValues.clarityOverComplexityDesc",
   },
   {
     icon: Globe,
-    title: "Built for Everyone",
-    description:
-      "Financial wellness shouldn't be a luxury. We design for users at every income level, from first paycheck to retirement planning.",
+    titleKey: "aboutUsValues.builtForEveryone",
+    descKey: "aboutUsValues.builtForEveryoneDesc",
   },
 ];
 
 export default function Values() {
+  const { t } = useTranslation();
   return (
     <section className="py-20 px-4 bg-gray-50 dark:bg-transparent">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="font-display font-bold tracking-[-0.03em] text-4xl text-gray-900 dark:text-white mb-4">
-            What we believe
+            {t("aboutUsValues.title")}
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300">
-            The principles that guide every decision we make
-          </p>
+          <p className="text-xl text-gray-600 dark:text-gray-300">{t("aboutUsValues.subtitle")}</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {values.map((value, index) => {
@@ -51,10 +47,10 @@ export default function Values() {
                   <Icon size={24} className="text-primary dark:text-[#ff9a3d]" />
                 </div>
                 <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-3">
-                  {value.title}
+                  {t(value.titleKey)}
                 </h3>
                 <p className="text-gray-500 dark:text-gray-400 leading-relaxed">
-                  {value.description}
+                  {t(value.descKey)}
                 </p>
               </div>
             );

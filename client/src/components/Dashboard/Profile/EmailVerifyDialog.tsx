@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Mail } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { useTranslation } from "react-i18next";
 
 interface EmailVerifyDialogProps {
   open: boolean;
@@ -25,6 +26,7 @@ export default function EmailVerifyDialog({
   email,
   onSent,
 }: EmailVerifyDialogProps) {
+  const { t } = useTranslation();
   const [sending, setSending] = useState(false);
 
   const handleSend = async () => {
@@ -34,11 +36,11 @@ export default function EmailVerifyDialog({
         email: email,
         callbackURL: `${window.location.origin}/dashboard/profile`,
       });
-      toast.success("Verification email sent! Check your inbox.");
+      toast.success(t("emailVerify.sent"));
       onSent();
       onOpenChange(false);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to send verification email");
+      toast.error(err instanceof Error ? err.message : t("emailVerify.failed"));
     } finally {
       setSending(false);
     }
@@ -52,20 +54,18 @@ export default function EmailVerifyDialog({
             <Mail className="size-6 text-primary" />
           </div>
           <DialogTitle className="text-center font-display font-bold">
-            Verify your email
+            {t("emailVerify.title")}
           </DialogTitle>
           <DialogDescription className="text-center">
-            We'll send a verification link to{" "}
-            <span className="font-bold text-primary">{email}</span>. Check your inbox and click the
-            link to verify.
+            {t("emailVerify.desc", { email })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="flex-row gap-2 justify-center">
           <Button variant="destructive" onClick={() => onOpenChange(false)} disabled={sending}>
-            Cancel
+            {t("emailVerify.cancel")}
           </Button>
           <Button onClick={handleSend} disabled={sending}>
-            {sending ? "Sending..." : "Send now"}
+            {sending ? t("emailVerify.sending") : t("emailVerify.sendNow")}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,16 +1,18 @@
 import { Users } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const team = [
   {
-    name: "Peter Pham",
+    nameKey: "aboutUsTeam.peterName",
     profileLink: "https://www.linkedin.com/in/peterpham1512/",
-    role: "Founder & CEO",
+    roleKey: "aboutUsTeam.peterRole",
     initials: "PP",
-    bio: "Software Engineer",
+    bioKey: "aboutUsTeam.peterBio",
   },
 ];
 
 export default function Team() {
+  const { t } = useTranslation();
   return (
     <section className="py-20 px-4 bg-gray-50 dark:bg-transparent">
       <div className="max-w-6xl mx-auto">
@@ -18,17 +20,17 @@ export default function Team() {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#ff7900]/30 bg-[#ff7900]/10 mb-6 cursor-default">
             <Users size={16} className="text-primary dark:text-[#ff9a3d]" />
             <span className="text-[13px] font-semibold text-primary dark:text-[#ff9a3d]">
-              Our Team
+              {t("aboutUsTeam.sectionTitle")}
             </span>
           </div>
           <h2 className="font-display font-bold tracking-[-0.03em] text-4xl text-gray-900 dark:text-white mb-4">
-            The people behind Zemonie
+            {t("aboutUsTeam.heading")}
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300">A small team with a big vision</p>
+          <p className="text-xl text-gray-600 dark:text-gray-300">{t("aboutUsTeam.subheading")}</p>
         </div>
-        <div className="flex gpa-6 justify-center">
+        <div className="flex gap-6 justify-center">
           {team.map((member) => (
-            <div key={member.name} className="text-center">
+            <div key={member.nameKey} className="text-center">
               <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-linear-to-br from-[#ff9d33] to-[#ff6200] flex items-center justify-center text-white text-2xl font-bold shadow-[0_0_30px_rgba(255,121,0,0.35)]">
                 {member.initials}
               </div>
@@ -37,12 +39,12 @@ export default function Team() {
                 target="_blank"
                 className="text-lg font-bold text-gray-900 dark:text-white underline underline-offset-2"
               >
-                {member.name}
+                {t(member.nameKey)}
               </a>
               <p className="text-sm text-primary dark:text-[#ff9a3d] mb-2 font-medium">
-                {member.role}
+                {t(member.roleKey)}
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">{member.bio}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{t(member.bioKey)}</p>
             </div>
           ))}
         </div>

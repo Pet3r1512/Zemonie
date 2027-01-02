@@ -1,60 +1,44 @@
+import { useTranslation } from "react-i18next";
+
 type CommonLinkItem = {
-  name: string;
   href: string;
+  key: string;
 };
 
 type CommonLinks = {
   title: string;
+  key: string;
   items: CommonLinkItem[];
 };
 
 const links: CommonLinks[] = [
   {
     title: "Product",
+    key: "product",
     items: [
-      {
-        name: "Features",
-        href: "/features",
-      },
-      {
-        name: "Release Notes",
-        href: "/release-notes",
-      },
-      {
-        name: "FAQ",
-        href: "/faq",
-      },
+      { href: "/features", key: "features" },
+      { href: "/release-notes", key: "releaseNotes" },
+      { href: "/faq", key: "faq" },
     ],
   },
   {
     title: "Company",
-    items: [
-      {
-        name: "About Us",
-        href: "/about-us",
-      },
-    ],
+    key: "company",
+    items: [{ href: "/about-us", key: "aboutUs" }],
   },
   {
     title: "Legal",
+    key: "legal",
     items: [
-      {
-        name: "Terms of Service",
-        href: "/terms",
-      },
-      {
-        name: "Privacy Policy",
-        href: "/privacy",
-      },
-      {
-        name: "Cookie Policy",
-        href: "/cookie-policy",
-      },
+      { href: "/terms", key: "termsOfService" },
+      { href: "/privacy", key: "privacyPolicy" },
+      { href: "/cookie-policy", key: "cookiePolicy" },
     ],
   },
 ];
 
 export default function CommonLinks() {
+  const { t } = useTranslation();
   return (
     <section
       data-testid="common-links"
@@ -62,19 +46,19 @@ export default function CommonLinks() {
     >
       {links.map((link) => {
         return (
-          <div key={link.title} className="flex flex-col gap-y-4">
+          <div key={link.key} className="flex flex-col gap-y-4">
             <p className="font-bold text-lg cursor-default pointer-events-none text-white">
-              {link.title}
+              {t(`footer.${link.key}`)}
             </p>
             <div className="flex flex-col gap-y-2">
               {link.items.map((item) => {
                 return (
                   <a
-                    key={item.name}
+                    key={item.key}
                     href={item.href}
                     className="transition-all duration-150 ease-linear text-white/90 hover:text-[#ff9a3d] dark:text-gray-300 dark:hover:text-[#ff9a3d]"
                   >
-                    {item.name}
+                    {t(`footer.${item.key}`)}
                   </a>
                 );
               })}

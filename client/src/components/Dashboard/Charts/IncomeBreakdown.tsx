@@ -1,6 +1,7 @@
 import categoryColorDictionary from "@/types/CategoryDict";
 import TAILWIND_TO_HEX from "@/types/Tailwind2Hex";
 import { CategoryBreakdown, type CategoryBreakdownEntry } from "./SpendingByCategory";
+import { useTranslation } from "react-i18next";
 
 type IncomeCategoryEntry = {
   _sum: { amount: number };
@@ -12,6 +13,7 @@ type IncomeBreakdownProps = {
 };
 
 export function IncomeBreakdown({ data }: IncomeBreakdownProps) {
+  const { t } = useTranslation();
   const summary = data?.incomeCategorySummary ?? [];
   const chartData: CategoryBreakdownEntry[] = summary.map((entry) => {
     const dict = categoryColorDictionary[String(entry.categoryId)];
@@ -27,8 +29,8 @@ export function IncomeBreakdown({ data }: IncomeBreakdownProps) {
 
   return (
     <CategoryBreakdown
-      title="Income breakdown"
-      emptyMessage="No income this month"
+      title={t("charts.incomeBreakdown")}
+      emptyMessage={t("chartDetails.noIncome")}
       data={chartData}
     />
   );

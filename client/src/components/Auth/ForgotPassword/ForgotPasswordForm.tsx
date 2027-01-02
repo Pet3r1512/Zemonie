@@ -12,6 +12,7 @@ import { LoaderCircle, MailCheck } from "lucide-react";
 import { useRef, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import FormErrorMessage from "../FormErrorMessage";
 import TurnstileWidget, { TurnstileHandle } from "../Turnstile/TurnstileWidget";
 
@@ -20,6 +21,7 @@ export default function ForgotPasswordForm({ className }: { className?: string }
   const captchaTokenRef = useRef<string | null>(null);
   const turnstileRef = useRef<TurnstileHandle>(null);
   const posthog = usePostHog();
+  const { t } = useTranslation();
 
   const {
     register,
@@ -31,7 +33,7 @@ export default function ForgotPasswordForm({ className }: { className?: string }
     mutationKey: ["request-password-reset"],
     mutationFn: RequestPasswordReset,
     onError: (error) => {
-      toast.error(error?.message || "Failed to send reset link");
+      toast.error(error?.message || t("auth.forgotPassword.failedToSend"));
     },
     onSuccess: () => {
       posthog?.capture("password_reset_requested");
@@ -54,7 +56,7 @@ export default function ForgotPasswordForm({ className }: { className?: string }
   const onSubmit: SubmitHandler<ForgotPasswordFormType> = (data) => {
     const captchaToken = captchaTokenRef.current;
     if (!captchaToken) {
-      toast.error("Please complete the verification");
+      toast.error(t("common.pleaseCompleteVerification"));
       return;
     }
     mutation.mutate({ ...data, captchaToken });
@@ -69,12 +71,11 @@ export default function ForgotPasswordForm({ className }: { className?: string }
         <CardHeader className="text-center flex flex-col items-center gap-y-3">
           <Logo />
           <CardTitle className="text-xl lg:text-2xl text-primary-dark">
-            {submitted ? "Check your inbox" : "Forgot your password?"}
+            {submitted ? t("auth.forgotPassword.checkInbox") : t("auth.forgotPassword.title")}
           </CardTitle>
           {submitted && (
             <CardDescription className="max-w-md">
-              If an account exists for that email, a password reset link is on its way. The link
-              expires in 1 hour.
+              {t("auth.forgotPassword.description")}
             </CardDescription>
           )}
         </CardHeader>
@@ -83,24 +84,24 @@ export default function ForgotPasswordForm({ className }: { className?: string }
             <div className="flex flex-col items-center gap-4">
               <MailCheck className="size-10 text-primary" />
               <Button asChild variant="link" className="text-primary underline underline-offset-4">
-                <a href="/auth/signin">Back to Sign In</a>
+                <a href="/auth/signin">{t("common.backToSignIn")}</a>
               </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit(onSubmit)}>
               <div className="grid gap-6">
                 <div className="grid gap-3">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">{t("common.email")}</Label>
                   <Input
                     id="email"
                     type="email"
                     role="email-input"
                     placeholder="m@example.com"
                     {...register("email", {
-                      required: "Email is required",
+                      required: t("auth.signUp.emailRequired"),
                       pattern: {
                         value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                        message: "Invalid email address",
+                        message: t("auth.signUp.invalidEmail"),
                       },
                     })}
                   />
@@ -122,13 +123,13 @@ export default function ForgotPasswordForm({ className }: { className?: string }
                   {mutation.isPending ? (
                     <LoaderCircle data-testid="spinner" className="animate-spin" />
                   ) : (
-                    <p>Send Reset Link</p>
+                    <p>{t("common.sendResetLink")}</p>
                   )}
                 </Button>
                 <div role="signin-navigation" className="text-center text-sm">
-                  Remembered your password?{" "}
+                  {t("common.rememberedPassword")}{" "}
                   <a href="/auth/signin" className="underline underline-offset-4 font-semibold">
-                    Sign In
+                    {t("common.signIn")}
                   </a>
                 </div>
               </div>
